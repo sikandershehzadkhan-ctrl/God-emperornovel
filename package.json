@@ -8,7 +8,8 @@
     "build:cloudflare": "npm run build && npx --yes wrangler@4 deploy --dry-run",
     "build:react": "node scripts/build-react-islands.mjs",
     "check:route-registry": "node scripts/test-route-registry.mjs",
-    "check:licenses": "node scripts/check-third-party-licenses.mjs"
+    "check:licenses": "node scripts/check-third-party-licenses.mjs",
+    "check:root-ownership": "node scripts/test-root-ownership-registry.mjs"
   },
   "dependencies": {
     "react": "19.3.1",
