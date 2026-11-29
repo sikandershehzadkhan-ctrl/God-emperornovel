@@ -411,7 +411,7 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "pageFamily": "author",
     "lifecycle": "implemented"
   }
-].map(route => Object.freeze(route))).map(route => Object.freeze(route)));
+].map(route => Object.freeze(route)));
 
 const DYNAMIC_ROUTE_DEFINITIONS = [
   {
