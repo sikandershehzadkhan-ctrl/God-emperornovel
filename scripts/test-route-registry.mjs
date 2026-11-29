@@ -18,6 +18,21 @@ assert.match(manifest.sitemapSourceBlob, /^src\/sitemap\.mjs@[a-f0-9]{40}$/);
 assert.match(manifest.runtimeRegistrySourceBlob, /^src\/route-registry\.mjs@[a-f0-9]{40}$/);
 assert.ok(manifest.routes.length >= 30, "exact route inventory unexpectedly small");
 assert.ok(manifest.patterns.length >= 5, "dynamic route inventory unexpectedly small");
+const rootOwnership = JSON.parse(fs.readFileSync(path.join(root, "docs/architecture/IMPERIAL-ROOT-OWNERSHIP-REGISTRY-01N.json"), "utf8"));
+const accountableOwners = new Set(rootOwnership.rootDirectories.map(entry => entry.owner));
+assert.deepEqual(manifest.lifecyclePolicy.ownerCatalog.slice().sort(), [...accountableOwners].sort(), "route owner catalog must reuse canonical root ownership roles");
+assert.deepEqual(manifest.lifecyclePolicy.allowedStates, ["implemented", "planned", "disabled"]);
+assert.deepEqual(manifest.lifecyclePolicy.plannedRoutes, []);
+assert.deepEqual(manifest.lifecyclePolicy.disabledRoutes, []);
+for (const route of [...manifest.routes, ...manifest.patterns]) {
+  const key = route.path || route.pattern;
+  assert.ok(accountableOwners.has(route.owner), "route owner is not registered: " + key);
+  assert.ok(route.pageFamily && route.lifecycle, "route family/lifecycle missing: " + key);
+  assert.ok(manifest.lifecyclePolicy.allowedStates.includes(route.lifecycle), "invalid lifecycle: " + key);
+  assert.equal(route.lifecycle, "implemented", "runtime route must be implemented: " + key);
+  assert.ok(fs.existsSync(path.join(root, "public", route.shell)), "route shell asset missing: " + route.shell);
+}
+
 
 const htmlStart = worker.indexOf("async function html(");
 const htmlEnd = worker.indexOf("\nconst escapeHtml", htmlStart);
