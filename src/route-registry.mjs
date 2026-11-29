@@ -7,7 +7,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "robots": "index",
     "canonicalPath": "/",
     "sitemap": true,
-    "sitemapOrder": 0
+    "sitemapOrder": 0,
+    "owner": "web-experience",
+    "pageFamily": "home",
+    "lifecycle": "implemented"
   },
   {
     "path": "/catalog",
@@ -17,7 +20,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "robots": "index",
     "canonicalPath": "/catalog",
     "sitemap": true,
-    "sitemapOrder": 1
+    "sitemapOrder": 1,
+    "owner": "web-experience",
+    "pageFamily": "discovery",
+    "lifecycle": "implemented"
   },
   {
     "path": "/discover",
@@ -27,7 +33,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "robots": "index",
     "canonicalPath": "/catalog",
     "aliasOf": "/catalog",
-    "sitemap": false
+    "sitemap": false,
+    "owner": "web-experience",
+    "pageFamily": "discovery",
+    "lifecycle": "implemented"
   },
   {
     "path": "/formats",
@@ -37,7 +46,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "robots": "index",
     "canonicalPath": "/formats",
     "sitemap": true,
-    "sitemapOrder": 2
+    "sitemapOrder": 2,
+    "owner": "web-experience",
+    "pageFamily": "discovery",
+    "lifecycle": "implemented"
   },
   {
     "path": "/genres",
@@ -47,7 +59,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "robots": "index",
     "canonicalPath": "/genres",
     "sitemap": true,
-    "sitemapOrder": 3
+    "sitemapOrder": 3,
+    "owner": "web-experience",
+    "pageFamily": "discovery",
+    "lifecycle": "implemented"
   },
   {
     "path": "/tags",
@@ -57,7 +72,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "robots": "index",
     "canonicalPath": "/tags",
     "sitemap": true,
-    "sitemapOrder": 4
+    "sitemapOrder": 4,
+    "owner": "web-experience",
+    "pageFamily": "discovery",
+    "lifecycle": "implemented"
   },
   {
     "path": "/search",
@@ -67,7 +85,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "robots": "index",
     "canonicalPath": "/search",
     "sitemap": true,
-    "sitemapOrder": 5
+    "sitemapOrder": 5,
+    "owner": "web-experience",
+    "pageFamily": "discovery",
+    "lifecycle": "implemented"
   },
   {
     "path": "/library",
@@ -76,7 +97,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "renderer": "library",
     "robots": "noindex",
     "canonicalPath": "/library",
-    "sitemap": false
+    "sitemap": false,
+    "owner": "web-experience",
+    "pageFamily": "account",
+    "lifecycle": "implemented"
   },
   {
     "path": "/history",
@@ -85,7 +109,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "renderer": "history",
     "robots": "noindex",
     "canonicalPath": "/history",
-    "sitemap": false
+    "sitemap": false,
+    "owner": "web-experience",
+    "pageFamily": "account",
+    "lifecycle": "implemented"
   },
   {
     "path": "/following",
@@ -94,7 +121,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "renderer": "following",
     "robots": "noindex",
     "canonicalPath": "/following",
-    "sitemap": false
+    "sitemap": false,
+    "owner": "web-experience",
+    "pageFamily": "account",
+    "lifecycle": "implemented"
   },
   {
     "path": "/tickets",
@@ -103,7 +133,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "renderer": "tickets",
     "robots": "noindex",
     "canonicalPath": "/tickets",
-    "sitemap": false
+    "sitemap": false,
+    "owner": "web-experience",
+    "pageFamily": "account",
+    "lifecycle": "implemented"
   },
   {
     "path": "/requests",
@@ -112,7 +145,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "renderer": "requests",
     "robots": "noindex",
     "canonicalPath": "/requests",
-    "sitemap": false
+    "sitemap": false,
+    "owner": "web-experience",
+    "pageFamily": "account",
+    "lifecycle": "implemented"
   },
   {
     "path": "/omniportal",
@@ -122,7 +158,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "robots": "index",
     "canonicalPath": "/omniportal",
     "sitemap": true,
-    "sitemapOrder": 8
+    "sitemapOrder": 8,
+    "owner": "worker-platform",
+    "pageFamily": "rights-integrations",
+    "lifecycle": "implemented"
   },
   {
     "path": "/community",
@@ -132,7 +171,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "robots": "index",
     "canonicalPath": "/community",
     "sitemap": true,
-    "sitemapOrder": 6
+    "sitemapOrder": 6,
+    "owner": "web-experience",
+    "pageFamily": "community",
+    "lifecycle": "implemented"
   },
   {
     "path": "/leaderboard",
@@ -142,7 +184,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "robots": "index",
     "canonicalPath": "/leaderboard",
     "sitemap": true,
-    "sitemapOrder": 7
+    "sitemapOrder": 7,
+    "owner": "web-experience",
+    "pageFamily": "community",
+    "lifecycle": "implemented"
   },
   {
     "path": "/tier-list",
@@ -151,7 +196,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "renderer": "discoveryPage:tier-list",
     "robots": "index",
     "canonicalPath": "/tier-list",
-    "sitemap": false
+    "sitemap": false,
+    "owner": "web-experience",
+    "pageFamily": "discovery",
+    "lifecycle": "implemented"
   },
   {
     "path": "/random",
@@ -160,7 +208,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "renderer": "discoveryPage:random",
     "robots": "index",
     "canonicalPath": "/random",
-    "sitemap": false
+    "sitemap": false,
+    "owner": "web-experience",
+    "pageFamily": "discovery",
+    "lifecycle": "implemented"
   },
   {
     "path": "/made-for-you",
@@ -169,7 +220,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "renderer": "discoveryPage:made-for-you",
     "robots": "index",
     "canonicalPath": "/made-for-you",
-    "sitemap": false
+    "sitemap": false,
+    "owner": "web-experience",
+    "pageFamily": "discovery",
+    "lifecycle": "implemented"
   },
   {
     "path": "/settings",
@@ -178,7 +232,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "renderer": "settings",
     "robots": "noindex",
     "canonicalPath": "/settings",
-    "sitemap": false
+    "sitemap": false,
+    "owner": "web-experience",
+    "pageFamily": "preferences",
+    "lifecycle": "implemented"
   },
   {
     "path": "/for-you",
@@ -188,7 +245,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "robots": "index",
     "canonicalPath": "/made-for-you",
     "aliasOf": "/made-for-you",
-    "sitemap": false
+    "sitemap": false,
+    "owner": "web-experience",
+    "pageFamily": "discovery",
+    "lifecycle": "implemented"
   },
   {
     "path": "/trending",
@@ -197,7 +257,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "renderer": "discoveryPage:trending",
     "robots": "index",
     "canonicalPath": "/trending",
-    "sitemap": false
+    "sitemap": false,
+    "owner": "web-experience",
+    "pageFamily": "discovery",
+    "lifecycle": "implemented"
   },
   {
     "path": "/vote",
@@ -206,7 +269,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "renderer": "discoveryPage:vote",
     "robots": "index",
     "canonicalPath": "/vote",
-    "sitemap": false
+    "sitemap": false,
+    "owner": "web-experience",
+    "pageFamily": "community",
+    "lifecycle": "implemented"
   },
   {
     "path": "/notifications",
@@ -215,7 +281,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "renderer": "discoveryPage:notifications",
     "robots": "noindex",
     "canonicalPath": "/notifications",
-    "sitemap": false
+    "sitemap": false,
+    "owner": "web-experience",
+    "pageFamily": "account",
+    "lifecycle": "implemented"
   },
   {
     "path": "/trend-factory",
@@ -225,7 +294,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "robots": "index",
     "canonicalPath": "/trend-factory",
     "sitemap": true,
-    "sitemapOrder": 9
+    "sitemapOrder": 9,
+    "owner": "worker-platform",
+    "pageFamily": "research",
+    "lifecycle": "implemented"
   },
   {
     "path": "/community-taxonomy",
@@ -235,7 +307,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "robots": "index",
     "canonicalPath": "/community-taxonomy",
     "sitemap": true,
-    "sitemapOrder": 10
+    "sitemapOrder": 10,
+    "owner": "web-experience",
+    "pageFamily": "community",
+    "lifecycle": "implemented"
   },
   {
     "path": "/privacy",
@@ -245,7 +320,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "robots": "index",
     "canonicalPath": "/privacy",
     "sitemap": true,
-    "sitemapOrder": 11
+    "sitemapOrder": 11,
+    "owner": "legal-compliance",
+    "pageFamily": "legal",
+    "lifecycle": "implemented"
   },
   {
     "path": "/terms",
@@ -255,7 +333,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "robots": "index",
     "canonicalPath": "/terms",
     "sitemap": true,
-    "sitemapOrder": 12
+    "sitemapOrder": 12,
+    "owner": "legal-compliance",
+    "pageFamily": "legal",
+    "lifecycle": "implemented"
   },
   {
     "path": "/copyright",
@@ -265,7 +346,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "robots": "index",
     "canonicalPath": "/copyright",
     "sitemap": true,
-    "sitemapOrder": 13
+    "sitemapOrder": 13,
+    "owner": "legal-compliance",
+    "pageFamily": "legal",
+    "lifecycle": "implemented"
   },
   {
     "path": "/account",
@@ -274,7 +358,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "renderer": "account",
     "robots": "noindex",
     "canonicalPath": "/account",
-    "sitemap": false
+    "sitemap": false,
+    "owner": "web-experience",
+    "pageFamily": "account",
+    "lifecycle": "implemented"
   },
   {
     "path": "/login",
@@ -283,7 +370,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "renderer": "authPage:login",
     "robots": "noindex",
     "canonicalPath": "/login",
-    "sitemap": false
+    "sitemap": false,
+    "owner": "worker-platform",
+    "pageFamily": "identity",
+    "lifecycle": "implemented"
   },
   {
     "path": "/register",
@@ -292,7 +382,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "renderer": "authPage:register",
     "robots": "noindex",
     "canonicalPath": "/register",
-    "sitemap": false
+    "sitemap": false,
+    "owner": "worker-platform",
+    "pageFamily": "identity",
+    "lifecycle": "implemented"
   },
   {
     "path": "/admin",
@@ -301,7 +394,10 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "renderer": "standalone-html",
     "robots": "noindex",
     "canonicalPath": "/admin",
-    "sitemap": false
+    "sitemap": false,
+    "owner": "platform-operations",
+    "pageFamily": "administration",
+    "lifecycle": "implemented"
   },
   {
     "path": "/author",
@@ -310,9 +406,12 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "renderer": "authorStudio",
     "robots": "noindex",
     "canonicalPath": "/author",
-    "sitemap": false
+    "sitemap": false,
+    "owner": "web-experience",
+    "pageFamily": "author",
+    "lifecycle": "implemented"
   }
-].map(route => Object.freeze(route)));
+].map(route => Object.freeze(route))).map(route => Object.freeze(route)));
 
 const DYNAMIC_ROUTE_DEFINITIONS = [
   {
@@ -325,7 +424,10 @@ const DYNAMIC_ROUTE_DEFINITIONS = [
     "screen": "format-landing",
     "renderer": "formatLanding",
     "robots": "index",
-    "canonicalPathPolicy": "self-normalized"
+    "canonicalPathPolicy": "self-normalized",
+    "owner": "web-experience",
+    "pageFamily": "discovery",
+    "lifecycle": "implemented"
   },
   {
     "pattern": "^/novel/\\d+/chapters/?$",
@@ -336,7 +438,10 @@ const DYNAMIC_ROUTE_DEFINITIONS = [
     "screen": "chapter-archive",
     "renderer": "chapters",
     "robots": "index",
-    "canonicalPathPolicy": "self-normalized"
+    "canonicalPathPolicy": "self-normalized",
+    "owner": "worker-platform",
+    "pageFamily": "publishing",
+    "lifecycle": "implemented"
   },
   {
     "pattern": "^/novel/\\d+/?$",
@@ -347,7 +452,10 @@ const DYNAMIC_ROUTE_DEFINITIONS = [
     "screen": "novel-detail",
     "renderer": "novel",
     "robots": "index",
-    "canonicalPathPolicy": "self-normalized"
+    "canonicalPathPolicy": "self-normalized",
+    "owner": "worker-platform",
+    "pageFamily": "publishing",
+    "lifecycle": "implemented"
   },
   {
     "pattern": "^/read/\\d+/\\d+/?$",
@@ -358,7 +466,10 @@ const DYNAMIC_ROUTE_DEFINITIONS = [
     "screen": "reader",
     "renderer": "reader",
     "robots": "index",
-    "canonicalPathPolicy": "self-normalized"
+    "canonicalPathPolicy": "self-normalized",
+    "owner": "web-experience",
+    "pageFamily": "reader",
+    "lifecycle": "implemented"
   },
   {
     "pattern": "^/fandom/",
@@ -369,7 +480,10 @@ const DYNAMIC_ROUTE_DEFINITIONS = [
     "screen": "compatibility-redirect",
     "renderer": "redirect-to-catalog-tag",
     "robots": "noindex",
-    "canonicalPathPolicy": "omitted-compatibility-redirect"
+    "canonicalPathPolicy": "omitted-compatibility-redirect",
+    "owner": "web-experience",
+    "pageFamily": "discovery",
+    "lifecycle": "implemented"
   },
   {
     "pattern": "^/author/[^/]+$",
@@ -380,7 +494,10 @@ const DYNAMIC_ROUTE_DEFINITIONS = [
     "screen": "public-author-profile",
     "renderer": "authorPublic",
     "robots": "index",
-    "canonicalPathPolicy": "self-normalized"
+    "canonicalPathPolicy": "self-normalized",
+    "owner": "web-experience",
+    "pageFamily": "author",
+    "lifecycle": "implemented"
   }
 ];
 export const DYNAMIC_ROUTE_REGISTRY = Object.freeze(DYNAMIC_ROUTE_DEFINITIONS.map(route =>
