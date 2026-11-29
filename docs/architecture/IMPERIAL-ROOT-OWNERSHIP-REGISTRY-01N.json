@@ -7,7 +7,7 @@
   "inventorySnapshot": {
     "trackedPathCount": 489,
     "rootDirectoryCount": 7,
-    "rootFileRuleCount": 13,
+    "rootFileRuleCount": 12,
     "scope": "Observed main-branch tree at audit time; counts are informational, live validation always uses git ls-files."
   },
   "rules": {
@@ -183,11 +183,6 @@
     },
     {
       "pattern": "^(?:God-Emperor-Novel|Imperial-Novel)-.*\\.zip$",
-      "owner": "legacy-bundle-archive",
-      "purpose": "Historical uploaded bundles retained for provenance; never treated as current source or deploy input"
-    },
-    {
-      "pattern": "^God-Emperor-Novel-GitHub-Ready(?:-Corrected)?\\.zip$",
       "owner": "legacy-bundle-archive",
       "purpose": "Historical uploaded bundles retained for provenance; never treated as current source or deploy input"
     }
