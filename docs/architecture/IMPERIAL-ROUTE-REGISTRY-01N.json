@@ -1214,12 +1214,15 @@
     "plannedRoutes": [],
     "disabledRoutes": [],
     "ownerCatalog": [
-      "platform-operations",
-      "design-system",
       "architecture-governance",
       "data-platform",
-      "web-experience",
+      "design-system",
       "developer-experience",
+      "legacy-bundle-archive",
+      "legal-compliance",
+      "platform-operations",
+      "release-archive",
+      "web-experience",
       "worker-platform"
     ]
   }
