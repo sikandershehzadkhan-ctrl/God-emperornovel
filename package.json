@@ -11,7 +11,8 @@
     "check:licenses": "node scripts/check-third-party-licenses.mjs",
     "check:root-ownership": "node scripts/test-root-ownership-registry.mjs",
     "check:rights-gated-features": "node scripts/test-rights-gated-features.mjs",
-    "check:served-app-parity": "node scripts/test-community-discussion-feed.mjs"
+    "check:served-app-parity": "node scripts/test-community-discussion-feed.mjs",
+    "check:served-runtime-bundles": "node scripts/test-community-discussion-feed.mjs && node scripts/test-rich-text-chapter-policy.mjs"
   },
   "dependencies": {
     "react": "19.3.1",
