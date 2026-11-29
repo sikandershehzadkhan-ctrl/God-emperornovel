@@ -511,7 +511,7 @@
     "API authorization registry and source tests now cover all exact API declarations plus dynamic API patterns; seeded-D1 adversarial tests and optional-session response-shape tests remain open.",
     "OmniPortal is globally disabled pending rights approval: its page route, navigation entry, static sitemap URL and /api/omni/* endpoints must remain unavailable until a separately reviewed rights-approval change."
   ],
-  "sourceBlob": "src/index.js@8908a8db92fabbd0209f5af8f888fe6f498c4e58",
+  "sourceBlob": "src/index.js@80b6333620d4f49c0001a7e61b1b9db445986e08",
   "staticSitemapPaths": [
     "/",
     "/catalog",
@@ -1165,10 +1165,10 @@
       "conditional-admin": "inserted only after /api/me confirms administrator role"
     }
   },
-  "runtimeRegistrySourceBlob": "src/route-registry.mjs@c23bacf94d43af09604d1cbd83d47096ca889d17",
+  "runtimeRegistrySourceBlob": "src/route-registry.mjs@f59cb1f9c3e854b1e2a16e3806a548c111cf56d1",
   "apiAuthorizationRegistry": "docs/architecture/API-AUTHORIZATION-REGISTRY-01N.json",
   "apiAuthorizationStatus": "All 74 exact API paths/methods and 13 dynamic patterns are inventoried; critical admin, user-owned, author-owned, public-rights, Omni connector, and payment-webhook policies are source-tested. Adversarial D1-backed runtime tests remain open.",
-  "apiAuthorizationRegistrySourceBlob": "docs/architecture/API-AUTHORIZATION-REGISTRY-01N.json@4b125a0c459d2475b67dbd6f675fda4081537620",
+  "apiAuthorizationRegistrySourceBlob": "docs/architecture/API-AUTHORIZATION-REGISTRY-01N.json@638710abf261dc2605942285fb392f15ccc688d1",
   "lifecyclePolicy": {
     "allowedStates": [
       "implemented",

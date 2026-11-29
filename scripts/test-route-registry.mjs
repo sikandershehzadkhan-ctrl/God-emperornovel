@@ -20,11 +20,12 @@ assert.ok(manifest.routes.length >= 30, "exact route inventory unexpectedly smal
 assert.ok(manifest.patterns.length >= 5, "dynamic route inventory unexpectedly small");
 const rootOwnership = JSON.parse(fs.readFileSync(path.join(root, "docs/architecture/IMPERIAL-ROOT-OWNERSHIP-REGISTRY-01N.json"), "utf8"));
 const accountableOwners = new Set([...rootOwnership.rootDirectories.map(entry => entry.owner), ...rootOwnership.rootFileRules.map(entry => entry.owner)]);
+const implementedRoutes = manifest.routes.filter(route => route.lifecycle === "implemented");
 assert.deepEqual(manifest.lifecyclePolicy.ownerCatalog.slice().sort(), [...accountableOwners].sort(), "route owner catalog must reuse canonical root ownership roles");
 assert.deepEqual(manifest.lifecyclePolicy.allowedStates, ["implemented", "planned", "disabled"]);
 assert.equal(manifest.routes.some(route => route.path === "/omniportal"), false, "disabled OmniPortal must not appear in implemented routes");
 assert.deepEqual(manifest.lifecyclePolicy.plannedRoutes, []);
-assert.deepEqual(manifest.lifecyclePolicy.disabledRoutes, []);
+assert.deepEqual(manifest.lifecyclePolicy.disabledRoutes.map(entry => entry.path), ["/omniportal"]);
 for (const stateKey of ["plannedRoutes", "disabledRoutes"]) {
   const seen = new Set();
   for (const entry of manifest.lifecyclePolicy[stateKey]) {
@@ -67,7 +68,6 @@ const htmlStart = worker.indexOf("async function html(");
 const htmlEnd = worker.indexOf("\nconst escapeHtml", htmlStart);
 assert.ok(htmlStart >= 0 && htmlEnd > htmlStart, "Worker HTML dispatcher not found");
 const htmlDispatcher = worker.slice(htmlStart, htmlEnd);
-const implementedRoutes = manifest.routes.filter(route => route.lifecycle === "implemented");
 const paths = implementedRoutes.map(route => route.path);
 assert.equal(new Set(paths).size, paths.length, "duplicate exact route path");
 assert.deepEqual(EXACT_ROUTE_REGISTRY.map(route => route.path), paths,
