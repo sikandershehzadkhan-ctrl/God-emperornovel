@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 
 const registry = JSON.parse(fs.readFileSync("docs/architecture/IMPERIAL-ROOT-OWNERSHIP-REGISTRY-01N.json", "utf8"));
 const tracked = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" })
-  .split("\\0").filter(Boolean);
+  .split("\0").filter(Boolean);
 const directoryOwners = new Map(registry.rootDirectories.map(entry => [entry.path, entry]));
 const fileRules = registry.rootFileRules.map(rule => ({ ...rule, regex: new RegExp(rule.pattern) }));
 const failures = [];
