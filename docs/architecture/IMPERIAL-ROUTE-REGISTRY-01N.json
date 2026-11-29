@@ -152,18 +152,6 @@
       "lifecycle": "implemented"
     },
     {
-      "path": "/omniportal",
-      "kind": "exact",
-      "shell": "omniportal.html",
-      "screen": "omniportal",
-      "renderer": "omni",
-      "robots": "index",
-      "canonicalPath": "/omniportal",
-      "owner": "worker-platform",
-      "pageFamily": "rights-integrations",
-      "lifecycle": "implemented"
-    },
-    {
       "path": "/community",
       "kind": "exact",
       "shell": "index.html",
@@ -517,12 +505,11 @@
     "Canonical, locale/RTL, and navigation exposure policies are now registered and source-tested; deployed browser verification remains open.",
     "Worker sitemap routes and XML output now have mock-D1 integration coverage for static paths, publication/rights query filters, pagination and output URLs; live D1 and deployed sitemap verification remain open.",
     "Live Worker behavior, HTTP status codes, browser navigation, and deployed asset versions require runtime verification.",
-    "/omniportal is publicly linked and included in the static sitemap; external search is limited to enabled authorized connectors and imports require authentication plus an enabled authorized connector. Confirm whether a global product-level disable switch is required before treating the portal as fully off.",
     "Reader chapter-content and single/batch unlock source guards are now inventoried and regression-tested; runtime integration and concurrency tests remain open.",
     "Reader direction is based on the novel-level language field. If a single novel may contain chapters in different languages, a chapter-level language override and corresponding API field will be needed.",
-    "OmniPortal currently appears in both the desktop top navigation and main navigation drawer and remains in the static sitemap. The required global disable state pending rights approval still needs an explicit product-level decision and implementation.",
     "Unknown page paths now resolve to a real HTTP 404 and noindex response in source; deployed HTTP status verification remains open.",
-    "API authorization registry and source tests now cover all exact API declarations plus dynamic API patterns; seeded-D1 adversarial tests and optional-session response-shape tests remain open."
+    "API authorization registry and source tests now cover all exact API declarations plus dynamic API patterns; seeded-D1 adversarial tests and optional-session response-shape tests remain open.",
+    "OmniPortal is globally disabled pending rights approval: its page route, navigation entry, static sitemap URL and /api/omni/* endpoints must remain unavailable until a separately reviewed rights-approval change."
   ],
   "sourceBlob": "src/index.js@8908a8db92fabbd0209f5af8f888fe6f498c4e58",
   "staticSitemapPaths": [
@@ -534,7 +521,6 @@
     "/search",
     "/community",
     "/leaderboard",
-    "/omniportal",
     "/trend-factory",
     "/community-taxonomy",
     "/privacy",
@@ -833,16 +819,6 @@
           "public/app.js:authorStudio role branches",
           "src/index.js:/api/author/applications and author publishing endpoints"
         ]
-      },
-      "/omniportal": {
-        "contentAccess": "public local catalog search plus authorized connector discovery",
-        "actionAccess": "external search only queries enabled authorized connectors; metadata import requires authenticated user and enabled authorized connector",
-        "clientGate": "none for search; authenticated for import",
-        "evidence": [
-          "public/app.js:omni renderer states rights-first mode",
-          "src/index.js:/api/omni/search filters enabled authorized connectors",
-          "src/index.js:/api/omni/import calls need(u) and checks enabled plus authorized"
-        ]
       }
     },
     "patterns": [
@@ -1037,13 +1013,6 @@
         "surfaces": [],
         "exposureClass": "contextual"
       },
-      "/omniportal": {
-        "surfaces": [
-          "top",
-          "drawer"
-        ],
-        "exposureClass": "primary"
-      },
       "/community": {
         "surfaces": [
           "top",
@@ -1212,7 +1181,14 @@
       "disabled": "Deliberately unavailable route retained for compatibility, rights, or security reasons; never navigable or sitemap-eligible."
     },
     "plannedRoutes": [],
-    "disabledRoutes": [],
+    "disabledRoutes": [
+      {
+        "path": "/omniportal",
+        "owner": "worker-platform",
+        "pageFamily": "rights-integrations",
+        "reason": "Rights approval pending; page dispatch, navigation, static sitemap and all /api/omni/* API endpoints are disabled."
+      }
+    ],
     "ownerCatalog": [
       "architecture-governance",
       "data-platform",

@@ -151,19 +151,6 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "lifecycle": "implemented"
   },
   {
-    "path": "/omniportal",
-    "shell": "omniportal.html",
-    "screen": "omniportal",
-    "renderer": "omni",
-    "robots": "index",
-    "canonicalPath": "/omniportal",
-    "sitemap": true,
-    "sitemapOrder": 8,
-    "owner": "worker-platform",
-    "pageFamily": "rights-integrations",
-    "lifecycle": "implemented"
-  },
-  {
     "path": "/community",
     "shell": "index.html",
     "screen": "community",
@@ -411,7 +398,7 @@ export const EXACT_ROUTE_REGISTRY = Object.freeze([
     "pageFamily": "author",
     "lifecycle": "implemented"
   }
-].map(route => Object.freeze(route)));
+].map(route => Object.freeze(route))).map(route => Object.freeze(route)));
 
 const DYNAMIC_ROUTE_DEFINITIONS = [
   {

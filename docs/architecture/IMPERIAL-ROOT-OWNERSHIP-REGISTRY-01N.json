@@ -5,7 +5,7 @@
   "auditDate": "2026-11-29",
   "inventoryMethod": "git ls-files (tracked paths only)",
   "inventorySnapshot": {
-    "trackedPathCount": 477,
+    "trackedPathCount": 479,
     "rootDirectoryCount": 7,
     "rootFileRuleCount": 12,
     "scope": "Observed main-branch git ls-files count at audit time; counts are informational, live validation always uses git ls-files."

@@ -1055,5 +1055,25 @@
     "This registry and its tests are source-level; object-level authorization still needs adversarial runtime tests against a seeded D1 fixture.",
     "The main catalog formatter, minimum-rating filters, and tier thresholds now use the 1-10 scale; any separately mounted rating-entry control still needs runtime verification.",
     "Optional-session routes such as /api/me and /api/made-for-you have mixed public/personalized behavior and require runtime response-shape tests."
-  ]
+  ],
+  "disabledFeaturePolicies": {
+    "omniPortal": {
+      "enabled": false,
+      "route": "/omniportal",
+      "apiPrefix": "/api/omni/",
+      "httpStatus": 404,
+      "reason": "Disabled globally pending rights approval.",
+      "reEnableRequirements": [
+        "documented rights approval for the relevant connectors and use cases",
+        "server-side feature gate removal reviewed independently",
+        "route, navigation and sitemap reactivation reviewed together",
+        "authorization and object-ownership regression tests pass"
+      ]
+    }
+  },
+  "omniConnectorRights": {
+    "enabled": false,
+    "status": "globally-disabled-pending-rights-approval",
+    "scope": "All /api/omni/* endpoints currently return 404 before schema bootstrap or session lookup. If re-enabled after rights approval, provider-level authorization and user-scoped import/job controls remain mandatory."
+  }
 }

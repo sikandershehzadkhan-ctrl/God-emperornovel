@@ -22,6 +22,7 @@ const rootOwnership = JSON.parse(fs.readFileSync(path.join(root, "docs/architect
 const accountableOwners = new Set([...rootOwnership.rootDirectories.map(entry => entry.owner), ...rootOwnership.rootFileRules.map(entry => entry.owner)]);
 assert.deepEqual(manifest.lifecyclePolicy.ownerCatalog.slice().sort(), [...accountableOwners].sort(), "route owner catalog must reuse canonical root ownership roles");
 assert.deepEqual(manifest.lifecyclePolicy.allowedStates, ["implemented", "planned", "disabled"]);
+assert.equal(manifest.routes.some(route => route.path === "/omniportal"), false, "disabled OmniPortal must not appear in implemented routes");
 assert.deepEqual(manifest.lifecyclePolicy.plannedRoutes, []);
 assert.deepEqual(manifest.lifecyclePolicy.disabledRoutes, []);
 for (const stateKey of ["plannedRoutes", "disabledRoutes"]) {
@@ -37,7 +38,7 @@ for (const stateKey of ["plannedRoutes", "disabledRoutes"]) {
       "planned/disabled route must not also be an implemented runtime route: " + key);
   }
 }
-for (const route of manifest.routes) {
+for (const route of implementedRoutes) {
   if (route.robots === "noindex") {
     assert.ok(!manifest.staticSitemapPaths.includes(route.path), "noindex route leaked into static sitemap: " + route.path);
   }
@@ -66,7 +67,8 @@ const htmlStart = worker.indexOf("async function html(");
 const htmlEnd = worker.indexOf("\nconst escapeHtml", htmlStart);
 assert.ok(htmlStart >= 0 && htmlEnd > htmlStart, "Worker HTML dispatcher not found");
 const htmlDispatcher = worker.slice(htmlStart, htmlEnd);
-const paths = manifest.routes.map(route => route.path);
+const implementedRoutes = manifest.routes.filter(route => route.lifecycle === "implemented");
+const paths = implementedRoutes.map(route => route.path);
 assert.equal(new Set(paths).size, paths.length, "duplicate exact route path");
 assert.deepEqual(EXACT_ROUTE_REGISTRY.map(route => route.path), paths,
   "manifest exact routes differ from runtime route registry");
