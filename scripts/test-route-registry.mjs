@@ -24,6 +24,34 @@ assert.deepEqual(manifest.lifecyclePolicy.ownerCatalog.slice().sort(), [...accou
 assert.deepEqual(manifest.lifecyclePolicy.allowedStates, ["implemented", "planned", "disabled"]);
 assert.deepEqual(manifest.lifecyclePolicy.plannedRoutes, []);
 assert.deepEqual(manifest.lifecyclePolicy.disabledRoutes, []);
+for (const stateKey of ["plannedRoutes", "disabledRoutes"]) {
+  const seen = new Set();
+  for (const entry of manifest.lifecyclePolicy[stateKey]) {
+    assert.ok(entry.path || entry.pattern, "lifecycle entry requires a path or pattern");
+    const key = entry.path || entry.pattern;
+    assert.ok(!seen.has(key), "duplicate lifecycle entry: " + key);
+    seen.add(key);
+    assert.ok(entry.owner && accountableOwners.has(entry.owner), "lifecycle entry owner missing or unregistered: " + key);
+    assert.ok(entry.pageFamily, "lifecycle entry page family missing: " + key);
+    assert.ok(!manifest.routes.some(route => route.path === key) && !manifest.patterns.some(route => route.pattern === key),
+      "planned/disabled route must not also be an implemented runtime route: " + key);
+  }
+}
+for (const route of manifest.routes) {
+  if (route.robots === "noindex") {
+    assert.ok(!manifest.staticSitemapPaths.includes(route.path), "noindex route leaked into static sitemap: " + route.path);
+  }
+}
+for (const route of manifest.patterns) {
+  const regex = new RegExp(route.pattern);
+  for (const sample of route.samples) {
+    assert.equal(manifest.patterns.filter(candidate => new RegExp(candidate.pattern).test(sample)).length, 1,
+      "dynamic route sample collides with another route pattern: " + sample);
+    assert.equal(manifest.routes.some(candidate => candidate.path === sample), false,
+      "dynamic route sample collides with an exact route: " + sample);
+  }
+}
+
 for (const route of [...manifest.routes, ...manifest.patterns]) {
   const key = route.path || route.pattern;
   assert.ok(accountableOwners.has(route.owner), "route owner is not registered: " + key);
