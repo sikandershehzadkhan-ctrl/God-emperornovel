@@ -407,7 +407,7 @@
     "Unknown page paths now resolve to a real HTTP 404 and noindex response in source; deployed HTTP status verification remains open.",
     "API authorization registry and source tests now cover all exact API declarations plus dynamic API patterns; seeded-D1 adversarial tests and optional-session response-shape tests remain open."
   ],
-  "sourceBlob": "src/index.js@13faea3ff5929910de85692b891493e76e8ac78d",
+  "sourceBlob": "src/index.js@8908a8db92fabbd0209f5af8f888fe6f498c4e58",
   "staticSitemapPaths": [
     "/",
     "/catalog",
@@ -1082,5 +1082,5 @@
   "runtimeRegistrySourceBlob": "src/route-registry.mjs@67ea3926ba32cf0bd2535f40250da5a9e1c9bb13",
   "apiAuthorizationRegistry": "docs/architecture/API-AUTHORIZATION-REGISTRY-01N.json",
   "apiAuthorizationStatus": "All 74 exact API paths/methods and 13 dynamic patterns are inventoried; critical admin, user-owned, author-owned, public-rights, Omni connector, and payment-webhook policies are source-tested. Adversarial D1-backed runtime tests remain open.",
-  "apiAuthorizationRegistrySourceBlob": "docs/architecture/API-AUTHORIZATION-REGISTRY-01N.json@57dc89da52d37abe4f415bdea0f1441ac7058f32"
+  "apiAuthorizationRegistrySourceBlob": "docs/architecture/API-AUTHORIZATION-REGISTRY-01N.json@4b125a0c459d2475b67dbd6f675fda4081537620"
 }
