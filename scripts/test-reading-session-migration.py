@@ -40,6 +40,7 @@ token_a = "a" * 64
 token_b = "b" * 64
 token_c = "c" * 64
 token_d = "d" * 64
+token_e = "e" * 64
 
 def must_reject(sql, params, label):
     try:
@@ -110,6 +111,11 @@ must_reject(
     (1_700_000_060, s1),
     "completion below the required active duration and progress threshold",
 )
+must_reject(
+    "UPDATE reading_sessions SET active_seconds=76 WHERE id=?",
+    (s1,),
+    "accumulating more active time than elapsed server time",
+)
 db.execute(
     """UPDATE reading_sessions
        SET active_seconds=75,max_progress_bp=9500,heartbeat_count=4,
@@ -127,6 +133,16 @@ must_reject(
     (s1,),
     "moving reported progress backwards",
 )
+must_reject(
+    "UPDATE reading_sessions SET status='completed',completed_at=? WHERE id=?",
+    (1_699_999_999, s1),
+    "completion timestamp before session start",
+)
+must_reject(
+    "UPDATE reading_sessions SET status='completed',completed_at=? WHERE id=?",
+    (1_700_007_201, s1),
+    "completion timestamp after session expiry",
+)
 db.execute(
     "UPDATE reading_sessions SET status='completed',completed_at=? WHERE id=?",
     (1_700_000_075, s1),
@@ -142,6 +158,20 @@ assert db.execute(
     "SELECT COUNT(*) FROM reading_completions WHERE user_id=? AND chapter_id=?",
     (u1, ch1),
 ).fetchone()[0] == 1
+must_reject(
+    "DELETE FROM reading_completions WHERE user_id=? AND chapter_id=?",
+    (u1, ch1),
+    "direct deletion of immutable chapter completion evidence",
+)
+must_reject(
+    "DELETE FROM reading_sessions WHERE id=?",
+    (s1,),
+    "deleting a completed source session and cascading its completion",
+)
+assert db.execute(
+    "SELECT COUNT(*) FROM reading_completions WHERE user_id=? AND chapter_id=?",
+    (u1, ch1),
+).fetchone()[0] == 1, "blocked deletion attempts must preserve the one-time completion key"
 assert db.execute("SELECT COUNT(*) FROM imperial_xp_ledger").fetchone()[0] == 0, (
     "the schema migration must not award XP"
 )
@@ -192,7 +222,31 @@ must_reject(
     "a completion whose session has not been completed",
 )
 
-# User deletion removes only that user's sessions/completions through declared FKs.
+# Chapter deletion is an intentional privacy cascade and must still remove its rows.
+s5 = add_session(u2, ch2, token_e)
+db.execute(
+    """UPDATE reading_sessions
+       SET active_seconds=60,max_progress_bp=9500,heartbeat_count=3,
+           last_heartbeat_at=1_700_000_060
+       WHERE id=?""",
+    (s5,),
+)
+db.execute(
+    "UPDATE reading_sessions SET status='completed',completed_at=? WHERE id=?",
+    (1_700_000_060, s5),
+)
+db.execute(
+    """INSERT INTO reading_completions(
+         user_id,chapter_id,source_session_id,completed_at,
+         qualifying_seconds,progress_basis_points
+       ) VALUES(?,?,?,?,?,?)""",
+    (u2, ch2, s5, 1_700_000_060, 60, 9500),
+)
+db.execute("DELETE FROM chapters WHERE id=?", (ch2,))
+assert db.execute("SELECT COUNT(*) FROM reading_sessions WHERE chapter_id=?", (ch2,)).fetchone()[0] == 0
+assert db.execute("SELECT COUNT(*) FROM reading_completions WHERE chapter_id=?", (ch2,)).fetchone()[0] == 0
+
+# User deletion is the other intentional privacy cascade.
 db.execute("DELETE FROM users WHERE id=?", (u1,))
 assert db.execute("SELECT COUNT(*) FROM reading_sessions WHERE user_id=?", (u1,)).fetchone()[0] == 0
 assert db.execute("SELECT COUNT(*) FROM reading_completions WHERE user_id=?", (u1,)).fetchone()[0] == 0
