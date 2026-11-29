@@ -19,7 +19,7 @@ assert.match(manifest.runtimeRegistrySourceBlob, /^src\/route-registry\.mjs@[a-f
 assert.ok(manifest.routes.length >= 30, "exact route inventory unexpectedly small");
 assert.ok(manifest.patterns.length >= 5, "dynamic route inventory unexpectedly small");
 const rootOwnership = JSON.parse(fs.readFileSync(path.join(root, "docs/architecture/IMPERIAL-ROOT-OWNERSHIP-REGISTRY-01N.json"), "utf8"));
-const accountableOwners = new Set(rootOwnership.rootDirectories.map(entry => entry.owner));
+const accountableOwners = new Set([...rootOwnership.rootDirectories.map(entry => entry.owner), ...rootOwnership.rootFileRules.map(entry => entry.owner)]);
 assert.deepEqual(manifest.lifecyclePolicy.ownerCatalog.slice().sort(), [...accountableOwners].sort(), "route owner catalog must reuse canonical root ownership roles");
 assert.deepEqual(manifest.lifecyclePolicy.allowedStates, ["implemented", "planned", "disabled"]);
 assert.deepEqual(manifest.lifecyclePolicy.plannedRoutes, []);
