@@ -31,6 +31,8 @@ CREATE TABLE IF NOT EXISTS reading_sessions (
   CHECK (last_heartbeat_at >= started_at),
   CHECK (last_heartbeat_at <= expires_at),
   CHECK (expires_at > started_at),
+  CHECK (active_seconds <= last_heartbeat_at - started_at),
+  CHECK (completed_at IS NULL OR (completed_at >= started_at AND completed_at <= expires_at)),
   CHECK ((status = 'completed' AND completed_at IS NOT NULL)
       OR (status <> 'completed' AND completed_at IS NULL))
 );
@@ -118,6 +120,17 @@ END;
 -- Completion evidence is immutable after insertion.
 CREATE TRIGGER IF NOT EXISTS trg_reading_completion_immutable_guard
 BEFORE UPDATE ON reading_completions
+BEGIN
+  SELECT RAISE(ABORT, 'reading completion is immutable');
+END;
+
+-- Keep the one-time completion key even if a caller tries to delete a row or
+-- delete its source session. Parent account/chapter deletion remains allowed:
+-- their cascade removes the parent first, so at least one EXISTS check is false.
+CREATE TRIGGER IF NOT EXISTS trg_reading_completion_delete_guard
+BEFORE DELETE ON reading_completions
+WHEN EXISTS (SELECT 1 FROM users WHERE id = OLD.user_id)
+ AND EXISTS (SELECT 1 FROM chapters WHERE id = OLD.chapter_id)
 BEGIN
   SELECT RAISE(ABORT, 'reading completion is immutable');
 END;
