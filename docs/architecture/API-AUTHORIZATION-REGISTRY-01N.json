@@ -3,7 +3,7 @@
   "registryName": "Imperial Novel API authorization and object-ownership registry",
   "sourceFile": "src/index.js",
   "sourceCommit": "fc927689766803a8fb9753fb7d002171b1d84d95",
-  "sourceBlob": "src/index.js@d10b07dd3a9e58a4ca3df5a32658a8f2d7d371f2",
+  "sourceBlob": "src/index.js@13faea3ff5929910de85692b891493e76e8ac78d",
   "coverage": "All exact API path/method declarations plus dynamic API patterns are inventoried; critical admin, user-owned, author-owned, public-rights and payment paths have explicit source guards and scope assertions.",
   "exactInventory": [
     {
@@ -445,7 +445,8 @@
     {
       "path": "/api/taxonomy",
       "methods": [
-        "ANY"
+        "ANY",
+        "POST"
       ]
     },
     {
@@ -866,6 +867,14 @@
           ],
           "guard": "need(u)",
           "scope": "request user_id bound to u.id"
+        },
+        {
+          "path": "/api/taxonomy",
+          "methods": [
+            "POST"
+          ],
+          "guard": "need(u)",
+          "scope": "taxonomy_submissions.creator_id and creator_name derived exclusively from authenticated session u.id and u.username"
         }
       ],
       "scope": "User-owned rows are scoped with authenticated u.id, not a client-supplied user id."
