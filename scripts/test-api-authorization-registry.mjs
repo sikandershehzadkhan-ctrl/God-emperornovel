@@ -88,7 +88,14 @@ for (const route of registry.policies.userOwned.routes) {
   for (const method of route.methods) {
     const snippet = handler(route.path, method);
     assert.ok(snippet.includes("need(u)"), "user-owned route must require a session: " + method + " " + route.path);
-    assert.ok(snippet.includes("u.id"), "user-owned route must derive scope from session u.id: " + method + " " + route.path);
+    if (route.path === "/api/taxonomy") {
+      assert.ok(snippet.includes("communityTaxonomy(req,env,u)"), "taxonomy submission must pass the authenticated session to its handler");
+      const taxonomyHandler = worker.slice(worker.indexOf("async function communityTaxonomy"), worker.indexOf("async function adminTaxonomy"));
+      assert.ok(taxonomyHandler.includes("u.id") && taxonomyHandler.includes("u.username"), "taxonomy creator identity must come from authenticated session");
+      assert.ok(!taxonomyHandler.includes("b.creator_id") && !taxonomyHandler.includes("b.creator_name"), "taxonomy handler must ignore client-supplied creator identity");
+    } else {
+      assert.ok(snippet.includes("u.id"), "user-owned route must derive scope from session u.id: " + method + " " + route.path);
+    }
   }
 }
 for (const route of registry.policies.authorOwned.routes) {
