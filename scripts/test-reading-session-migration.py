@@ -60,6 +60,17 @@ def add_session(user_id, chapter_id, token, required=60):
     )
     return cursor.lastrowid
 
+must_reject(
+    """INSERT INTO reading_sessions(
+         user_id,chapter_id,token_hash,status,started_at,last_heartbeat_at,
+         expires_at,required_active_seconds,active_seconds,max_progress_bp,
+         heartbeat_count,completed_at
+       ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
+    (u1, ch1, "f" * 64, "completed", 1_700_000_000, 1_700_000_060,
+     1_700_007_200, 60, 60, 9500, 1, 1_700_000_060),
+    "inserting a session already marked completed",
+)
+
 s1 = add_session(u1, ch1, token_a)
 must_reject(
     """INSERT INTO reading_sessions(
