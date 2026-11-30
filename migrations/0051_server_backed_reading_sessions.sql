@@ -32,10 +32,19 @@ CREATE TABLE IF NOT EXISTS reading_sessions (
   CHECK (last_heartbeat_at <= expires_at),
   CHECK (expires_at > started_at),
   CHECK (active_seconds <= last_heartbeat_at - started_at),
-  CHECK (completed_at IS NULL OR (completed_at >= started_at AND completed_at <= expires_at)),
+  CHECK (completed_at IS NULL OR (completed_at >= started_at AND completed_at <= last_heartbeat_at AND completed_at <= expires_at)),
   CHECK ((status = 'completed' AND completed_at IS NOT NULL)
       OR (status <> 'completed' AND completed_at IS NULL))
 );
+
+-- New sessions must always begin active. Completion is possible only through
+-- the guarded transition after heartbeat evidence has accumulated.
+CREATE TRIGGER IF NOT EXISTS trg_reading_session_insert_state_guard
+BEFORE INSERT ON reading_sessions
+WHEN NEW.status <> 'active' OR NEW.completed_at IS NOT NULL
+BEGIN
+  SELECT RAISE(ABORT, 'reading session must start active');
+END;
 
 -- A reader may have only one live session for a given chapter. Expired
 -- sessions must be transitioned before a replacement is opened.
