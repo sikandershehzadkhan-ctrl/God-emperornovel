@@ -31,4 +31,15 @@ assert.ok(workflow.includes('"$base/admin?verify=$stamp"'), "Post-deploy checks 
 assert.ok(workflow.includes('"$base/api/author/applications/me?verify=$stamp-$attempt"') && workflow.includes("for attempt in 1 2 3 4 5"), "Creator application API verification must retry transient edge failures before failing the release.");
 assert.ok(workflow.includes('echo "Unauthenticated author-application guard check: HTTP $auth_status (attempt $attempt/5)."') && workflow.includes('!= "401"'), "Creator application API must still fail closed unless the unauthenticated response is exactly HTTP 401.");
 
+assert.ok(workflow.includes("Verify rights-gated OmniPortal shutdown after deployment"), "Production deploy must verify the disabled OmniPortal boundary after release.");
+assert.ok(workflow.includes('"$base/omniportal?verify=$stamp"') && workflow.includes('!= "404"'), "The disabled OmniPortal page must return HTTP 404 after deployment.");
+assert.ok(workflow.includes("noindex[[:space:]]*,[[:space:]]*nofollow"), "The disabled OmniPortal page must remain noindex,nofollow.");
+for (const endpoint of [
+  '"/api/omni/status?verify=$stamp"',
+  '"/api/omni/search?q=release-verification"',
+  '"/api/omni/jobs?verify=$stamp"',
+  '"/api/omni/import"',
+]) assert.ok(workflow.includes(endpoint), "Post-deploy rights gate must verify " + endpoint);
+assert.ok(workflow.includes("OmniPortal is disabled pending rights approval.") && workflow.includes("assert_omni_api_disabled POST"), "Every checked OmniPortal API must fail closed with the explicit disabled response, including POST import.");
+
 console.log("Production deploy safety gate tests passed.");
