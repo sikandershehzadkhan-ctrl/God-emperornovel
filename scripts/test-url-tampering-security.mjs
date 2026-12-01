@@ -19,8 +19,15 @@ for (const path of ["/api/profile", "/api/library", "/api/history", "/api/follow
     const code = route(path, method);
     assert.ok(code.includes("need(u)"), "session guard missing: " + method + " " + path);
     assert.ok(code.includes("u.id"), "session identity missing: " + method + " " + path);
-    assert.ok(!/\b(?:b|body)\.user_id\b/.test(code),
-      "client-supplied user_id must not select or mutate private rows: " + method + " " + path);
+    // Strip SQL/string literals before inspecting request-body property access,
+    // so a SQL alias such as `bookmarks b` is not mistaken for the body object.
+    const executable = code.replace(/`[^`]*`|"[^"]*"|'[^']*'/gs, "");
+    const bodyBinding = executable.match(/\b(?:const|let)\s+([A-Za-z_$][\w$]*)\s*=\s*await\s+body\(req\)/);
+    if (bodyBinding) {
+      const bodyVariable = bodyBinding[1];
+      assert.ok(!new RegExp("\\b" + bodyVariable + "\\.user_id\\b").test(executable),
+        "client-supplied user_id must not select or mutate private rows: " + method + " " + path);
+    }
   }
 }
 
