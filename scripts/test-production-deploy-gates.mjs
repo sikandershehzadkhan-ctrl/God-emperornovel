@@ -38,6 +38,8 @@ for (const endpoint of [
   '"/api/omni/status?verify=$stamp"',
   '"/api/omni/search?q=release-verification"',
   '"/api/omni/jobs?verify=$stamp"',
+  '"/api/omni/resolve?url=https%3A%2F%2Fexample.com"',
+  '"/api/omni/smart-unlock?novel_id=1"',
   '"/api/omni/import"',
 ]) assert.ok(workflow.includes(endpoint), "Post-deploy rights gate must verify " + endpoint);
 assert.ok(workflow.includes("OmniPortal is disabled pending rights approval.") && workflow.includes("assert_omni_api_disabled POST"), "Every checked OmniPortal API must fail closed with the explicit disabled response, including POST import.");
