@@ -43,7 +43,7 @@ for (const [path, method, predicate] of [
   ["/api/requests", "GET", "WHERE user_id=?"]
 ]) {
   const code = route(path, method);
-  assert.ok(code.includes(predicate) && /\\.bind\\(u\\.id(?:,|\\))/.test(code),
+  assert.ok(code.includes(predicate) && /[.]bind[(]u[.]id(?:,|[)])/.test(code),
     "private account query must bind its SQL owner predicate to the authenticated session: " + path);
 }
 
