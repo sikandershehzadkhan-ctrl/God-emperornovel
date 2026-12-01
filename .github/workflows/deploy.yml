@@ -346,6 +346,8 @@ jobs:
           assert_omni_api_disabled GET "/api/omni/status?verify=$stamp"
           assert_omni_api_disabled GET "/api/omni/search?q=release-verification"
           assert_omni_api_disabled GET "/api/omni/jobs?verify=$stamp"
+          assert_omni_api_disabled GET "/api/omni/resolve?url=https%3A%2F%2Fexample.com"
+          assert_omni_api_disabled GET "/api/omni/smart-unlock?novel_id=1"
           assert_omni_api_disabled POST "/api/omni/import"
           echo "Verified OmniPortal page and API remain closed until rights approval."
 
