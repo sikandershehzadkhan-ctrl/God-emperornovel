@@ -6,7 +6,7 @@ const registry = JSON.parse(readFileSync(new URL("../docs/architecture/API-AUTHO
 
 function route(path, method) {
   const pathLiterals = ['"' + path + '"', "'" + path + "'"];
-  const methodLiterals = method ? ['&&m==="' + method + '"', "&&m==='" + method + "'"] : [""];
+  const methodLiterals = method && method !== "ANY" ? ['&&m==="' + method + '"', "&&m==='" + method + "'"] : [""];
   const markers = pathLiterals.flatMap(pathLiteral =>
     methodLiterals.map(methodLiteral => "if(p===" + pathLiteral + methodLiteral)
   );
