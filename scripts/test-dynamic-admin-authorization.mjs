@@ -26,7 +26,7 @@ for (const [marker, sample, method] of dynamicAdminRoutes) {
 // Admin authority must come from the server-loaded session role, never request input.
 const helper = source.slice(source.indexOf("const admin=u=>"), source.indexOf("const author=u=>"));
 assert.ok(helper.includes('u?.role==="admin"'), "admin guard must inspect the authenticated user role");
-assert.ok(!/\\b(?:req|body|headers)\\b/.test(helper),
+assert.ok(!/(^|[^A-Za-z0-9_$])(?:req|body|headers)(?=$|[^A-Za-z0-9_$])/.test(helper),
   "admin guard must not derive privilege from client-controlled request data");
 
 console.log("PASS: dynamic admin object routes enforce the session-derived administrator role.");
