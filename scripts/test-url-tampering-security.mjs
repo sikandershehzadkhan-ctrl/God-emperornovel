@@ -10,8 +10,8 @@ function route(path, method) {
   const markers = pathLiterals.flatMap(pathLiteral =>
     methodLiterals.map(methodLiteral => "if(p===" + pathLiteral + methodLiteral)
   );
-  const starts = markers.map(marker => worker.indexOf(marker)).filter(index => index >= 0);
-  const start = starts.length ? Math.min(...starts) : -1;
+  const marker = markers.find(candidate => worker.includes(candidate));
+  const start = marker ? worker.indexOf(marker) : -1;
   assert.ok(start >= 0, "route missing: " + (method || "ANY") + " " + path);
   const next = worker.indexOf("\n if(p===", start + marker.length);
   return worker.slice(start, next < 0 ? start + 6000 : next);
