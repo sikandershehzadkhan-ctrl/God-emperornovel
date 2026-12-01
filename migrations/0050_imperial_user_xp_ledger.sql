@@ -33,3 +33,11 @@ CREATE INDEX IF NOT EXISTS idx_imperial_xp_user_time
 
 CREATE INDEX IF NOT EXISTS idx_imperial_xp_time_user
   ON imperial_xp_ledger(created_at DESC, user_id);
+
+-- Awards are append-only: corrections must be new system_correction events.
+-- Account deletion remains the deliberate FK-cascade exception.
+CREATE TRIGGER IF NOT EXISTS imperial_xp_ledger_reject_update
+BEFORE UPDATE ON imperial_xp_ledger
+BEGIN
+  SELECT RAISE(ABORT, 'imperial XP ledger is append-only; insert a correction event');
+END;
