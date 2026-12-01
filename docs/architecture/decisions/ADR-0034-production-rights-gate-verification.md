@@ -18,8 +18,7 @@ Keep OmniPortal disabled until the required rights approval is complete. Extend 
 
 1. `GET /omniportal` to return HTTP 404.
 2. The disabled page response to include `noindex,nofollow`.
-3. `GET /api/omni/status`, `GET /api/omni/search`, and `GET /api/omni/jobs` to return HTTP 404 with the explicit message `OmniPortal is disabled pending rights approval.`.
-4. `POST /api/omni/import` to return the same explicit disabled HTTP 404 response.
+3. Every existing OmniPortal API route, including `GET /api/omni/status`, `GET /api/omni/search`, `GET /api/omni/resolve`, `GET /api/omni/jobs`, `GET /api/omni/smart-unlock`, and `POST /api/omni/import`, to return HTTP 404 with the explicit message `OmniPortal is disabled pending rights approval.`.
 
 Extend the production deployment gate test so these checks cannot silently disappear from the workflow.
 
