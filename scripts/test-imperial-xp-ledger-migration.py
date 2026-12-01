@@ -4,7 +4,7 @@ from pathlib import Path
 migration = Path("migrations/0050_imperial_user_xp_ledger.sql").read_text(encoding="utf-8")
 db = sqlite3.connect(":memory:")
 db.execute("PRAGMA foreign_keys = ON")
-db.execute("""
+db.executescript("""
 CREATE TABLE users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   username TEXT NOT NULL UNIQUE,
@@ -32,11 +32,10 @@ assert db.execute(
     "SELECT imperial_rank_visibility FROM users WHERE id=?", (user_id,)
 ).fetchone()[0] == 0
 
-db.execute(
-    """INSERT INTO imperial_xp_ledger(user_id,xp_delta,event_type,source_event_key)
-       VALUES(?,?,?,?)""",
-    (user_id, 100, "chapter_reading_milestone", "chapter-completion:reader-1:chapter-9"),
-)
+insert_award = """INSERT INTO imperial_xp_ledger(user_id,xp_delta,event_type,source_event_key)
+                  VALUES(?,?,?,?)"""
+db.execute(insert_award, (user_id, 100, "chapter_reading_milestone",
+                          "chapter-completion:reader-1:chapter-9"))
 assert db.execute(
     "SELECT SUM(xp_delta) FROM imperial_xp_ledger WHERE user_id=?", (user_id,)
 ).fetchone()[0] == 100
@@ -48,41 +47,37 @@ def must_reject(sql, params, label):
         return
     raise AssertionError("Expected database to reject " + label)
 
-must_reject(
-    "INSERT INTO imperial_xp_ledger(user_id,xp_delta,event_type,source_event_key) VALUES(?,?,?,?)",
-    (user_id, 50, "chapter_reading_milestone", "chapter-completion:reader-1:chapter-9"),
-    "a duplicate idempotency key",
-)
-must_reject(
-    "INSERT INTO imperial_xp_ledger(user_id,xp_delta,event_type,source_event_key) VALUES(?,?,?,?)",
-    (user_id, 0, "chapter_reading_milestone", "zero-xp"),
-    "zero XP",
-)
-must_reject(
-    "INSERT INTO imperial_xp_ledger(user_id,xp_delta,event_type,source_event_key) VALUES(?,?,?,?)",
-    (user_id, 10, "untrusted_client_award", "bad-event-type"),
-    "an unsupported event type",
-)
-must_reject(
-    "INSERT INTO imperial_xp_ledger(user_id,xp_delta,event_type,source_event_key) VALUES(?,?,?,?)",
-    (9999, 10, "review_published", "unknown-user"),
-    "an XP row for a nonexistent user",
-)
-must_reject(
-    "UPDATE users SET imperial_rank_visibility=2 WHERE id=?",
-    (user_id,),
-    "an invalid public-rank visibility value",
-)
+must_reject(insert_award, (user_id, 50, "chapter_reading_milestone",
+                           "chapter-completion:reader-1:chapter-9"),
+            "a duplicate idempotency key")
+must_reject(insert_award, (user_id, 0, "chapter_reading_milestone", "zero-xp"),
+            "zero XP")
+must_reject(insert_award, (user_id, 10, "untrusted_client_award", "bad-event-type"),
+            "an unsupported event type")
+must_reject(insert_award, (9999, 10, "review_published", "unknown-user"),
+            "an XP row for a nonexistent user")
+must_reject("UPDATE users SET imperial_rank_visibility=2 WHERE id=?", (user_id,),
+            "an invalid public-rank visibility value")
 
 db.execute("UPDATE users SET imperial_rank_visibility=1 WHERE id=?", (user_id,))
 assert db.execute(
     "SELECT imperial_rank_visibility FROM users WHERE id=?", (user_id,)
 ).fetchone()[0] == 1
 
+must_reject("UPDATE imperial_xp_ledger SET xp_delta=999 WHERE user_id=?", (user_id,),
+            "an in-place XP award rewrite")
+must_reject("UPDATE imperial_xp_ledger SET source_event_key='rewritten' WHERE user_id=?", (user_id,),
+            "an idempotency-key rewrite")
+
+# Account deletion is the explicitly documented privacy/cascade exception.
 db.execute("DELETE FROM users WHERE id=?", (user_id,))
 assert db.execute("SELECT COUNT(*) FROM imperial_xp_ledger").fetchone()[0] == 0
 
 indexes = {row[1] for row in db.execute("PRAGMA index_list(imperial_xp_ledger)")}
 assert "idx_imperial_xp_user_time" in indexes
 assert "idx_imperial_xp_time_user" in indexes
-print("Imperial XP ledger migration tests passed: constraints, idempotency, visibility, indexes, and account cascade.")
+triggers = {row[0] for row in db.execute(
+    "SELECT name FROM sqlite_master WHERE type='trigger' AND tbl_name='imperial_xp_ledger'"
+)}
+assert "imperial_xp_ledger_reject_update" in triggers
+print("Imperial XP ledger tests passed: constraints, idempotency, append-only updates, privacy cascade, and indexes.")
