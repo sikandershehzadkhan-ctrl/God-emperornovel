@@ -44,4 +44,10 @@ for (const endpoint of [
 ]) assert.ok(workflow.includes(endpoint), "Post-deploy rights gate must verify " + endpoint);
 assert.ok(workflow.includes("OmniPortal is disabled pending rights approval.") && workflow.includes("assert_omni_api_disabled POST"), "Every checked OmniPortal API must fail closed with the explicit disabled response, including POST import.");
 
+
+assert.ok(workflow.includes("Verify production sitemap index, static sitemap, and robots policy"), "Production deploy must verify live sitemap and robots endpoints.");
+assert.ok(workflow.includes("'<sitemapindex'") && workflow.includes('"$base/sitemap-static.xml?verify=$stamp"'), "Production sitemap verification must require the dynamic index and reachable static child.");
+assert.ok(workflow.includes('Sitemap: $base/sitemap.xml') && workflow.includes("Disallow: /api/"), "Production robots verification must advertise the canonical sitemap and exclude API crawling.");
+assert.ok(workflow.includes('"$base/omniportal"') && workflow.includes('private_path in /admin /account /library /author /login /register'), "Production static sitemap verification must exclude OmniPortal and private account surfaces.");
+
 console.log("Production deploy safety gate tests passed.");

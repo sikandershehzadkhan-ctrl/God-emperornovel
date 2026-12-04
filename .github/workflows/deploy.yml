@@ -308,6 +308,47 @@ jobs:
           fi
           echo "Verified direct /discover, /author and /admin shells plus the protected author application API route."
 
+      - name: Verify production sitemap index, static sitemap, and robots policy
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://god-emperornovel.sikandershehzadkhan.workers.dev"
+          stamp="$(date +%s%N)"
+
+          index_status="$(curl --silent --show-error --max-time 20 -H 'Cache-Control: no-cache' -o /tmp/imperial-sitemap-index.xml -w '%{http_code}' "$base/sitemap.xml?verify=$stamp" || true)"
+          if [ "$index_status" != "200" ] || ! grep -Fq '<sitemapindex' /tmp/imperial-sitemap-index.xml || ! grep -Fq "$base/sitemap-static.xml" /tmp/imperial-sitemap-index.xml; then
+            echo "::error::Production /sitemap.xml returned HTTP $index_status or did not serve the expected sitemap index with its static child."
+            cat /tmp/imperial-sitemap-index.xml 2>/dev/null || true
+            exit 1
+          fi
+          echo "Verified production sitemap index and static child reference."
+
+          static_status="$(curl --silent --show-error --max-time 20 -H 'Cache-Control: no-cache' -o /tmp/imperial-sitemap-static.xml -w '%{http_code}' "$base/sitemap-static.xml?verify=$stamp" || true)"
+          if [ "$static_status" != "200" ] || ! grep -Fq '<urlset' /tmp/imperial-sitemap-static.xml; then
+            echo "::error::Production /sitemap-static.xml returned HTTP $static_status or did not serve a URL set."
+            cat /tmp/imperial-sitemap-static.xml 2>/dev/null || true
+            exit 1
+          fi
+          if grep -Fq "$base/omniportal" /tmp/imperial-sitemap-static.xml; then
+            echo "::error::Rights-gated OmniPortal was found in the production static sitemap."
+            exit 1
+          fi
+          for private_path in /admin /account /library /author /login /register; do
+            if grep -Fq "$base$private_path" /tmp/imperial-sitemap-static.xml; then
+              echo "::error::Private route $private_path was found in the production static sitemap."
+              exit 1
+            fi
+          done
+          echo "Verified static sitemap excludes OmniPortal and private account surfaces."
+
+          robots_status="$(curl --silent --show-error --max-time 20 -H 'Cache-Control: no-cache' -o /tmp/imperial-robots.txt -w '%{http_code}' "$base/robots.txt?verify=$stamp" || true)"
+          if [ "$robots_status" != "200" ] || ! grep -Fq "Sitemap: $base/sitemap.xml" /tmp/imperial-robots.txt || ! grep -Fq 'Disallow: /api/' /tmp/imperial-robots.txt; then
+            echo "::error::Production /robots.txt returned HTTP $robots_status or did not advertise the canonical sitemap and API crawl exclusion."
+            cat /tmp/imperial-robots.txt 2>/dev/null || true
+            exit 1
+          fi
+          echo "Verified robots.txt advertises the canonical sitemap and discourages API crawling."
+
       - name: Verify rights-gated OmniPortal shutdown after deployment
         shell: bash
         run: |
