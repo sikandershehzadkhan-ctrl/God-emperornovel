@@ -308,3 +308,46 @@ jobs:
           fi
           echo "Verified direct /discover, /author and /admin shells plus the protected author application API route."
 
+      - name: Verify rights-gated OmniPortal shutdown after deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://god-emperornovel.sikandershehzadkhan.workers.dev"
+          stamp="$(date +%s%N)"
+          page_status="$(curl --silent --show-error --max-time 20 -o /tmp/imperial-omni-page.html -w '%{http_code}' "$base/omniportal?verify=$stamp" || true)"
+          if [ "$page_status" != "404" ]; then
+            echo "::error::Disabled OmniPortal page returned HTTP $page_status; expected 404."
+            exit 1
+          fi
+          grep -Eiq 'noindex[[:space:]]*,[[:space:]]*nofollow' /tmp/imperial-omni-page.html || {
+            echo "::error::Disabled OmniPortal page is missing its noindex,nofollow directive."
+            exit 1
+          }
+
+          assert_omni_api_disabled() {
+            method="$1"
+            path="$2"
+            response_file="$(mktemp)"
+            if [ "$method" = "POST" ]; then
+              status="$(curl --silent --show-error --max-time 20 -X POST -H 'Content-Type: application/json' --data '{}' -o "$response_file" -w '%{http_code}' "$base$path" || true)"
+            else
+              status="$(curl --silent --show-error --max-time 20 -o "$response_file" -w '%{http_code}' "$base$path" || true)"
+            fi
+            if [ "$status" != "404" ] || ! grep -Fq 'OmniPortal is disabled pending rights approval.' "$response_file"; then
+              echo "::error::Rights-gated OmniPortal endpoint $method $path returned HTTP $status or an unexpected response; expected the explicit disabled 404."
+              cat "$response_file"
+              rm -f "$response_file"
+              exit 1
+            fi
+            rm -f "$response_file"
+            echo "Verified disabled endpoint: $method $path"
+          }
+
+          assert_omni_api_disabled GET "/api/omni/status?verify=$stamp"
+          assert_omni_api_disabled GET "/api/omni/search?q=release-verification"
+          assert_omni_api_disabled GET "/api/omni/jobs?verify=$stamp"
+          assert_omni_api_disabled GET "/api/omni/resolve?url=https%3A%2F%2Fexample.com"
+          assert_omni_api_disabled GET "/api/omni/smart-unlock?novel_id=1"
+          assert_omni_api_disabled POST "/api/omni/import"
+          echo "Verified OmniPortal page and API remain closed until rights approval."
+
