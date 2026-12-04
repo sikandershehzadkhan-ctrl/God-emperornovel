@@ -25,7 +25,9 @@ jobs:
   deploy:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.confirm_production_deploy == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # This job performs remote D1 mutations before Worker publication and post-deploy verification.
+    # Leave enough time for the entire guarded sequence to finish without a mid-release timeout.
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
