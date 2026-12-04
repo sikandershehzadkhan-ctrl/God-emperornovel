@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 
 const workflow = fs.readFileSync(".github/workflows/deploy.yml", "utf8");
+assert.match(workflow, /jobs:\s*\n\s+deploy:\s*\n(?:[^\n]*\n)*?\s+timeout-minutes:\s*(?:2[5-9]|[3-9]\d|\d{3,})\b/, "Production deploy must have at least 25 minutes to avoid timing out after remote D1 mutation.");
 assert.ok(workflow.includes("workflow_dispatch:"), "Production deploy must remain manual.");
 assert.ok(workflow.includes("confirm_production_deploy"), "Production deploy must require an explicit confirmation input.");
 assert.ok(workflow.includes("inputs.confirm_production_deploy == 'true'"), "Production job must be gated by the explicit true confirmation.");
