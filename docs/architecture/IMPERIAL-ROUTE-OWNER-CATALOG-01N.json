@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "name": "Imperial Novel route accountability owner catalog",
+  "purpose": "Defines accountable domain identifiers for public-page route ownership. This catalog is intentionally separate from repository path ownership, which is governed exclusively by SHARED-SURFACE-OWNERSHIP.json schema v2.",
+  "owners": [
+    {
+      "id": "architecture-governance",
+      "purpose": "Architecture decisions, route policy, governance and platform-wide standards."
+    },
+    {
+      "id": "data-platform",
+      "purpose": "Database schema, data integrity, migrations and data lifecycle."
+    },
+    {
+      "id": "design-system",
+      "purpose": "Visual identity, design tokens, themes and reusable interface foundations."
+    },
+    {
+      "id": "developer-experience",
+      "purpose": "Build tooling, validation, engineering automation and developer workflows."
+    },
+    {
+      "id": "legacy-bundle-archive",
+      "purpose": "Historical source bundles retained for provenance; never authoritative runtime input."
+    },
+    {
+      "id": "legal-compliance",
+      "purpose": "Third-party notices, licensing, rights policy and compliance obligations."
+    },
+    {
+      "id": "platform-operations",
+      "purpose": "Cloudflare infrastructure, deployment operations, CI and release controls."
+    },
+    {
+      "id": "release-archive",
+      "purpose": "Historical deployment notes and trigger archives; not live configuration."
+    },
+    {
+      "id": "web-experience",
+      "purpose": "Browser-delivered pages, navigation, reader interface and accessible user experience."
+    },
+    {
+      "id": "worker-platform",
+      "purpose": "Cloudflare Worker routes, APIs, authorization, sitemap and server-side domain logic."
+    }
+  ]
+}
