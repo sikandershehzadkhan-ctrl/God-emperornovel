@@ -1,16 +1,12 @@
 name: Imperial Novel Read-Only Production D1 Audit
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/audit-production-d1.yml'
   workflow_dispatch:
     inputs:
       confirm_read_only_audit:
         description: "Confirm this is a read-only production database audit"
         required: true
-        default: "yes"
+        default: "no"
         type: choice
         options:
           - "no"
@@ -25,7 +21,7 @@ concurrency:
 
 jobs:
   audit:
-    if: ${{ github.event_name == 'push' || inputs.confirm_read_only_audit == 'yes' }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.confirm_read_only_audit == 'yes' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
