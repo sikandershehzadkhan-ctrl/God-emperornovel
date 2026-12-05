@@ -600,10 +600,10 @@ The current open PR stack contains substantial overlapping work. The most releva
 
 | PR | Work | Current state | Dependency / next gate |
 |---|---|---|---|
-| #384 | Canonical D1 migrations and data-integrity foundation, including migration 0050 | Draft, based on current main | Reconcile exact diff and current-main CI; complete remote read-only schema inventory, applied-migration/checksum reconciliation, backup and restore rehearsal, production-shaped rehearsal and explicit release approval before production D1 changes |
-| #399 | Protected Imperial member ranks and leaderboard | Draft, based on main | Depends on migration 0050 in #384; founder environment identity remains intentionally unconfigured pending verified owner account ID |
-| #400 | Server-backed reading-session/completion schema, migration 0051 | Draft, based on #384 branch | Must follow #384 and migration 0050; still needs a separately reviewed Worker/API and reader integration |
-| #391 | Tiptap dependency remediation on current main | Draft, based on main | Reconcile with the already merged 17.24.0 rich-text editor work and verify the exact current package versions before selecting a dependency PR |
+| #384 | Canonical D1 migrations and data-integrity foundation, including migration 0050 | Draft; branch is 46 commits behind and 117 ahead of current main; GitHub reports mergeable=false | Rebase/reconcile the 158-file diff onto current main and rerun exact-head CI before review; complete remote read-only schema inventory, applied-migration/checksum reconciliation, backup and restore rehearsal, production-shaped rehearsal and explicit release approval before production D1 changes |
+| #399 | Protected Imperial member ranks and leaderboard | Draft; branch is 45 commits behind and 38 ahead of current main; GitHub reports mergeable=false | Depends on migration 0050 in #384; rebase/reconcile after foundation sequencing; founder environment identity remains intentionally unconfigured pending verified owner account ID |
+| #400 | Server-backed reading-session/completion schema, migration 0051 | Draft, based on #384 branch; 4 commits behind and 17 ahead of #384 head | Must follow the reconciled #384 and migration 0050; still needs a separately reviewed Worker/API and reader integration |
+| #391 | Tiptap dependency remediation on current main | Draft; branch is 45 commits behind and 4 ahead of current main | Reconcile with the already merged 17.24.0 rich-text editor work and verify the exact current package versions before selecting a dependency PR |
 | #405 | FictionZone competitive-audit integration | Draft documentation PR | CI and review pending; no runtime or production change |
 
 **Critical release rule:** PR state, branch contents and draft descriptions are not production evidence. Do not merge an entire large stack merely to unlock one feature. Reconcile file-level overlap and dependency order, run checks on the exact candidate head, and preserve the production D1 backup/restore and approval gates.
@@ -620,3 +620,19 @@ Before adding a new fandom schema or new author analytics UI:
 5. Convert confirmed gaps into small, separately testable PRs. The first likely product gap after foundation reconciliation is a real, rights-aware fandom hub, not another tag alias.
 
 **No production D1 query, migration, Worker deployment, payment action or user-data mutation was performed during this source reconciliation.**
+
+
+### Branch-drift correction and current-main comparison (2026-12-05)
+
+A commit-graph comparison was run after inspecting the open pull-request metadata. The earlier descriptions that the foundation and rank branches were simply "based on current main" are too generous: those branches were created from older mainline commits and have since diverged.
+
+| Candidate | Ahead of comparison base | Behind comparison base | GitHub mergeable |
+|---|---:|---:|---|
+| #384 compared with current main | 117 | 46 | false |
+| #399 compared with current main | 38 | 45 | false |
+| #400 compared with #384 head | 17 | 4 | true |
+| #391 compared with current main | 4 | 45 | true |
+
+PR #384 changes 158 files, including `src/index.js`, `package.json`, `public/admin.html`, API authorization and route registries, shared ownership, workflows, migrations and production audit tooling. This is a broad foundation stack, not a narrow migration-only patch. GitHub's `mergeable=false` result is a hard stop for merge; the exact conflict set must be inspected after a fresh update/rebase.
+
+**Revised decision:** do not merge #384, #399, #400 or #391 as-is. First reconcile the foundation branch against the current main head, isolate essential changes, resolve source/registry/build conflicts, and run the full validation suite on the resulting exact head. Then rebase dependent rank and reader-session work in dependency order. The current comparison does not prove any PR is safe to merge, and no merge or production operation was attempted.
