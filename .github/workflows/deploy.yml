@@ -105,9 +105,9 @@ jobs:
           echo "Reviewed schema evidence digest: $PRODUCTION_SCHEMA_EVIDENCE_SHA256"
           echo "Checking that production has a populated migration ledger and the audited media_assets structure."
           evidence_output="$(npx --yes wrangler@4 d1 execute god-emperornovel-db --remote --command "SELECT CASE WHEN EXISTS(SELECT 1 FROM sqlite_master WHERE type='table' AND name='d1_migrations') THEN (SELECT COUNT(*) FROM d1_migrations) ELSE -1 END AS migration_ledger_rows, CASE WHEN EXISTS(SELECT 1 FROM sqlite_master WHERE type='table' AND name='media_assets') THEN 1 ELSE 0 END AS media_assets_present;")"
-          printf '%s\\n' "$evidence_output"
-          ledger_rows="$(printf '%s' "$evidence_output" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const m=s.match(/"migration_ledger_rows"\\s*:\\s*(-?\\d+)/);console.log(m?m[1]:"unknown")})')"
-          media_assets="$(printf '%s' "$evidence_output" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const m=s.match(/"media_assets_present"\\s*:\\s*(\\d+)/);console.log(m?m[1]:"unknown")})')"
+          printf '%s\n' "$evidence_output"
+          ledger_rows="$(printf '%s' "$evidence_output" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const m=s.match(/"migration_ledger_rows"\s*:\s*(-?\d+)/);console.log(m?m[1]:"unknown")})')"
+          media_assets="$(printf '%s' "$evidence_output" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const m=s.match(/"media_assets_present"\s*:\s*(\d+)/);console.log(m?m[1]:"unknown")})')"
           if [ "$ledger_rows" = "unknown" ] || [ "$ledger_rows" -le 0 ] 2>/dev/null; then
             echo "::error::Production release blocked: migration provenance ledger is absent, empty, or unreadable. Do not fabricate migration history."
             exit 1
