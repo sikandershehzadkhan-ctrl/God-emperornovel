@@ -54,7 +54,7 @@ assert.ok(workflow.includes('"$base/omniportal"') && workflow.includes('private_
 
 const schemaPreflightWorkflow = fs.readFileSync(".github/workflows/production-schema-preflight.yml", "utf8");
 assert.ok(schemaPreflightWorkflow.includes("workflow_dispatch:"), "Production schema preflight must be manually dispatched.");
-assert.ok(!/^\\s*push:/m.test(schemaPreflightWorkflow) && !/^\\s*pull_request:/m.test(schemaPreflightWorkflow) && !/^\\s*schedule:/m.test(schemaPreflightWorkflow),
+assert.ok(!/^\s*push:/m.test(schemaPreflightWorkflow) && !/^\s*pull_request:/m.test(schemaPreflightWorkflow) && !/^\s*schedule:/m.test(schemaPreflightWorkflow),
   "Production schema preflight must never run automatically from pushes, pull requests, or schedules.");
 assert.ok(schemaPreflightWorkflow.includes('default: "no"'), "Production schema preflight confirmation must default to no.");
 assert.ok(schemaPreflightWorkflow.includes("github.event_name == 'workflow_dispatch' && inputs.confirm_read_only_preflight == 'yes'"),
