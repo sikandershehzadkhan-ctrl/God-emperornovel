@@ -425,3 +425,130 @@ Read-only public-page comparison of Imperial Novel, WebNovel and WTR-LAB. No sig
 
 ### Confidence
 High confidence for the elements directly visible in the browser; medium/low for dynamically loaded sections; not assessed for authenticated, transactional, administrative, backend and competitor-only account features. No comparative numerical score is assigned until equivalent test scenarios and sample sizes are established.
+
+
+## FictionZone focused audit integration (2026-12-05)
+
+**Target correction:** This addendum concerns **https://fictionzone.net/**, not `fanfictionszone.net`. The latter was the incorrect domain in the earlier research prompt.
+
+**Evidence provenance:** The detailed findings below were supplied in a user-provided public-site audit on 2026-12-05. They have been integrated as *reported observations*, not independently re-fetched or re-tested by this repository change. Public-page observations, third-party estimates, public developer discussions, and inferences must remain separate. No private source code, admin account, database, authenticated-only content, or competitor system was accessed by this change.
+
+### Reported public surfaces
+
+The supplied audit reports the following routes and page behavior:
+
+| Surface | Reported observation | Evidence boundary |
+|---|---|---|
+| Homepage | Seasonal hero/banner, featured novel cards, substantive reader reviews, Discord invitation | Public page observation reported by auditor |
+| Browse | `/browse?sort=bookmarks`, numeric genre filters, numeric tag filters; cards show status, rating, chapter count and Saved count | Public page observation reported by auditor |
+| Novel hub | `/novel/{slug}`, synopsis, bookmark count and chapter list on pages that load | Partial; some slugs reportedly return Not Found or Sign In Required |
+| Gated route | `/omniportal/fq/{numeric-id}` shows Sign In Required | The reason for the gate is unknown; do not infer premium, licensing or anti-bot semantics |
+| Chapter list | Reportedly paginated in batches of 100 | Public developer discussion, not direct source-code inspection |
+| API gateway | Public developer discussion describes POST requests to `/api/__api_party/api-v1` with a path/query/method envelope | Third-party parser discussion; not a verified official API contract and not an integration target |
+| Reviews | Reader Reviews on novel pages and long-form review excerpts on homepage | Public page observation reported by auditor |
+| Community | Discord invitation is a prominent public community path | Does not prove the existence or absence of authenticated on-site community tools |
+| Advertising | Third-party technology reports identify Google AdSense / Google analytics tooling; chapter-ad insertion is reported by a public parser issue | Third-party evidence; exact placement and current behavior require direct verification |
+
+### Reported strengths worth studying
+
+1. **Catalog scanability:** novel cards expose completion status, rating, chapter count and saved count together.
+2. **Review editorial surface:** long-form reader reviews appear on the homepage, giving reader opinion a prominent discovery role.
+3. **Familiar discovery primitives:** genre/tag filtering and saved-count sorting provide understandable starting points.
+4. **Community invitation:** Discord is presented as a low-friction place to connect readers and writers.
+5. **Long-form serial content:** the reported chapter pagination indicates the product is designed around novels with large chapter counts.
+
+These are product patterns to evaluate, not designs or assets to reproduce.
+
+### Reported weaknesses and confidence
+
+| Finding | Confidence classification | Imperial Novel response |
+|---|---|---|
+| Some indexed novel pages return Not Found | Reported public observation | Provide durable removed-work states, correct HTTP status, canonical/redirect policy where a legitimate replacement exists, and sitemap cleanup |
+| Some routes show an unexplained Sign In Required wall | Reported public observation; gate purpose unknown | State the exact reason for access: account-required, paid, age-restricted, rights-restricted or unavailable |
+| Chapter lists are limited to 100 links per request | Reported public parser discussion | Support scalable TOC pagination, jump-to-chapter, and search without imposing a small total-chapter ceiling |
+| Chapter advertisements may be mixed into text | Reported public parser issue | Keep ads outside chapter prose; preserve clear separation between editorial content and advertising |
+| Tags appear inconsistent/free-text in sampled surfaces | Reported partial observation | Use controlled, structured taxonomy with aliases, autocomplete, validation and include/exclude filters |
+| No public author dashboard or payout workflow was verified | Absence in the auditor's public sample, not proof of nonexistence | Verify Imperial Novel's own author lifecycle end to end; do not claim competitor absence as a fact |
+| No dedicated ranking families were verified beyond saved sorting | Absence in the auditor's public sample, not proof of nonexistence | Provide transparent rankings only when their underlying data and anti-abuse controls exist |
+| No Terms/Privacy/DMCA pages were found in the audit | Search/index absence, not proof of legal-page absence | Verify Imperial Novel's own legal pages directly and keep rights/report/appeal workflows public |
+| Traffic estimates vary materially across third-party sources | Conflicting third-party estimates | Treat traffic claims as directional only; do not use them for revenue forecasts or competitor scoring |
+
+### Product decisions for Imperial Novel
+
+**P0 — Build on the existing architecture, do not duplicate it**
+
+- Keep the canonical route registry and use readable, stable slugs for public genre, tag, fandom, author, novel and chapter pages.
+- Audit existing browse, search, novel detail, reader, library, author and ranking flows before proposing new routes or tables.
+- Maintain server-side authorization and resource ownership for every private reader, author and administrator resource.
+- Make public novel pages crawlable and ensure private, draft, unpublished and rights-ineligible content is excluded from public sitemap output.
+- Provide a deliberate removed/unavailable work page and appropriate HTTP status. Never silently recycle a deleted slug for unrelated content.
+- Keep reader chapter prose free from injected advertisements.
+- Provide explicit access labels for account-required, paid, age-restricted, rights-restricted and unavailable states.
+
+**P1 — Improve discovery and community**
+
+- Structured genres, tags, aliases, fandoms and content warnings with validated relationships.
+- Search across title, alternate title, author, synopsis, genre, tags, fandom and language.
+- Reviews with read-progress eligibility, verified-reader context, moderation, author response and transparent rating counts.
+- Threaded chapter discussions with spoiler controls, reporting, blocking, moderation and notification preferences.
+- Rankings for rising, trending, best-rated, popular-this-week, new releases and latest updates only when each has a documented formula, minimum sample rules, anti-manipulation checks and honest empty states.
+- Large-table-of-contents support: pagination or incremental loading, jump-to-chapter, chapter search and clear progress.
+
+**P1 — Make the creator promise real**
+
+- Verify the existing Author Studio from draft creation through save, preview, submission, moderation, publication and revision.
+- Record rights declaration and evidence before public publication.
+- Provide accurate analytics only from measured events and explain metric definitions.
+- Do not expose earnings, payout dates or payment promises until the server-side ledger, provider, eligibility, refund and payout workflows are complete and approved.
+
+**P2 — Monetization and offline**
+
+- Keep monetization staged behind rights, accounting, payment-provider and refund readiness.
+- Any paid chapter model must be limited to content for which Imperial Novel has the relevant commercial rights.
+- Offline downloads must honor author permissions, user entitlements, storage limits, revocation and deletion rules.
+- No bulk scraping, unauthorized mirroring, or third-party catalog ingestion.
+
+### Rights and safety policy reaffirmed
+
+A public novel, translation, cover, fandom universe, illustration or chapter is not free for Imperial Novel to copy or monetize merely because it can be viewed or downloaded elsewhere. Fanfiction may involve third-party intellectual property and must not be assumed commercially licensable. Require a documented content-rights classification, permissions and restrictions, attribution, takedown/report path, review and appeal process. Do not build an ingestion connector for FictionZone or any other competitor from this audit.
+
+### Architecture implications
+
+The supplied audit's proposed API observations are not a reason to adopt FictionZone's endpoint design. Imperial Novel remains on its existing Cloudflare Workers + D1 architecture, Worker-controlled APIs, vanilla-JS application and React islands. Any route, schema, API or shared ownership change must follow the repository's existing route registry, authorization registry, migration governance, ownership rules and ADR requirements.
+
+SEO requirements to test against our own source and production:
+- One canonical URL for each public novel and chapter.
+- Stable slugs and safe redirects on legitimate slug changes.
+- Sitemap partitions for eligible novels, chapters, authors, genres, tags and fandoms.
+- Accurate title, description, canonical and structured metadata derived from real records.
+- Noindex for private, draft, account, admin and rights-ineligible surfaces.
+- Useful not-found and removed-content handling that does not leak private information.
+
+Performance requirements:
+- Measure real browser LCP, INP and CLS on representative Android devices and constrained networks.
+- Separate Worker response time, D1 query time, asset delivery, client boot and first useful content.
+- Lazy-load below-the-fold covers, reserve image dimensions and avoid blocking third-party scripts.
+- Do not adopt competitor performance claims or third-party traffic estimates as our own measurements.
+
+### Implementation sequence and gates
+
+1. **Repository reconciliation:** map each proposed capability to current source, API, route, D1 schema, open PR and production evidence. Mark it existing, partial, missing, blocked or not verified.
+2. **Foundation safety:** resolve the canonical D1 migration branch and release evidence before production schema work. Do not merge a large draft stack merely because its title sounds foundational.
+3. **Critical product truth:** verify current production catalog, rights eligibility, route behavior and real user flows. Do not fabricate content or activity.
+4. **Reader and catalog:** prioritize first useful content, low-glare reader preferences, large TOC navigation, structured taxonomy and accurate access states.
+5. **Creator lifecycle:** verify author draft/review/publish and safe structured chapter rendering, then analytics and earnings readiness.
+6. **Community and rankings:** build only against real, permissioned data with moderation and published formulas.
+7. **Legal and monetization:** publish and test policies, reporting, takedown, appeals and payment controls before monetization.
+8. **Release verification:** passing CI, merged source, successful deployment and verified live behavior are separate milestones.
+
+### Explicit non-goals
+
+- Do not copy FictionZone's branding, layouts pixel-for-pixel, covers, story text, translations, illustrations or private implementation.
+- Do not scrape or mirror its catalog.
+- Do not call its reported API gateway.
+- Do not infer backend language, database, source code, internal ranking formulas or security posture from public observations.
+- Do not treat the absence of a page in search results as proof that the page does not exist.
+- Do not treat estimated traffic as verified visits.
+- Do not expand the roadmap with duplicate versions of features already present in Imperial Novel.
+
+**Status:** FictionZone's supplied audit has been integrated as a competitive research input. It is not an independent re-audit, a source-code review of FictionZone, or proof that any proposed Imperial Novel feature is implemented. The next engineering task is source-backed reconciliation against current `main`, open pull requests and production evidence.
