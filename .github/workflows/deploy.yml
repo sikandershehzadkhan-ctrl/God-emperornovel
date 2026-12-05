@@ -99,10 +99,25 @@ jobs:
             exit 1
           fi
           if [[ ! "${PRODUCTION_SCHEMA_EVIDENCE_SHA256:-}" =~ ^[a-fA-F0-9]{64}$ ]]; then
-            echo "::error::Production release blocked: set IMPERIAL_PRODUCTION_SCHEMA_EVIDENCE_SHA256 to the SHA-256 digest of the reviewed schema provenance and restore-rehearsal evidence."
+            echo "::error::Production release blocked: set IMPERIAL_PRODUCTION_SCHEMA_EVIDENCE_SHA256 to the SHA-256 digest of docs/operations/production-schema-release-attestation.json."
             exit 1
           fi
-          echo "Reviewed schema evidence digest: $PRODUCTION_SCHEMA_EVIDENCE_SHA256"
+          evidence_file="docs/operations/production-schema-release-attestation.json"
+          if [ ! -f "$evidence_file" ]; then
+            echo "::error::Production release blocked: the reviewed schema evidence file is missing from this commit."
+            exit 1
+          fi
+          actual_evidence_sha256="$(sha256sum "$evidence_file" | awk '{print $1}')"
+          if [ "$actual_evidence_sha256" != "$PRODUCTION_SCHEMA_EVIDENCE_SHA256" ]; then
+            echo "::error::Production release blocked: the configured evidence digest does not match the exact evidence file in this commit."
+            exit 1
+          fi
+          evidence_status="$(node -e 'const d=require("./docs/operations/production-schema-release-attestation.json"); process.stdout.write(typeof d.releaseStatus === "string" ? d.releaseStatus : "unknown")')"
+          if [ "$evidence_status" != "approved" ]; then
+            echo "::error::Production release blocked: the committed schema evidence is not marked approved after review."
+            exit 1
+          fi
+          echo "Verified committed schema evidence digest: $actual_evidence_sha256"
           echo "Checking that production has a populated migration ledger and the audited media_assets structure."
           evidence_output="$(npx --yes wrangler@4 d1 execute god-emperornovel-db --remote --command "SELECT CASE WHEN EXISTS(SELECT 1 FROM sqlite_master WHERE type='table' AND name='d1_migrations') THEN (SELECT COUNT(*) FROM d1_migrations) ELSE -1 END AS migration_ledger_rows, CASE WHEN EXISTS(SELECT 1 FROM sqlite_master WHERE type='table' AND name='media_assets') THEN 1 ELSE 0 END AS media_assets_present;")"
           printf '%s\n' "$evidence_output"

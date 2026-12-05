@@ -62,6 +62,10 @@ assert.ok(workflow.includes("IMPERIAL_PRODUCTION_SCHEMA_RELEASE_APPROVED") && wo
   "Production release must require an explicit reviewed schema approval variable.");
 assert.ok(workflow.includes("IMPERIAL_PRODUCTION_SCHEMA_EVIDENCE_SHA256") && workflow.includes("^[a-fA-F0-9]{64}$"),
   "Production release must require a valid SHA-256 digest for the reviewed evidence bundle.");
+assert.ok(workflow.includes('sha256sum "$evidence_file"') && workflow.includes('!= "$PRODUCTION_SCHEMA_EVIDENCE_SHA256"'),
+  "Production release must compare the configured digest to the exact committed evidence file.");
+assert.ok(workflow.includes('docs/operations/production-schema-release-attestation.json') && workflow.includes('evidence_status" != "approved"'),
+  "Production release must require a committed, explicitly approved schema evidence artifact.");
 assert.ok(workflow.includes("name='d1_migrations'") && workflow.includes("migration_ledger_rows") && workflow.includes("name='media_assets'"),
   "Production release must fail closed when the migration ledger or audited media_assets table is absent.");
 assert.ok(workflow.includes("Do not fabricate migration history."), "Missing migration provenance must never be repaired by fabricating history.");

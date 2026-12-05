@@ -13,7 +13,7 @@ The read-only production audit found that the live D1 database has no standard `
 The production deployment workflow must stop before any D1 migration or Worker publication unless all of the following are true:
 
 1. An operator has explicitly set the repository variable `IMPERIAL_PRODUCTION_SCHEMA_RELEASE_APPROVED=true` after reviewing the complete schema provenance, checksum reconciliation, production-shaped rehearsal, and verified backup/restore rehearsal.
-2. `IMPERIAL_PRODUCTION_SCHEMA_EVIDENCE_SHA256` contains the 64-character SHA-256 digest of the exact reviewed evidence bundle.
+2. The commit contains `docs/operations/production-schema-release-attestation.json`, marked `releaseStatus: approved` only after review. `IMPERIAL_PRODUCTION_SCHEMA_EVIDENCE_SHA256` contains the 64-character SHA-256 digest of that exact file, and the workflow recomputes and compares the digest before accessing production D1.
 3. The live database has a populated `d1_migrations` ledger.
 4. The live database contains the audited `media_assets` table.
 
@@ -23,7 +23,7 @@ The workflow checks these conditions using read-only SQL before any migration ap
 
 - The current audited production database is expected to remain blocked until its migration provenance is reconstructed from trustworthy evidence and reconciled.
 - The approval variable is a deliberate release attestation, not a substitute for the evidence itself.
-- The evidence digest ties the operator's approval to a specific reviewed evidence bundle.
+- The evidence digest is checked against the exact committed JSON artifact, so a syntactically valid but unrelated digest cannot pass.
 - The gate does not perform a migration, restore, or deployment and does not itself prove that a restore rehearsal occurred.
 - Any later schema changes must update the evidence bundle and undergo a new review.
 

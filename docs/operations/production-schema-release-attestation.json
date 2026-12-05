@@ -1,0 +1,65 @@
+{
+  "format": "imperial-novel-production-schema-release-attestation/v1",
+  "releaseStatus": "blocked",
+  "database": "god-emperornovel-db",
+  "sourceAudit": {
+    "workflow": "audit-production-d1.yml",
+    "runId": 47519476109,
+    "jobId": 145672362308,
+    "auditDate": "2026-12-05",
+    "mode": "read-only"
+  },
+  "findings": {
+    "requiredCoreRuntimeTables": {
+      "present": 44,
+      "expected": 44
+    },
+    "totalApplicationAndSystemTables": 48,
+    "migrationLedger": {
+      "present": false,
+      "rows": null,
+      "provenance": "not established"
+    },
+    "coreSchemaVersion": "16.64.0",
+    "firstAdminBootstrap": "disabled-securely",
+    "releaseBaseline": {
+      "version": "17.22",
+      "mediaAssetsPresent": false,
+      "otherRequiredObjectsPresent": 9
+    },
+    "aggregates": {
+      "users": 3,
+      "activeAdmins": 1,
+      "novels": 1,
+      "chapters": 2,
+      "pendingDonations": 0,
+      "pendingNovelRequests": 0
+    },
+    "donationAudit": {
+      "rows": 0,
+      "duplicateReferenceGroups": 0
+    },
+    "querySafety": {
+      "rowsWritten": 0,
+      "changedDatabase": false,
+      "statements": "SELECT/PRAGMA only"
+    },
+    "recoveryBookmark": "returned; restore rehearsal not performed"
+  },
+  "blockers": [
+    "Standard D1 migration ledger is absent; historical migration provenance is not established.",
+    "media_assets is absent from production.",
+    "Repository migration checksums have not been reconciled against trustworthy production execution evidence.",
+    "Production-shaped migration rehearsal has not been completed.",
+    "Backup restore rehearsal has not been completed and verified."
+  ],
+  "releaseRequirements": [
+    "Reconstruct provenance only from trustworthy deployment artifacts, reviewed schema evidence, and exact migration checksums.",
+    "Reconcile every repository migration against verified production evidence without fabricating history.",
+    "Explain and resolve the missing media_assets table.",
+    "Complete a production-shaped migration rehearsal.",
+    "Complete and verify a backup restore rehearsal.",
+    "Obtain explicit owner approval after review."
+  ],
+  "safety": "This artifact records the read-only audit. It is not a production release approval."
+}
