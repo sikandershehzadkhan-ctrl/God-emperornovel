@@ -671,3 +671,25 @@ PR #384 changes 158 files, including `src/index.js`, `package.json`, `public/adm
 5. Re-fetch the sitemap, robots, OmniPortal page and all OmniPortal APIs. The release passes only when sitemap index/static/dynamic outputs match source and every disabled OmniPortal surface returns the expected 404 without indexing or exposing connector metadata.
 
 **Status:** Production release blocker reproduced on 2026-12-05. No production deployment or D1 mutation was attempted.
+
+
+### Deployment workflow and migration-set reconciliation (2026-12-05)
+
+Current-main source inspection after the live recheck found an additional release-safety dependency:
+
+- Main package version: `17.24.0`.
+- Main `migrations/` contains SQL migrations `0001` through `0011` only.
+- Draft PR #384 carries the proposed canonical migration stack `0012` through `0050` and extensive associated governance/tests/tooling; it is not merged.
+- The current manual `.github/workflows/deploy.yml` requires `confirm_production_deploy == 'true'`, recognizes production schema marker `16.64.0` (plus a narrowly checked legacy `16.12.1` compatibility case), and applies only migrations `0009`–`0011`.
+- The separate `production-schema-preflight.yml` is read-only and inventories live schema/tables/columns. It does not reconcile or apply the unmerged 0012–0050 stack.
+
+**Release decision:** do not dispatch the production deployment workflow for the current candidate. The workflow's schema baseline/migration set and the proposed canonical migration stack must be reconciled into one reviewed release plan. Do not merge or execute the 158-file PR #384 as-is. No deployment workflow was dispatched and no D1 query, mutation or migration was executed during this inspection.
+
+Safe order:
+1. Run the existing explicitly read-only production schema preflight and retain its artifact.
+2. Reconcile the actual production applied migration state and checksums with current main and the candidate migration set.
+3. Update the deployment and post-deploy workflows on a reviewed branch so source version, schema marker, migrations, sitemap and OmniPortal shutdown checks describe one coherent release.
+4. Run exact-head CI, production-shaped migration tests, and backup/restore rehearsal.
+5. Obtain the separate explicit production release approval only after every required gate passes.
+
+The fact that production currently serves an older Worker is not permission to bypass these gates.
