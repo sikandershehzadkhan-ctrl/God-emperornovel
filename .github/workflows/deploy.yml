@@ -85,6 +85,59 @@ jobs:
           fi
           npx --yes wrangler@4 whoami
 
+      - name: Require reviewed production schema provenance before any D1 mutation
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PRODUCTION_SCHEMA_RELEASE_APPROVED: ${{ vars.IMPERIAL_PRODUCTION_SCHEMA_RELEASE_APPROVED }}
+          PRODUCTION_SCHEMA_EVIDENCE_SHA256: ${{ vars.IMPERIAL_PRODUCTION_SCHEMA_EVIDENCE_SHA256 }}
+        run: |
+          set -euo pipefail
+          if [ "${PRODUCTION_SCHEMA_RELEASE_APPROVED:-}" != "true" ]; then
+            echo "::error::Production release blocked: the reviewed schema provenance attestation is not explicitly approved."
+            exit 1
+          fi
+          if [[ ! "${PRODUCTION_SCHEMA_EVIDENCE_SHA256:-}" =~ ^[a-fA-F0-9]{64}$ ]]; then
+            echo "::error::Production release blocked: set IMPERIAL_PRODUCTION_SCHEMA_EVIDENCE_SHA256 to the SHA-256 digest of docs/operations/production-schema-release-attestation.json."
+            exit 1
+          fi
+          evidence_file="docs/operations/production-schema-release-attestation.json"
+          if [ ! -f "$evidence_file" ]; then
+            echo "::error::Production release blocked: the reviewed schema evidence file is missing from this commit."
+            exit 1
+          fi
+          actual_evidence_sha256="$(sha256sum "$evidence_file" | awk '{print $1}')"
+          if [ "$actual_evidence_sha256" != "$PRODUCTION_SCHEMA_EVIDENCE_SHA256" ]; then
+            echo "::error::Production release blocked: the configured evidence digest does not match the exact evidence file in this commit."
+            exit 1
+          fi
+          evidence_status="$(node -e 'const d=require("./docs/operations/production-schema-release-attestation.json"); process.stdout.write(typeof d.releaseStatus === "string" ? d.releaseStatus : "unknown")')"
+          if [ "$evidence_status" != "approved" ]; then
+            echo "::error::Production release blocked: the committed schema evidence is not marked approved after review."
+            exit 1
+          fi
+          evidence_checks="$(node -e 'const d=require("./docs/operations/production-schema-release-attestation.json"); const c=d.releaseChecks||{}; const required=["migrationProvenance","checksumReconciliation","mediaAssetsSchema","productionShapedMigrationRehearsal","backupRestoreRehearsal"]; const missing=required.filter(k=>c[k]!=="verified" && c[k]!=="passed"); if (!Array.isArray(d.blockers) || d.blockers.length!==0 || missing.length) { console.error("Unresolved blockers: "+(Array.isArray(d.blockers)?d.blockers.length:"missing blocker list")); console.error("Unverified release checks: "+(missing.join(", ")||"none")); process.exit(1); } process.stdout.write("all-required-checks-verified")')"
+          if [ "$evidence_checks" != "all-required-checks-verified" ]; then
+            echo "::error::Production release blocked: the evidence artifact still contains blockers or unverified release checks."
+            exit 1
+          fi
+          echo "Verified committed schema evidence digest: $actual_evidence_sha256"
+          echo "Checking that production has a populated migration ledger and the audited media_assets structure."
+          evidence_output="$(npx --yes wrangler@4 d1 execute god-emperornovel-db --remote --command "SELECT CASE WHEN EXISTS(SELECT 1 FROM sqlite_master WHERE type='table' AND name='d1_migrations') THEN (SELECT COUNT(*) FROM d1_migrations) ELSE -1 END AS migration_ledger_rows, CASE WHEN EXISTS(SELECT 1 FROM sqlite_master WHERE type='table' AND name='media_assets') THEN 1 ELSE 0 END AS media_assets_present;")"
+          printf '%s\n' "$evidence_output"
+          ledger_rows="$(printf '%s' "$evidence_output" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const m=s.match(/"migration_ledger_rows"\s*:\s*(-?\d+)/);console.log(m?m[1]:"unknown")})')"
+          media_assets="$(printf '%s' "$evidence_output" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const m=s.match(/"media_assets_present"\s*:\s*(\d+)/);console.log(m?m[1]:"unknown")})')"
+          if [ "$ledger_rows" = "unknown" ] || [ "$ledger_rows" -le 0 ] 2>/dev/null; then
+            echo "::error::Production release blocked: migration provenance ledger is absent, empty, or unreadable. Do not fabricate migration history."
+            exit 1
+          fi
+          if [ "$media_assets" != "1" ]; then
+            echo "::error::Production release blocked: audited media_assets schema is absent or unreadable."
+            exit 1
+          fi
+          echo "PASS: explicit evidence attestation, populated migration ledger, and media_assets presence verified."
+
       - name: Verify production schema compatibility before deployment
         shell: bash
         env:
