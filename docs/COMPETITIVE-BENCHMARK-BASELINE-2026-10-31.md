@@ -636,3 +636,38 @@ A commit-graph comparison was run after inspecting the open pull-request metadat
 PR #384 changes 158 files, including `src/index.js`, `package.json`, `public/admin.html`, API authorization and route registries, shared ownership, workflows, migrations and production audit tooling. This is a broad foundation stack, not a narrow migration-only patch. GitHub's `mergeable=false` result is a hard stop for merge; the exact conflict set must be inspected after a fresh update/rebase.
 
 **Revised decision:** do not merge #384, #399, #400 or #391 as-is. First reconcile the foundation branch against the current main head, isolate essential changes, resolve source/registry/build conflicts, and run the full validation suite on the resulting exact head. Then rebase dependent rank and reader-session work in dependency order. The current comparison does not prove any PR is safe to merge, and no merge or production operation was attempted.
+
+
+## Fresh live production drift recheck (2026-12-05)
+
+**Method:** Read-only Firecrawl fetches with `maxAge=0` against the public production Worker. No sign-in, POST, mutation, D1 write, deployment or secret change was performed. This recheck supersedes the 2026-12-04 live-drift observation only for the endpoints and values listed here.
+
+| Endpoint | Live observation on 2026-12-05 | Current mainline expectation |
+|---|---|---|
+| `/api/health` | HTTP 200; `ok:true`, database=true, version **17.23.0** | Source main is release **17.24.0** |
+| `/sitemap.xml` | HTTP 200; legacy `<urlset>` with five URLs: `/`, `/catalog`, `/omniportal`, `/community`, `/leaderboard` | Sitemap index referencing static and rights-filtered dynamic sitemaps |
+| `/sitemap-static.xml` | HTTP 404 | HTTP 200 |
+| `/robots.txt` | HTTP 200; `User-agent: * Allow: /` and points to legacy `/sitemap.xml` | Canonical sitemap reference and crawl exclusions |
+| `/omniportal` | HTTP 200; page title "OmniPortal"; metadata `robots=index,follow` | Explicit disabled 404 and noindex/nofollow |
+| `/api/omni/status` | HTTP 200; returns OmniPortal registry metadata | Explicit disabled 404 |
+| `/api/omni/search?q=release-verification` | HTTP 200; returns a search envelope with `searched_connectors:1` | Explicit disabled 404 |
+| `/api/omni/jobs` | HTTP 401 Authentication required | Explicit disabled 404 |
+| `/api/omni/resolve?source=101KKS&url=...` | HTTP 400 Unsupported or invalid source URL | Explicit disabled 404 |
+
+### Interpretation
+
+- The live Worker still runs **17.23.0**, while current main is **17.24.0**. A successful health check proves service/database reachability, not source/deployment parity.
+- The public sitemap remains the legacy five-URL document and includes the rights-gated `/omniportal` route. The current static sitemap endpoint is missing from production.
+- The OmniPortal page remains publicly indexable. Its status and search APIs still answer requests; the jobs API is merely authentication-gated, and the resolve API rejects the tested input. Neither 401 nor 400 is equivalent to the required disabled 404.
+- These responses confirm a live source/runtime release drift and an unresolved rights-boundary issue. They do **not** prove that any unauthorized third-party chapter was imported or copied.
+- The source's explicit disabled boundary must remain in force. Do not enable or expand OmniPortal, and do not use this discovery as permission to access or import third-party content.
+
+### Required release gate
+
+1. Reconcile the exact current deployment workflow and required manual inputs.
+2. Complete the documented remote read-only D1 inventory, migration/checksum reconciliation, backup and restore rehearsal, and production-shaped preflight required for the candidate release.
+3. Obtain the explicit production release approval required by the workflow. This is a separate authorization; a generic request to "start development" is not deployment approval.
+4. If and only if authorized, deploy the exact reviewed candidate, then run the existing post-deploy smoke checks.
+5. Re-fetch the sitemap, robots, OmniPortal page and all OmniPortal APIs. The release passes only when sitemap index/static/dynamic outputs match source and every disabled OmniPortal surface returns the expected 404 without indexing or exposing connector metadata.
+
+**Status:** Production release blocker reproduced on 2026-12-05. No production deployment or D1 mutation was attempted.
