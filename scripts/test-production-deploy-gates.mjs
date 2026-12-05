@@ -54,7 +54,7 @@ assert.ok(workflow.includes('"$base/omniportal"') && workflow.includes('private_
 
 const auditWorkflow = fs.readFileSync(".github/workflows/audit-production-d1.yml", "utf8");
 assert.ok(auditWorkflow.includes("workflow_dispatch:"), "Production D1 audit must be manually dispatched.");
-assert.ok(!/^\\s*push:/m.test(auditWorkflow) && !/^\\s*pull_request:/m.test(auditWorkflow) && !/^\\s*schedule:/m.test(auditWorkflow),
+assert.ok(!/^\s*push:/m.test(auditWorkflow) && !/^\s*pull_request:/m.test(auditWorkflow) && !/^\s*schedule:/m.test(auditWorkflow),
   "Production D1 audit must never run automatically from pushes, pull requests, or schedules.");
 assert.ok(auditWorkflow.includes('default: "no"'), "Production D1 audit confirmation must default to no.");
 assert.ok(auditWorkflow.includes("inputs.confirm_read_only_audit == 'yes'"), "Production D1 audit must require an explicit yes confirmation.");
@@ -62,7 +62,7 @@ assert.ok(!auditWorkflow.includes("github.event_name == 'push'"), "A repository 
 assert.ok(auditWorkflow.includes("SELECT name FROM sqlite_master") && auditWorkflow.includes("PRAGMA table_info"),
   "Production D1 audit must inspect schema using read-only SQL.");
 assert.ok(!/--file=migrations\\//.test(auditWorkflow), "Read-only production audit must never apply migration files.");
-assert.ok(!/\\b(?:INSERT\\s+INTO|UPDATE\\s+[A-Za-z_]|DELETE\\s+FROM|DROP\\s+TABLE|ALTER\\s+TABLE)\\b/i.test(auditWorkflow),
+assert.ok(!/\b(?:INSERT\s+INTO|UPDATE\s+[A-Za-z_]|DELETE\s+FROM|DROP\s+TABLE|ALTER\s+TABLE)\b/i.test(auditWorkflow),
   "Read-only production audit must not contain database mutation statements.");
 
 console.log("Production deploy and read-only audit safety gate tests passed.");
