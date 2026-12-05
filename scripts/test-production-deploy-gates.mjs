@@ -52,6 +52,15 @@ assert.ok(workflow.includes('Sitemap: $base/sitemap.xml') && workflow.includes("
 assert.ok(workflow.includes('"$base/omniportal"') && workflow.includes('private_path in /admin /account /library /author /login /register'), "Production static sitemap verification must exclude OmniPortal and private account surfaces.");
 
 
+const schemaPreflightWorkflow = fs.readFileSync(".github/workflows/production-schema-preflight.yml", "utf8");
+assert.ok(schemaPreflightWorkflow.includes("workflow_dispatch:"), "Production schema preflight must be manually dispatched.");
+assert.ok(!/^\\s*push:/m.test(schemaPreflightWorkflow) && !/^\\s*pull_request:/m.test(schemaPreflightWorkflow) && !/^\\s*schedule:/m.test(schemaPreflightWorkflow),
+  "Production schema preflight must never run automatically from pushes, pull requests, or schedules.");
+assert.ok(schemaPreflightWorkflow.includes('default: "no"'), "Production schema preflight confirmation must default to no.");
+assert.ok(schemaPreflightWorkflow.includes("github.event_name == 'workflow_dispatch' && inputs.confirm_read_only_preflight == 'yes'"),
+  "Production schema preflight must require manual dispatch and explicit yes confirmation.");
+assert.ok(!schemaPreflightWorkflow.includes("github.event_name == 'push'"), "A repository push must never authorize production schema preflight.");
+
 const auditWorkflow = fs.readFileSync(".github/workflows/audit-production-d1.yml", "utf8");
 assert.ok(auditWorkflow.includes("workflow_dispatch:"), "Production D1 audit must be manually dispatched.");
 assert.ok(!/^\s*push:/m.test(auditWorkflow) && !/^\s*pull_request:/m.test(auditWorkflow) && !/^\s*schedule:/m.test(auditWorkflow),
