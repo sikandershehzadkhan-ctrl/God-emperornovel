@@ -52,6 +52,20 @@ assert.ok(workflow.includes('Sitemap: $base/sitemap.xml') && workflow.includes("
 assert.ok(workflow.includes('"$base/omniportal"') && workflow.includes('private_path in /admin /account /library /author /login /register'), "Production static sitemap verification must exclude OmniPortal and private account surfaces.");
 
 
+
+const provenanceGate = workflow.indexOf("Require reviewed production schema provenance before any D1 mutation");
+const firstMutation = workflow.indexOf("Apply and verify additive D1 migrations before Worker deployment");
+const workerPublish = workflow.indexOf("Deploy Worker and static assets");
+assert.ok(provenanceGate >= 0 && provenanceGate < firstMutation && provenanceGate < workerPublish,
+  "Reviewed production schema provenance gate must run before every D1 migration and Worker publication.");
+assert.ok(workflow.includes("IMPERIAL_PRODUCTION_SCHEMA_RELEASE_APPROVED") && workflow.includes('!= "true"'),
+  "Production release must require an explicit reviewed schema approval variable.");
+assert.ok(workflow.includes("IMPERIAL_PRODUCTION_SCHEMA_EVIDENCE_SHA256") && workflow.includes("^[a-fA-F0-9]{64}$"),
+  "Production release must require a valid SHA-256 digest for the reviewed evidence bundle.");
+assert.ok(workflow.includes("name='d1_migrations'") && workflow.includes("migration_ledger_rows") && workflow.includes("name='media_assets'"),
+  "Production release must fail closed when the migration ledger or audited media_assets table is absent.");
+assert.ok(workflow.includes("Do not fabricate migration history."), "Missing migration provenance must never be repaired by fabricating history.");
+
 const auditWorkflow = fs.readFileSync(".github/workflows/audit-production-d1.yml", "utf8");
 assert.ok(auditWorkflow.includes("workflow_dispatch:"), "Production D1 audit must be manually dispatched.");
 assert.ok(!/^\s*push:/m.test(auditWorkflow) && !/^\s*pull_request:/m.test(auditWorkflow) && !/^\s*schedule:/m.test(auditWorkflow),
