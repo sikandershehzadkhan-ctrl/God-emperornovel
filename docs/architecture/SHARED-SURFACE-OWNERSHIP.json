@@ -266,27 +266,28 @@
       "paths": [
         "docs/AI-WEB-DESIGN-AND-GPT-SKILLS-PLAYBOOK.md",
         "docs/ARCHITECTURE-GRAPH-BASELINE-2026-10-31.md",
+        "docs/AUTHOR_STUDIO_EDITOR_PILOT.md",
+        "docs/AUTHOR_STUDIO_EDITOR_SPIKE.md",
         "docs/AUTOMATIC-DEPLOYMENT-STATUS.md",
         "docs/COMPETITIVE-BENCHMARK-BASELINE-2026-10-31.md",
         "docs/COMPETITOR-WTR-LAB-GAP-REGISTER.md",
+        "docs/D1-BACKUP-AND-RECOVERY-RUNBOOK.md",
         "docs/DEPLOYMENT-IDENTITY-INVESTIGATION.md",
         "docs/FREE-ASSET-POLICY.md",
         "docs/IMPERIAL-COMIC-READER.md",
         "docs/IMPERIAL-MEDIA-STORAGE.md",
         "docs/LIVE-UX-AUDIT-2026-10-31.md",
         "docs/MEDIA-HOSTING-OPTIONS-2026-10-31.md",
+        "docs/OPEN_SOURCE_INTEGRATION_REGISTER.md",
         "docs/OPERATIONS-D1-RECOVERY-17.21.md",
         "docs/PRODUCTION-SCHEMA-UPGRADE-ASSESSMENT.md",
         "docs/RELEASE-16.65.0-MODERN-SMART-IMPERIAL.md",
         "docs/RELEASE-17.22.0-AUTHOR-APPLICATIONS.md",
         "docs/RELEASE-17.23.0-COMIC-AUTHOR-STUDIO.md",
+        "docs/RELEASE-17.24.0-AUTHOR-STUDIO-RICH-TEXT.md",
         "docs/SOURCE-RECOVERY-REPORT.md",
         "docs/SUSTAINABLE-REVENUE-MODEL.md",
-        "docs/OPEN_SOURCE_INTEGRATION_REGISTER.md",
-        "docs/AUTHOR_STUDIO_EDITOR_PILOT.md",
-        "docs/AUTHOR_STUDIO_EDITOR_SPIKE.md",
-        "docs/RELEASE-17.24.0-AUTHOR-STUDIO-RICH-TEXT.md",
-        "docs/D1-BACKUP-AND-RECOVERY-RUNBOOK.md"
+        "docs/operations/production-schema-release-attestation.json"
       ],
       "requiresAdr": false,
       "accountableRole": "Documentation owner",
@@ -294,7 +295,8 @@
       "integrationOwner": "Architecture/release documentation integrator",
       "pathClass": "reference-documentation",
       "allowedContents": [
-        "Product, operations, legal, competitive, media, release and source-recovery reference documents"
+        "Product, operations, legal, competitive, media, release and source-recovery reference documents",
+        "Dated, aggregate-only production schema release attestation evidence; never raw user or chapter data"
       ],
       "dependencyDirection": "Documentation may describe implementation but must not be imported by production runtime or build scripts as executable policy.",
       "allowedDependencies": [],
