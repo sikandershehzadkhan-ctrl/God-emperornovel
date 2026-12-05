@@ -117,6 +117,11 @@ jobs:
             echo "::error::Production release blocked: the committed schema evidence is not marked approved after review."
             exit 1
           fi
+          evidence_checks="$(node -e 'const d=require("./docs/operations/production-schema-release-attestation.json"); const c=d.releaseChecks||{}; const required=["migrationProvenance","checksumReconciliation","mediaAssetsSchema","productionShapedMigrationRehearsal","backupRestoreRehearsal"]; const missing=required.filter(k=>c[k]!=="verified" && c[k]!=="passed"); if (!Array.isArray(d.blockers) || d.blockers.length!==0 || missing.length) { console.error("Unresolved blockers: "+(Array.isArray(d.blockers)?d.blockers.length:"missing blocker list")); console.error("Unverified release checks: "+(missing.join(", ")||"none")); process.exit(1); } process.stdout.write("all-required-checks-verified")')"
+          if [ "$evidence_checks" != "all-required-checks-verified" ]; then
+            echo "::error::Production release blocked: the evidence artifact still contains blockers or unverified release checks."
+            exit 1
+          fi
           echo "Verified committed schema evidence digest: $actual_evidence_sha256"
           echo "Checking that production has a populated migration ledger and the audited media_assets structure."
           evidence_output="$(npx --yes wrangler@4 d1 execute god-emperornovel-db --remote --command "SELECT CASE WHEN EXISTS(SELECT 1 FROM sqlite_master WHERE type='table' AND name='d1_migrations') THEN (SELECT COUNT(*) FROM d1_migrations) ELSE -1 END AS migration_ledger_rows, CASE WHEN EXISTS(SELECT 1 FROM sqlite_master WHERE type='table' AND name='media_assets') THEN 1 ELSE 0 END AS media_assets_present;")"

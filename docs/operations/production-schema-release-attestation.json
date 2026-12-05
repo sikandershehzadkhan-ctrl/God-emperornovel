@@ -61,5 +61,13 @@
     "Complete and verify a backup restore rehearsal.",
     "Obtain explicit owner approval after review."
   ],
-  "safety": "This artifact records the read-only audit. It is not a production release approval."
+  "safety": "This artifact records the read-only audit. It is not a production release approval.",
+  "releaseChecks": {
+    "migrationProvenance": "blocked",
+    "checksumReconciliation": "blocked",
+    "mediaAssetsSchema": "blocked",
+    "productionShapedMigrationRehearsal": "not-run",
+    "backupRestoreRehearsal": "not-run"
+  },
+  "releaseApproval": null
 }
