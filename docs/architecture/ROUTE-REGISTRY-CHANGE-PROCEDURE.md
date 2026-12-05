@@ -7,14 +7,14 @@ The canonical route contract is maintained in two synchronized layers:
 
 ## Before adding a route
 
-1. Assign the route to exactly one accountable owner already registered in `docs/architecture/IMPERIAL-ROOT-OWNERSHIP-REGISTRY-01N.json`.
+1. Assign the route to exactly one accountable route-domain owner in `docs/architecture/IMPERIAL-ROUTE-OWNER-CATALOG-01N.json`. Keep this distinct from repository path ownership: `docs/architecture/SHARED-SURFACE-OWNERSHIP.json` is the sole canonical schema-v2 registry for tracked files and import direction.
 2. Choose a `pageFamily` and lifecycle state: `implemented`, `planned`, or `disabled`.
 3. Define the exact path or anchored dynamic pattern, route shell, renderer, canonical behavior, robots policy, and locale/RTL behavior.
 4. Add exactly one access-policy entry and one navigation-exposure entry. A public HTML shell is not authorization for protected data or actions. Enforce those at the API and object-ownership boundary.
 5. Add an exact route to both the manifest and runtime registry, or a dynamic pattern to both. Keep both inventories in the same order where order is meaningful.
 6. Add sitemap eligibility only for public, canonical, indexable routes. Never include aliases, private/account/admin routes, disabled routes, or routes that are not approved for public indexing. The runtime sitemap is derived from the runtime registry, not a separate hand-maintained list.
 7. Add regression tests for dispatch, shell existence, owner, lifecycle, canonical URL, navigation exposure, robots policy, authorization boundary, and sitemap privacy.
-8. Run `npm run check:route-registry`, `npm run check:root-ownership`, and the full `npm run build`.
+8. Run `npm run check:route-registry`, `npm run check:root-ownership`, and the full `npm run build`. Pull-request governance must also validate the complete tracked-path inventory and relative-import direction against `SHARED-SURFACE-OWNERSHIP.json`.
 
 ## Lifecycle rules
 
