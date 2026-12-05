@@ -61,7 +61,7 @@ assert.ok(auditWorkflow.includes("inputs.confirm_read_only_audit == 'yes'"), "Pr
 assert.ok(!auditWorkflow.includes("github.event_name == 'push'"), "A repository push must never authorize production database access.");
 assert.ok(auditWorkflow.includes("SELECT name FROM sqlite_master") && auditWorkflow.includes("PRAGMA table_info"),
   "Production D1 audit must inspect schema using read-only SQL.");
-assert.ok(!/--file=migrations\\//.test(auditWorkflow), "Read-only production audit must never apply migration files.");
+assert.ok(!auditWorkflow.includes("--file=migrations/"), "Read-only production audit must never apply migration files.");
 assert.ok(!/\b(?:INSERT\s+INTO|UPDATE\s+[A-Za-z_]|DELETE\s+FROM|DROP\s+TABLE|ALTER\s+TABLE)\b/i.test(auditWorkflow),
   "Read-only production audit must not contain database mutation statements.");
 
