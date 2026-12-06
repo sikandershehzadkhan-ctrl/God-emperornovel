@@ -61,7 +61,7 @@ function reconcile(manifest, evidence) {
     repositoryManifestCount: source.size,
     ledgerComplete: evidence.ledgerComplete,
     counts,
-    releaseReady: counts.missing === 0 && counts.mismatch === 0 && counts.unknown === 0,
+    releaseReady: evidence.ledgerComplete && counts.missing === 0 && counts.mismatch === 0 && counts.unknown === 0,
     rows
   };
 }
@@ -80,6 +80,13 @@ function selfTest() {
   assert.equal(result.releaseReady, false);
   result = reconcile(manifest, { ...base, ledgerComplete: false, appliedMigrations: [] });
   assert.deepEqual(result.counts, { verified: 0, missing: 0, mismatch: 0, unknown: 2 });
+  assert.equal(result.releaseReady, false, 'An explicitly incomplete production ledger can never be release-ready.');
+  result = reconcile(manifest, { ...base, ledgerComplete: false, appliedMigrations: [
+    { name: '0001_initial.sql', sha256: 'a'.repeat(64) },
+    { name: '0002_accounts.sql', sha256: 'b'.repeat(64) }
+  ] });
+  assert.deepEqual(result.counts, { verified: 2, missing: 0, mismatch: 0, unknown: 0 });
+  assert.equal(result.releaseReady, false, 'Matching rows do not override an incomplete-ledger declaration.');
   result = reconcile(manifest, { ...base, appliedMigrations: [
     { name: '0001_initial.sql', sha256: 'c'.repeat(64) },
     { name: '0002_accounts.sql', sha256: 'b'.repeat(64) }
