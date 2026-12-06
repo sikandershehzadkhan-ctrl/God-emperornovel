@@ -68,6 +68,8 @@ assert.ok(workflow.includes('docs/operations/production-schema-release-attestati
   "Production release must require a committed, explicitly approved schema evidence artifact.");
 assert.ok(workflow.includes("d.releaseApproval") && workflow.includes("approvedBy") && workflow.includes("approvedAt") && workflow.includes("reviewReference"),
   "Production release must require a traceable approval record with approver, timestamp, and review reference.");
+assert.ok(workflow.includes("d.database===\\"god-emperornovel-db\\"") && workflow.includes("audit-production-d1.yml") && workflow.includes('a.mode==="read-only"') && workflow.includes("a.runId") && workflow.includes("a.jobId"),
+  "Production release must bind its attestation to the target D1 database and a traceable read-only audit run.");
 assert.ok(workflow.includes("d.blockers.length!==0") && workflow.includes("releaseChecks") &&
   ["migrationProvenance","checksumReconciliation","mediaAssetsSchema","productionShapedMigrationRehearsal","backupRestoreRehearsal"].every(k=>workflow.includes(k)),
   "Production release must fail closed until every provenance, checksum, schema, migration rehearsal and restore rehearsal check is verified and no blockers remain.");
