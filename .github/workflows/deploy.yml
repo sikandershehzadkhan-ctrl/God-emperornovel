@@ -122,6 +122,11 @@ jobs:
             echo "::error::Production release blocked: the evidence artifact must contain a named approver, a valid approval timestamp, and a review reference."
             exit 1
           fi
+          audit_identity="$(node -e 'const d=require("./docs/operations/production-schema-release-attestation.json"); const a=d.sourceAudit||{}; const valid=d.database==="god-emperornovel-db" && a.workflow==="audit-production-d1.yml" && a.mode==="read-only" && Number.isSafeInteger(a.runId) && a.runId>0 && Number.isSafeInteger(a.jobId) && a.jobId>0 && typeof a.auditDate==="string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(a.auditDate); process.stdout.write(valid ? "valid" : "missing-or-invalid")')"
+          if [ "$audit_identity" != "valid" ]; then
+            echo "::error::Production release blocked: the attestation must bind to the target D1 database and a traceable read-only production audit run."
+            exit 1
+          fi
           evidence_checks="$(node -e 'const d=require("./docs/operations/production-schema-release-attestation.json"); const c=d.releaseChecks||{}; const required=["migrationProvenance","checksumReconciliation","mediaAssetsSchema","productionShapedMigrationRehearsal","backupRestoreRehearsal"]; const missing=required.filter(k=>c[k]!=="verified" && c[k]!=="passed"); if (!Array.isArray(d.blockers) || d.blockers.length!==0 || missing.length) { console.error("Unresolved blockers: "+(Array.isArray(d.blockers)?d.blockers.length:"missing blocker list")); console.error("Unverified release checks: "+(missing.join(", ")||"none")); process.exit(1); } process.stdout.write("all-required-checks-verified")')"
           if [ "$evidence_checks" != "all-required-checks-verified" ]; then
             echo "::error::Production release blocked: the evidence artifact still contains blockers or unverified release checks."
