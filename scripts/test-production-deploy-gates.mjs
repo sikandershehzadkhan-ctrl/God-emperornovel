@@ -66,6 +66,8 @@ assert.ok(workflow.includes('sha256sum "$evidence_file"') && workflow.includes('
   "Production release must compare the configured digest to the exact committed evidence file.");
 assert.ok(workflow.includes('docs/operations/production-schema-release-attestation.json') && workflow.includes('evidence_status" != "approved"'),
   "Production release must require a committed, explicitly approved schema evidence artifact.");
+assert.ok(workflow.includes("d.releaseApproval") && workflow.includes("approvedBy") && workflow.includes("approvedAt") && workflow.includes("reviewReference"),
+  "Production release must require a traceable approval record with approver, timestamp, and review reference.");
 assert.ok(workflow.includes("d.blockers.length!==0") && workflow.includes("releaseChecks") &&
   ["migrationProvenance","checksumReconciliation","mediaAssetsSchema","productionShapedMigrationRehearsal","backupRestoreRehearsal"].every(k=>workflow.includes(k)),
   "Production release must fail closed until every provenance, checksum, schema, migration rehearsal and restore rehearsal check is verified and no blockers remain.");
