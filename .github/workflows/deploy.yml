@@ -117,6 +117,11 @@ jobs:
             echo "::error::Production release blocked: the committed schema evidence is not marked approved after review."
             exit 1
           fi
+          approval_status="$(node -e 'const d=require("./docs/operations/production-schema-release-attestation.json"); const a=d.releaseApproval; const valid=a && typeof a.approvedBy==="string" && a.approvedBy.trim() && typeof a.approvedAt==="string" && Number.isFinite(Date.parse(a.approvedAt)) && typeof a.reviewReference==="string" && a.reviewReference.trim(); process.stdout.write(valid ? "valid" : "missing-or-invalid")')"
+          if [ "$approval_status" != "valid" ]; then
+            echo "::error::Production release blocked: the evidence artifact must contain a named approver, a valid approval timestamp, and a review reference."
+            exit 1
+          fi
           evidence_checks="$(node -e 'const d=require("./docs/operations/production-schema-release-attestation.json"); const c=d.releaseChecks||{}; const required=["migrationProvenance","checksumReconciliation","mediaAssetsSchema","productionShapedMigrationRehearsal","backupRestoreRehearsal"]; const missing=required.filter(k=>c[k]!=="verified" && c[k]!=="passed"); if (!Array.isArray(d.blockers) || d.blockers.length!==0 || missing.length) { console.error("Unresolved blockers: "+(Array.isArray(d.blockers)?d.blockers.length:"missing blocker list")); console.error("Unverified release checks: "+(missing.join(", ")||"none")); process.exit(1); } process.stdout.write("all-required-checks-verified")')"
           if [ "$evidence_checks" != "all-required-checks-verified" ]; then
             echo "::error::Production release blocked: the evidence artifact still contains blockers or unverified release checks."
