@@ -41,6 +41,17 @@ A separate, narrowly scoped baseline-recovery design is required. It must:
 
 Until that separate procedure exists, is rehearsed, and receives explicit owner approval, the production release remains blocked. Do not weaken or bypass this gate to make the normal deploy workflow reach its migration step.
 
+## Deployment workflow ledger and media-migration gap
+
+A source inspection of `.github/workflows/deploy.yml` identifies two additional sequencing constraints that must be addressed by the recovery design:
+
+- The current workflow applies migrations `0009`, `0010`, and `0011` using Wrangler's `d1 execute --remote --file=...` command. Those commands execute SQL files; they are not the Wrangler D1 migrations runner and do not establish a trustworthy native `d1_migrations` history for the files. Therefore, simply allowing this workflow past the new ledger preflight would not make the applied history complete or checksum-verifiable.
+- The current deploy workflow does not apply `0018_media_asset_registry.sql` or `0019_media_publication_gates.sql`. Those files are present in the separate canonical migration package PR #407, not in the PR #410 source branch inspected for this decision. The current workflow's preflight requires `media_assets` before its migration step, but the step shown does not create it. PR integration and an explicitly reviewed media-schema rollout are therefore prerequisites, not assumptions.
+
+The recovery design must distinguish three concepts rather than conflating them: (a) a truthful baseline record for the schema as observed at the time of recovery, (b) historical migration execution evidence, which must remain unknown unless independently proven, and (c) future migration tracking performed through a supported, repeatable migration mechanism. A baseline record must never claim that old SQL files were executed merely because their resulting objects happen to exist.
+
+Before release approval, the deploy workflow must be revised and tested so that its ledger verification matches the actual migration mechanism, and so that every required schema change is applied before any gate requires the resulting objects. The complete sequence must be rehearsed against a disposable production-shaped database. No workflow or production changes are authorized by this ADR amendment.
+
 ## Safety
 
 This change adds a fail-closed workflow gate, static regression assertions, and documentation only. It does not access production credentials, query production D1, write data, apply migrations, restore backups, or publish the Worker.
