@@ -70,3 +70,8 @@ The official Cloudflare D1 migrations documentation was reviewed on 2026-12-07: 
 The recovery design must explicitly specify the configured migration directory and ledger table for the baseline and for all future releases. If a separate baseline directory or ledger is proposed, document how subsequent releases will use it without accidentally replaying historical files or creating competing migration histories. Do not implement a baseline by inserting guessed rows, changing the production ledger manually, or invoking the normal migration runner against an unreviewed backlog.
 
 This documentation update records verified tool semantics only. It does not authorize D1 queries, writes, migration execution, backup restoration, or deployment.
+
+
+## Recovery plan reference
+
+The proposed operational sequence, evidence boundaries, candidate forward-migration-stream design, disposable rehearsal requirements, and explicit non-authorization boundary are detailed in [PRODUCTION-D1-BASELINE-RECOVERY-PLAN.md](../../operations/PRODUCTION-D1-BASELINE-RECOVERY-PLAN.md). The plan is proposed for review only and does not authorize production operations.
