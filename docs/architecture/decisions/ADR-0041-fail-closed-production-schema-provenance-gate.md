@@ -55,3 +55,18 @@ Before release approval, the deploy workflow must be revised and tested so that 
 ## Safety
 
 This change adds a fail-closed workflow gate, static regression assertions, and documentation only. It does not access production credentials, query production D1, write data, apply migrations, restore backups, or publish the Worker.
+
+
+## Verified Wrangler migration-ledger semantics
+
+The official Cloudflare D1 migrations documentation was reviewed on 2026-12-07: https://developers.cloudflare.com/d1/reference/migrations/ . Wrangler's migration workflow records each applied migration's name in the configured migrations table (by default, `d1_migrations`). The documented ledger is an execution-name record; it does not document a SQL-content digest or checksum column. Therefore:
+
+- A native ledger row can support evidence that Wrangler recorded a migration name as applied, but it cannot by itself prove which exact SQL bytes were executed.
+- A repository SHA-256 manifest proves the bytes currently present in the reviewed repository package. It does not retroactively prove that those bytes were the bytes executed against production.
+- Historical SQL-content identity must remain **unverified** unless independent, trustworthy execution artifacts or deployment records establish it. Do not relabel repository hashes as production-applied checksums.
+- `wrangler d1 execute --remote --file=...` executes SQL but is not the documented `wrangler d1 migrations apply` workflow and must not be represented as having populated Wrangler's migration ledger.
+- `wrangler d1 migrations apply` applies the unapplied migration files discovered in the configured migration directory. It must not be pointed at the full historical directory on the audited production database until every pending file has been individually reconciled against the observed schema and data, and the complete result has passed a disposable production-shaped rehearsal.
+
+The recovery design must explicitly specify the configured migration directory and ledger table for the baseline and for all future releases. If a separate baseline directory or ledger is proposed, document how subsequent releases will use it without accidentally replaying historical files or creating competing migration histories. Do not implement a baseline by inserting guessed rows, changing the production ledger manually, or invoking the normal migration runner against an unreviewed backlog.
+
+This documentation update records verified tool semantics only. It does not authorize D1 queries, writes, migration execution, backup restoration, or deployment.
