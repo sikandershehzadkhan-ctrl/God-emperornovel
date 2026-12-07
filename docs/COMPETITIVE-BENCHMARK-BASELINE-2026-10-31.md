@@ -425,3 +425,271 @@ Read-only public-page comparison of Imperial Novel, WebNovel and WTR-LAB. No sig
 
 ### Confidence
 High confidence for the elements directly visible in the browser; medium/low for dynamically loaded sections; not assessed for authenticated, transactional, administrative, backend and competitor-only account features. No comparative numerical score is assigned until equivalent test scenarios and sample sizes are established.
+
+
+## FictionZone focused audit integration (2026-12-05)
+
+**Target correction:** This addendum concerns **https://fictionzone.net/**, not `fanfictionszone.net`. The latter was the incorrect domain in the earlier research prompt.
+
+**Evidence provenance:** The detailed findings below were supplied in a user-provided public-site audit on 2026-12-05. They have been integrated as *reported observations*, not independently re-fetched or re-tested by this repository change. Public-page observations, third-party estimates, public developer discussions, and inferences must remain separate. No private source code, admin account, database, authenticated-only content, or competitor system was accessed by this change.
+
+### Reported public surfaces
+
+The supplied audit reports the following routes and page behavior:
+
+| Surface | Reported observation | Evidence boundary |
+|---|---|---|
+| Homepage | Seasonal hero/banner, featured novel cards, substantive reader reviews, Discord invitation | Public page observation reported by auditor |
+| Browse | `/browse?sort=bookmarks`, numeric genre filters, numeric tag filters; cards show status, rating, chapter count and Saved count | Public page observation reported by auditor |
+| Novel hub | `/novel/{slug}`, synopsis, bookmark count and chapter list on pages that load | Partial; some slugs reportedly return Not Found or Sign In Required |
+| Gated route | `/omniportal/fq/{numeric-id}` shows Sign In Required | The reason for the gate is unknown; do not infer premium, licensing or anti-bot semantics |
+| Chapter list | Reportedly paginated in batches of 100 | Public developer discussion, not direct source-code inspection |
+| API gateway | Public developer discussion describes POST requests to `/api/__api_party/api-v1` with a path/query/method envelope | Third-party parser discussion; not a verified official API contract and not an integration target |
+| Reviews | Reader Reviews on novel pages and long-form review excerpts on homepage | Public page observation reported by auditor |
+| Community | Discord invitation is a prominent public community path | Does not prove the existence or absence of authenticated on-site community tools |
+| Advertising | Third-party technology reports identify Google AdSense / Google analytics tooling; chapter-ad insertion is reported by a public parser issue | Third-party evidence; exact placement and current behavior require direct verification |
+
+### Reported strengths worth studying
+
+1. **Catalog scanability:** novel cards expose completion status, rating, chapter count and saved count together.
+2. **Review editorial surface:** long-form reader reviews appear on the homepage, giving reader opinion a prominent discovery role.
+3. **Familiar discovery primitives:** genre/tag filtering and saved-count sorting provide understandable starting points.
+4. **Community invitation:** Discord is presented as a low-friction place to connect readers and writers.
+5. **Long-form serial content:** the reported chapter pagination indicates the product is designed around novels with large chapter counts.
+
+These are product patterns to evaluate, not designs or assets to reproduce.
+
+### Reported weaknesses and confidence
+
+| Finding | Confidence classification | Imperial Novel response |
+|---|---|---|
+| Some indexed novel pages return Not Found | Reported public observation | Provide durable removed-work states, correct HTTP status, canonical/redirect policy where a legitimate replacement exists, and sitemap cleanup |
+| Some routes show an unexplained Sign In Required wall | Reported public observation; gate purpose unknown | State the exact reason for access: account-required, paid, age-restricted, rights-restricted or unavailable |
+| Chapter lists are limited to 100 links per request | Reported public parser discussion | Support scalable TOC pagination, jump-to-chapter, and search without imposing a small total-chapter ceiling |
+| Chapter advertisements may be mixed into text | Reported public parser issue | Keep ads outside chapter prose; preserve clear separation between editorial content and advertising |
+| Tags appear inconsistent/free-text in sampled surfaces | Reported partial observation | Use controlled, structured taxonomy with aliases, autocomplete, validation and include/exclude filters |
+| No public author dashboard or payout workflow was verified | Absence in the auditor's public sample, not proof of nonexistence | Verify Imperial Novel's own author lifecycle end to end; do not claim competitor absence as a fact |
+| No dedicated ranking families were verified beyond saved sorting | Absence in the auditor's public sample, not proof of nonexistence | Provide transparent rankings only when their underlying data and anti-abuse controls exist |
+| No Terms/Privacy/DMCA pages were found in the audit | Search/index absence, not proof of legal-page absence | Verify Imperial Novel's own legal pages directly and keep rights/report/appeal workflows public |
+| Traffic estimates vary materially across third-party sources | Conflicting third-party estimates | Treat traffic claims as directional only; do not use them for revenue forecasts or competitor scoring |
+
+### Product decisions for Imperial Novel
+
+**P0 — Build on the existing architecture, do not duplicate it**
+
+- Keep the canonical route registry and use readable, stable slugs for public genre, tag, fandom, author, novel and chapter pages.
+- Audit existing browse, search, novel detail, reader, library, author and ranking flows before proposing new routes or tables.
+- Maintain server-side authorization and resource ownership for every private reader, author and administrator resource.
+- Make public novel pages crawlable and ensure private, draft, unpublished and rights-ineligible content is excluded from public sitemap output.
+- Provide a deliberate removed/unavailable work page and appropriate HTTP status. Never silently recycle a deleted slug for unrelated content.
+- Keep reader chapter prose free from injected advertisements.
+- Provide explicit access labels for account-required, paid, age-restricted, rights-restricted and unavailable states.
+
+**P1 — Improve discovery and community**
+
+- Structured genres, tags, aliases, fandoms and content warnings with validated relationships.
+- Search across title, alternate title, author, synopsis, genre, tags, fandom and language.
+- Reviews with read-progress eligibility, verified-reader context, moderation, author response and transparent rating counts.
+- Threaded chapter discussions with spoiler controls, reporting, blocking, moderation and notification preferences.
+- Rankings for rising, trending, best-rated, popular-this-week, new releases and latest updates only when each has a documented formula, minimum sample rules, anti-manipulation checks and honest empty states.
+- Large-table-of-contents support: pagination or incremental loading, jump-to-chapter, chapter search and clear progress.
+
+**P1 — Make the creator promise real**
+
+- Verify the existing Author Studio from draft creation through save, preview, submission, moderation, publication and revision.
+- Record rights declaration and evidence before public publication.
+- Provide accurate analytics only from measured events and explain metric definitions.
+- Do not expose earnings, payout dates or payment promises until the server-side ledger, provider, eligibility, refund and payout workflows are complete and approved.
+
+**P2 — Monetization and offline**
+
+- Keep monetization staged behind rights, accounting, payment-provider and refund readiness.
+- Any paid chapter model must be limited to content for which Imperial Novel has the relevant commercial rights.
+- Offline downloads must honor author permissions, user entitlements, storage limits, revocation and deletion rules.
+- No bulk scraping, unauthorized mirroring, or third-party catalog ingestion.
+
+### Rights and safety policy reaffirmed
+
+A public novel, translation, cover, fandom universe, illustration or chapter is not free for Imperial Novel to copy or monetize merely because it can be viewed or downloaded elsewhere. Fanfiction may involve third-party intellectual property and must not be assumed commercially licensable. Require a documented content-rights classification, permissions and restrictions, attribution, takedown/report path, review and appeal process. Do not build an ingestion connector for FictionZone or any other competitor from this audit.
+
+### Architecture implications
+
+The supplied audit's proposed API observations are not a reason to adopt FictionZone's endpoint design. Imperial Novel remains on its existing Cloudflare Workers + D1 architecture, Worker-controlled APIs, vanilla-JS application and React islands. Any route, schema, API or shared ownership change must follow the repository's existing route registry, authorization registry, migration governance, ownership rules and ADR requirements.
+
+SEO requirements to test against our own source and production:
+- One canonical URL for each public novel and chapter.
+- Stable slugs and safe redirects on legitimate slug changes.
+- Sitemap partitions for eligible novels, chapters, authors, genres, tags and fandoms.
+- Accurate title, description, canonical and structured metadata derived from real records.
+- Noindex for private, draft, account, admin and rights-ineligible surfaces.
+- Useful not-found and removed-content handling that does not leak private information.
+
+Performance requirements:
+- Measure real browser LCP, INP and CLS on representative Android devices and constrained networks.
+- Separate Worker response time, D1 query time, asset delivery, client boot and first useful content.
+- Lazy-load below-the-fold covers, reserve image dimensions and avoid blocking third-party scripts.
+- Do not adopt competitor performance claims or third-party traffic estimates as our own measurements.
+
+### Implementation sequence and gates
+
+1. **Repository reconciliation:** map each proposed capability to current source, API, route, D1 schema, open PR and production evidence. Mark it existing, partial, missing, blocked or not verified.
+2. **Foundation safety:** resolve the canonical D1 migration branch and release evidence before production schema work. Do not merge a large draft stack merely because its title sounds foundational.
+3. **Critical product truth:** verify current production catalog, rights eligibility, route behavior and real user flows. Do not fabricate content or activity.
+4. **Reader and catalog:** prioritize first useful content, low-glare reader preferences, large TOC navigation, structured taxonomy and accurate access states.
+5. **Creator lifecycle:** verify author draft/review/publish and safe structured chapter rendering, then analytics and earnings readiness.
+6. **Community and rankings:** build only against real, permissioned data with moderation and published formulas.
+7. **Legal and monetization:** publish and test policies, reporting, takedown, appeals and payment controls before monetization.
+8. **Release verification:** passing CI, merged source, successful deployment and verified live behavior are separate milestones.
+
+### Explicit non-goals
+
+- Do not copy FictionZone's branding, layouts pixel-for-pixel, covers, story text, translations, illustrations or private implementation.
+- Do not scrape or mirror its catalog.
+- Do not call its reported API gateway.
+- Do not infer backend language, database, source code, internal ranking formulas or security posture from public observations.
+- Do not treat the absence of a page in search results as proof that the page does not exist.
+- Do not treat estimated traffic as verified visits.
+- Do not expand the roadmap with duplicate versions of features already present in Imperial Novel.
+
+**Status:** FictionZone's supplied audit has been integrated as a competitive research input. It is not an independent re-audit, a source-code review of FictionZone, or proof that any proposed Imperial Novel feature is implemented. The next engineering task is source-backed reconciliation against current `main`, open pull requests and production evidence.
+
+
+## Imperial Novel source-backed feature reconciliation (2026-12-05)
+
+**Source baseline:** `main` at `a265bd7c9708bb6d076c5cd71d95ee0590a4f6b0`, release `17.24.0`. This is a repository-source inspection, not a production browser test. The findings below describe what the current mainline source declares or implements; they do not certify live deployment or end-to-end behavior.
+
+### Existing foundations confirmed in current source
+
+| Capability | Current-main evidence | Classification |
+|---|---|---|
+| Public catalog and search | `GET /api/novels` supports query, genre, tag, status, kind, language, author, minimum rating, sort, page and bounded limit; query filters published and rights-eligible works | Source-backed implementation; live scale/performance not assessed |
+| Structured genres/tags | `GET /api/genres`, `GET /api/tags`; catalog joins novel_genres and novel_tags | Existing foundation; taxonomy governance and completeness require further review |
+| Author directory data | `GET /api/public-authors` returns aggregates from published, rights-eligible works; public author profile route exists | Source-backed implementation; current production population not rechecked |
+| Author Studio APIs | `/api/author/applications`, `/api/author/applications/me`, `/api/author/novels`, `/api/author/chapters`, and author AI project/status routes are present | Partial creator platform; complete draft-to-publish and analytics lifecycle needs end-to-end QA |
+| Reader/account foundations | Library, history, bookmarks, follows, notifications, recommendations and ticket-ledger endpoints are present | Source-backed endpoints; authenticated multi-account/mobile QA remains necessary |
+| Community foundations | Comments, discussion feed, comment likes/reports, novel reactions, ratings and taxonomy submission endpoints are present | Partial community implementation; moderation, abuse and author-response workflows need verification |
+| Novel/author leaderboard | `GET /api/leaderboard` queries eligible novels and authors with weekly/monthly/all-time period selection | Existing novel/author leaderboard; not evidence of a member XP ranking system |
+| Sitemap generation | Source exports static sitemap, novel sitemap and chapter sitemap renderers; route registry marks indexable routes and noindex account/admin/author-studio paths | Existing SEO foundation; inspect emitted production XML and canonical behavior before claiming complete SEO |
+| Safe chapter format | Current main imports and uses a versioned rich-text chapter validation policy and comic chapter policy | Structured-content safety foundation; author/editor/reader round-trip QA remains important |
+| Rights eligibility | Public novel projection and catalog queries restrict public exposure to published works with eligible rights statuses | Existing rights-first foundation; verify every public and recommendation path consistently |
+
+### Confirmed gaps or mismatches against the FictionZone-inspired roadmap
+
+1. **Fandom hubs are not implemented as real hubs in current main.** The route registry's `/fandom/{slug}` pattern is explicitly a compatibility redirect to a catalog tag query, marked `noindex`. It does not render a dedicated fandom page with canon metadata, works, characters, creators or reading collections. Do not count this as a completed fandom feature.
+2. **Public novel/chapter routes are numeric-ID based.** Current dynamic patterns are `/novel/{numeric-id}`, `/novel/{numeric-id}/chapters` and `/read/{numeric-novel-id}/{numeric-chapter-id}`. The FictionZone audit's readable-slug proposal is a potential SEO improvement, not an existing current-main route contract. Any slug work must preserve stable identity, canonicalization, redirects, private content boundaries and legacy links.
+3. **No dedicated author analytics/earnings API was found in the current Worker route inventory.** Author novel/chapter management and application endpoints exist, but they do not prove per-chapter read-through analytics, drop-off dashboards, payable balances or payout processing. Treat analytics and earnings as missing/unverified until implemented and tested.
+4. **Member XP/rank integration is not on current main.** Open draft PR #399 proposes 49 earned ranks and a founder-only 50th rank plus a private-by-default member leaderboard. It depends on migration 0050 in draft PR #384. Do not present the PR proposal as live or merge it ahead of its schema and release prerequisites.
+5. **Server-backed reading-session/completion evidence is not on current main.** Open draft PR #400 proposes migration 0051 and depends on PR #384 / migration 0050. Its own scope explicitly does not add reader APIs or UI. Treat it as a schema proposal, not a completed reader progress-sync or XP feature.
+6. **Reader preferences require a separate current-main verification.** The current application has reader controls and a reader-settings integration branch exists in the open PR stack, but this source pass does not certify cross-device server persistence, all six theme behavior, low-glare comfort or scroll-position synchronization.
+7. **Fandoms, content warnings and age classification are not established by the simple genre/tag endpoints.** A taxonomy submission queue is not the same as an approved controlled fandom registry or an enforceable age/warning policy.
+
+### Route and API implications
+
+The current route registry includes first-class static routes for home, catalog, formats, genres, tags, search, library, history, following, tickets, requests, community, leaderboard, tier list, random, made-for-you, trending, vote, notifications, settings, legal pages, account, login, registration, admin and Author Studio. Dynamic routes include format landing pages, novel detail, chapter archive, reader, compatibility fandom redirect and public author profile.
+
+This means the FictionZone-inspired sitemap must be reconciled with the canonical registry rather than pasted in as a parallel router. In particular:
+- Current discovery is `/catalog`, not a new `/browse` implementation.
+- Current creator entry is `/author`; public author profiles use `/author/{username}`.
+- Current rankings surface includes `/leaderboard`; novel/author ranking APIs already exist.
+- `/fandom/{slug}` is currently a redirect compatibility surface, not a full content hub.
+- Current legal paths include `/privacy`, `/terms` and `/copyright`; verify the actual page copy and reporting workflow before asserting legal completeness.
+
+### Open-PR sequencing and release safety
+
+The current open PR stack contains substantial overlapping work. The most relevant dependencies found during this reconciliation are:
+
+| PR | Work | Current state | Dependency / next gate |
+|---|---|---|---|
+| #384 | Canonical D1 migrations and data-integrity foundation, including migration 0050 | Draft; branch is 46 commits behind and 117 ahead of current main; GitHub reports mergeable=false | Rebase/reconcile the 158-file diff onto current main and rerun exact-head CI before review; complete remote read-only schema inventory, applied-migration/checksum reconciliation, backup and restore rehearsal, production-shaped rehearsal and explicit release approval before production D1 changes |
+| #399 | Protected Imperial member ranks and leaderboard | Draft; branch is 45 commits behind and 38 ahead of current main; GitHub reports mergeable=false | Depends on migration 0050 in #384; rebase/reconcile after foundation sequencing; founder environment identity remains intentionally unconfigured pending verified owner account ID |
+| #400 | Server-backed reading-session/completion schema, migration 0051 | Draft, based on #384 branch; 4 commits behind and 17 ahead of #384 head | Must follow the reconciled #384 and migration 0050; still needs a separately reviewed Worker/API and reader integration |
+| #391 | Tiptap dependency remediation on current main | Draft; branch is 45 commits behind and 4 ahead of current main | Reconcile with the already merged 17.24.0 rich-text editor work and verify the exact current package versions before selecting a dependency PR |
+| #405 | FictionZone competitive-audit integration | Draft documentation PR | CI and review pending; no runtime or production change |
+
+**Critical release rule:** PR state, branch contents and draft descriptions are not production evidence. Do not merge an entire large stack merely to unlock one feature. Reconcile file-level overlap and dependency order, run checks on the exact candidate head, and preserve the production D1 backup/restore and approval gates.
+
+### Next engineering workstream selected
+
+**Workstream 1 — Canonical foundation and route/feature reconciliation.**
+
+Before adding a new fandom schema or new author analytics UI:
+1. Review the exact current-main diff and tests in PR #384.
+2. Inventory the current production D1 migration state using read-only methods and compare it with the repository's canonical migration registry.
+3. Review the open rank and reader-session branches for dependency correctness and overlap.
+4. Produce a route-to-renderer-to-API-to-authorization-to-schema matrix for the public catalog, fandom compatibility path, novel, chapter archive, reader, author studio, public author profile, leaderboard and legal pages.
+5. Convert confirmed gaps into small, separately testable PRs. The first likely product gap after foundation reconciliation is a real, rights-aware fandom hub, not another tag alias.
+
+**No production D1 query, migration, Worker deployment, payment action or user-data mutation was performed during this source reconciliation.**
+
+
+### Branch-drift correction and current-main comparison (2026-12-05)
+
+A commit-graph comparison was run after inspecting the open pull-request metadata. The earlier descriptions that the foundation and rank branches were simply "based on current main" are too generous: those branches were created from older mainline commits and have since diverged.
+
+| Candidate | Ahead of comparison base | Behind comparison base | GitHub mergeable |
+|---|---:|---:|---|
+| #384 compared with current main | 117 | 46 | false |
+| #399 compared with current main | 38 | 45 | false |
+| #400 compared with #384 head | 17 | 4 | true |
+| #391 compared with current main | 4 | 45 | true |
+
+PR #384 changes 158 files, including `src/index.js`, `package.json`, `public/admin.html`, API authorization and route registries, shared ownership, workflows, migrations and production audit tooling. This is a broad foundation stack, not a narrow migration-only patch. GitHub's `mergeable=false` result is a hard stop for merge; the exact conflict set must be inspected after a fresh update/rebase.
+
+**Revised decision:** do not merge #384, #399, #400 or #391 as-is. First reconcile the foundation branch against the current main head, isolate essential changes, resolve source/registry/build conflicts, and run the full validation suite on the resulting exact head. Then rebase dependent rank and reader-session work in dependency order. The current comparison does not prove any PR is safe to merge, and no merge or production operation was attempted.
+
+
+## Fresh live production drift recheck (2026-12-05)
+
+**Method:** Read-only Firecrawl fetches with `maxAge=0` against the public production Worker. No sign-in, POST, mutation, D1 write, deployment or secret change was performed. This recheck supersedes the 2026-12-04 live-drift observation only for the endpoints and values listed here.
+
+| Endpoint | Live observation on 2026-12-05 | Current mainline expectation |
+|---|---|---|
+| `/api/health` | HTTP 200; `ok:true`, database=true, version **17.23.0** | Source main is release **17.24.0** |
+| `/sitemap.xml` | HTTP 200; legacy `<urlset>` with five URLs: `/`, `/catalog`, `/omniportal`, `/community`, `/leaderboard` | Sitemap index referencing static and rights-filtered dynamic sitemaps |
+| `/sitemap-static.xml` | HTTP 404 | HTTP 200 |
+| `/robots.txt` | HTTP 200; `User-agent: * Allow: /` and points to legacy `/sitemap.xml` | Canonical sitemap reference and crawl exclusions |
+| `/omniportal` | HTTP 200; page title "OmniPortal"; metadata `robots=index,follow` | Explicit disabled 404 and noindex/nofollow |
+| `/api/omni/status` | HTTP 200; returns OmniPortal registry metadata | Explicit disabled 404 |
+| `/api/omni/search?q=release-verification` | HTTP 200; returns a search envelope with `searched_connectors:1` | Explicit disabled 404 |
+| `/api/omni/jobs` | HTTP 401 Authentication required | Explicit disabled 404 |
+| `/api/omni/resolve?source=101KKS&url=...` | HTTP 400 Unsupported or invalid source URL | Explicit disabled 404 |
+
+### Interpretation
+
+- The live Worker still runs **17.23.0**, while current main is **17.24.0**. A successful health check proves service/database reachability, not source/deployment parity.
+- The public sitemap remains the legacy five-URL document and includes the rights-gated `/omniportal` route. The current static sitemap endpoint is missing from production.
+- The OmniPortal page remains publicly indexable. Its status and search APIs still answer requests; the jobs API is merely authentication-gated, and the resolve API rejects the tested input. Neither 401 nor 400 is equivalent to the required disabled 404.
+- These responses confirm a live source/runtime release drift and an unresolved rights-boundary issue. They do **not** prove that any unauthorized third-party chapter was imported or copied.
+- The source's explicit disabled boundary must remain in force. Do not enable or expand OmniPortal, and do not use this discovery as permission to access or import third-party content.
+
+### Required release gate
+
+1. Reconcile the exact current deployment workflow and required manual inputs.
+2. Complete the documented remote read-only D1 inventory, migration/checksum reconciliation, backup and restore rehearsal, and production-shaped preflight required for the candidate release.
+3. Obtain the explicit production release approval required by the workflow. This is a separate authorization; a generic request to "start development" is not deployment approval.
+4. If and only if authorized, deploy the exact reviewed candidate, then run the existing post-deploy smoke checks.
+5. Re-fetch the sitemap, robots, OmniPortal page and all OmniPortal APIs. The release passes only when sitemap index/static/dynamic outputs match source and every disabled OmniPortal surface returns the expected 404 without indexing or exposing connector metadata.
+
+**Status:** Production release blocker reproduced on 2026-12-05. No production deployment or D1 mutation was attempted.
+
+
+### Deployment workflow and migration-set reconciliation (2026-12-05)
+
+Current-main source inspection after the live recheck found an additional release-safety dependency:
+
+- Main package version: `17.24.0`.
+- Main `migrations/` contains SQL migrations `0001` through `0011` only.
+- Draft PR #384 carries the proposed canonical migration stack `0012` through `0050` and extensive associated governance/tests/tooling; it is not merged.
+- The current manual `.github/workflows/deploy.yml` requires `confirm_production_deploy == 'true'`, recognizes production schema marker `16.64.0` (plus a narrowly checked legacy `16.12.1` compatibility case), and applies only migrations `0009`–`0011`.
+- The separate `production-schema-preflight.yml` is read-only and inventories live schema/tables/columns. It does not reconcile or apply the unmerged 0012–0050 stack.
+
+**Release decision:** do not dispatch the production deployment workflow for the current candidate. The workflow's schema baseline/migration set and the proposed canonical migration stack must be reconciled into one reviewed release plan. Do not merge or execute the 158-file PR #384 as-is. No deployment workflow was dispatched and no D1 query, mutation or migration was executed during this inspection.
+
+Safe order:
+1. Run the existing explicitly read-only production schema preflight and retain its artifact.
+2. Reconcile the actual production applied migration state and checksums with current main and the candidate migration set.
+3. Update the deployment and post-deploy workflows on a reviewed branch so source version, schema marker, migrations, sitemap and OmniPortal shutdown checks describe one coherent release.
+4. Run exact-head CI, production-shaped migration tests, and backup/restore rehearsal.
+5. Obtain the separate explicit production release approval only after every required gate passes.
+
+The fact that production currently serves an older Worker is not permission to bypass these gates.
