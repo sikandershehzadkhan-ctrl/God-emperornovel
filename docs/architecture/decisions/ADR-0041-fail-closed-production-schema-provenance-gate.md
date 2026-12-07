@@ -27,6 +27,20 @@ The workflow checks these conditions using read-only SQL before any migration ap
 - The gate does not perform a migration, restore, or deployment and does not itself prove that a restore rehearsal occurred.
 - Any later schema changes must update the evidence bundle and undergo a new review.
 
+## Bootstrap and recovery sequencing
+
+The current production audit found both prerequisites in items 3 and 4 absent. Because this gate runs before the deployment workflow's first D1 mutation, the ordinary deployment workflow cannot create either prerequisite while the gate is active. This is an intentional fail-closed stop, but it is also a bootstrap sequencing gap that must be resolved before a future release can proceed.
+
+A separate, narrowly scoped baseline-recovery design is required. It must:
+
+1. Establish the exact live schema through a fresh read-only inventory and compare tables, columns, indexes, constraints, and relevant defaults against a production-shaped fixture.
+2. Reconstruct historical execution only from trustworthy deployment artifacts and reviewed evidence. A schema marker, matching table names, or a guessed migration list is not proof that a historical migration ran.
+3. Define a truthful first-ledger/baseline strategy that records only the baseline operation actually performed. Never insert guessed historical rows into `d1_migrations` to make the release gate pass.
+4. Add the missing `media_assets` and any dependent objects only through a separately reviewed, idempotent, forward-only operation after backup and rehearsal requirements are satisfied.
+5. Test interruption, retry, pre-existing-object, constraint, and data-preservation behavior against a disposable production-shaped fixture before any owner-authorized production execution.
+
+Until that separate procedure exists, is rehearsed, and receives explicit owner approval, the production release remains blocked. Do not weaken or bypass this gate to make the normal deploy workflow reach its migration step.
+
 ## Safety
 
 This change adds a fail-closed workflow gate, static regression assertions, and documentation only. It does not access production credentials, query production D1, write data, apply migrations, restore backups, or publish the Worker.
