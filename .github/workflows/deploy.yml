@@ -267,8 +267,12 @@ jobs:
           done <<< "$asset_paths"
 
           js="$(curl --fail --silent --show-error --max-time 20 "$base/app-$EXPECTED_VERSION.js?verify=$stamp")"
-          printf '%s' "$js" | grep -F 'Open a world.' >/dev/null
-          printf '%s' "$js" | grep -F 'Shape an empire.' >/dev/null
+          printf '%s' "$js" | grep -F 'Every world has' >/dev/null
+          printf '%s' "$js" | grep -F 'THE IMPERIAL STORYVERSE' >/dev/null
+          printf '%s' "$js" | grep -F 'homeFormatShelf' >/dev/null
+          printf '%s' "$js" | grep -F 'id=\"trend\"' >/dev/null
+          printf '%s' "$js" | grep -F 'id=\"latest\"' >/dev/null
+          printf '%s' "$js" | grep -F 'href=\"/library\"' >/dev/null
           printf '%s' "$js" | grep -F 'imperialLanguageSelect' >/dev/null
           if printf '%s' "$js" | grep -F 'heroSideCard' >/dev/null; then
             echo "::error::Legacy hero card is still in the live runtime."
