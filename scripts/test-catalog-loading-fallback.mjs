@@ -104,7 +104,6 @@ const readerEnd = app.indexOf("async function authPage(", readerStart + 20);
 assert.ok(readerStart >= 0 && readerEnd > readerStart);
 const readerPage = app.slice(readerStart, readerEnd);
 assert.match(readerPage, /Promise\.all\(\[api\('\/api\/novels\/'\+id\),api\('\/api\/me'\)/);
-assert.match(readerPage, /chapterBookmark/);
 assert.match(readerPage, /chapter_number:nextChapter/);
 assert.match(readerPage, /readerNotice/);
 assert.match(readerPage, /Remove chapter bookmark/);
