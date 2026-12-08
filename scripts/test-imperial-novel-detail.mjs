@@ -23,7 +23,7 @@ for(const [name,source] of sources){
  assert.ok(detail.includes('Browse all'),name+' must expose the complete chapter archive when needed');
  assert.ok(detail.includes('await loadCommunity(id)'),name+' must retain real reader community integrations');
  assert.ok(detail.includes('Story unavailable'),name+' must show a recoverable API error state');
- assert.ok(detail.includes('escape'),name+' must escape untrusted story metadata');
+ assert.ok(detail.includes('esc('),name+' must escape untrusted story metadata with the shared HTML escaper');
 }
 assert.ok(worker.includes("n.publication_status='published' AND n.rights_status IN ('original','public_domain','licensed','authorized')"),'Story detail API must enforce published and rights-eligible work');
 assert.ok(worker.includes("SELECT id,chapter_number,title,is_locked,ticket_cost FROM chapters WHERE novel_id=? AND publication_status='published'"),'Story detail API must expose only published chapter metadata');
