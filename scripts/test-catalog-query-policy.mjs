@@ -37,7 +37,7 @@ assert.equal(browser, served, "The served versioned browser bundle must match th
 assert.match(browser, /Showing \$\{first\}–\$\{last\} of \$\{total\} stories/);
 assert.match(browser, /d\.has_previous/);
 assert.match(browser, /d\.has_next/);
-assert.match(browser, /aria-label\x3d\x22Catalog pagination\x22/);
+assert.match(browser, /setAttribute\('aria-label','Catalog pagination'\)/);
 const start = worker.indexOf('if(p==="/api/novels"){');
 const end = worker.indexOf("let nm=p.match", start);
 assert.ok(start >= 0 && end > start, "Catalog API handler must exist");
