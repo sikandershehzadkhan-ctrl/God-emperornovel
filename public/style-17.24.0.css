@@ -1111,3 +1111,30 @@ html[data-compact-cards="true"] .novelGrid{gap:10px}html[data-compact-cards="tru
 [dir="rtl"] .menuDrawer{inset:0 0 0 auto;transform:translateX(105%);border-right:0;border-left:1px solid rgba(168,85,247,.65);box-shadow:-18px 0 60px rgba(0,0,0,.55);text-align:right}[dir="rtl"] .menuDrawer.is-open{transform:translateX(0)}
 [dir="rtl"] .menuDrawer>a:not(.menuDrawerBrand){flex-direction:row-reverse}
 @media(prefers-reduced-motion:reduce){.menuDrawer{transition:none!important}}
+
+
+/* Imperial Novel: chapter-reader theme system refinement.
+   Scope is intentionally limited to the chapter reader; site chrome is untouched. */
+.readerPage{--reader-bg:#f7f5fb;--reader-surface:#fff;--reader-text:#292536;--reader-muted:#706b7d;--reader-border:#e5e0ed;--reader-accent:#7046b8;background:var(--reader-bg);color:var(--reader-text);color-scheme:light}
+.readerPage .readerBar,.readerPage .readerArticle,.readerPage .readerFooterCard,.readerPage .chapterDrawer,.readerPage .readerPrefs{background:var(--reader-surface);color:var(--reader-text);border-color:var(--reader-border)}
+.readerPage .readerArticle h1,.readerPage .readerFooterCard h3,.readerPage .readerBook b,.readerPage .readerLock h2{color:var(--reader-text)}
+.readerPage .readerBook span,.readerPage .readerProgressText,.readerPage .readerFooterCard p,.readerPage .readerLock p,.readerPage .readerPrefs label{color:var(--reader-muted)}
+.readerPage .readerContent{color:var(--reader-text);caret-color:var(--reader-accent);overflow-wrap:anywhere}
+.readerPage .readerPrefs select,.readerPage .readerTool{background:var(--reader-surface);color:var(--reader-text);border-color:var(--reader-border)}
+.readerPage .readerChapterItem{background:var(--reader-bg);color:var(--reader-text);border-color:var(--reader-border)}
+.readerPage .readerChapterItem.current{background:color-mix(in srgb,var(--reader-accent) 13%,var(--reader-surface));border-color:var(--reader-accent)}
+.readerPage .readerDivider{background:linear-gradient(90deg,transparent,var(--reader-accent),transparent)}
+.readerPage .readerProgress>span{background:var(--reader-accent)}
+.readerPage .readerTool:focus-visible,.readerPage .readerPrefs select:focus-visible,.readerPage a:focus-visible{outline:3px solid var(--reader-accent);outline-offset:3px}
+.readerPage[data-reader-theme="light"]{--reader-bg:#f7f5fb;--reader-surface:#fff;--reader-text:#292536;--reader-muted:#706b7d;--reader-border:#e5e0ed;--reader-accent:#7046b8;color-scheme:light}
+.readerPage[data-reader-theme="dark"]{--reader-bg:#11121b;--reader-surface:#191b29;--reader-text:#eeeaf7;--reader-muted:#b0aabd;--reader-border:#343247;--reader-accent:#b99aff;color-scheme:dark}
+.readerPage[data-reader-theme="midnight"]{--reader-bg:#08111e;--reader-surface:#0e1a2a;--reader-text:#e0eaf7;--reader-muted:#a5b4c9;--reader-border:#263b53;--reader-accent:#79b9ff;color-scheme:dark}
+.readerPage[data-reader-theme="sepia"]{--reader-bg:#eee3cf;--reader-surface:#f8efdf;--reader-text:#493a29;--reader-muted:#79674e;--reader-border:#d8c6a7;--reader-accent:#94652e;color-scheme:light}
+.readerPage[data-reader-theme="imperial"]{--reader-bg:#171024;--reader-surface:#211632;--reader-text:#f0e8fb;--reader-muted:#c0afcf;--reader-border:#443052;--reader-accent:#c08aff;color-scheme:dark}
+.readerPage[data-reader-theme="cosmic"]{--reader-bg:#0d1425;--reader-surface:#142039;--reader-text:#e5efff;--reader-muted:#aabbd5;--reader-border:#2a3c5c;--reader-accent:#72d6ed;color-scheme:dark}
+.readerPage[data-reader-theme="dark"] .readerLock,.readerPage[data-reader-theme="midnight"] .readerLock,.readerPage[data-reader-theme="imperial"] .readerLock,.readerPage[data-reader-theme="cosmic"] .readerLock{background:var(--reader-bg);border-color:var(--reader-border);color:var(--reader-text)}
+.readerPage[data-reader-theme="dark"] .readerPrefs select,.readerPage[data-reader-theme="midnight"] .readerPrefs select,.readerPage[data-reader-theme="imperial"] .readerPrefs select,.readerPage[data-reader-theme="cosmic"] .readerPrefs select{background:var(--reader-bg);color:var(--reader-text);border-color:var(--reader-border)}
+.readerPage[data-reader-theme="sepia"] ::selection{background:#d8bd91;color:#342719}
+.readerPage[data-reader-theme="imperial"] ::selection{background:#7653a6;color:#fff}
+.readerPage[data-reader-theme="cosmic"] ::selection{background:#286b83;color:#fff}
+@media(prefers-reduced-motion:reduce){.readerPage,.readerPage *{scroll-behavior:auto!important;transition-duration:0.01ms!important;animation-duration:0.01ms!important;animation-iteration-count:1!important}}

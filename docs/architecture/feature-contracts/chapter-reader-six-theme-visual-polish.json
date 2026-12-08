@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "contractId": "chapter-reader-six-theme-visual-polish",
+  "status": "proposed",
+  "owner": "reader-experience",
+  "decision": "Refine the visual tokens and component surfaces for the six existing chapter-reading themes without introducing site-wide appearance controls or changing reader preference behavior.",
+  "scope": [
+    "public/style-17.24.0.css"
+  ],
+  "invariants": [
+    "All new theme styling remains scoped beneath .readerPage.",
+    "The six existing reader themes remain Light, Dark, Midnight, Sepia, Imperial and Cosmic.",
+    "Theme selection and preference persistence remain owned by the existing reader application logic.",
+    "No site-wide theme setting, backend route, D1 schema, payment behavior, rights policy or user data contract changes."
+  ],
+  "acceptance": [
+    "Reader toolbar, chapter article, chapter drawer and preference surfaces use consistent theme tokens.",
+    "Reader text, muted text, borders and accent states remain legible across all six themes.",
+    "Keyboard focus remains visible within the reader.",
+    "Reduced-motion preferences are respected.",
+    "The stylesheet linked by the current reader entry document receives the scoped theme rules."
+  ],
+  "releaseBoundary": "Chapter-reader presentation-only change; requires CI and mobile/desktop visual QA before merge."
+}
