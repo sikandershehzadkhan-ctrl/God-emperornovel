@@ -113,7 +113,7 @@ async function home(){
    <div class="nextHeroGlow" aria-hidden="true"></div>
    <div class="nextHeroCopy">
     <div class="homeHeroEyebrow">✦ THE IMPERIAL STORYVERSE</div>
-    <h1>Every world has<br><span>a beginning.</span></h1>
+    <h1>Open a world.<br><span>Shape an empire.</span></h1>
     <p class="nextHeroLead">Find the story that keeps you turning pages. Or create the world readers haven't discovered yet.</p>
     <form class="heroSearch" action="/search" method="get" role="search"><span aria-hidden="true">${iconSvg("search")}</span><input name="q" type="search" placeholder="Search novels, authors, genres..." aria-label="Search novels, genres and authors"><button type="submit">Discover <span aria-hidden="true">↗</span></button></form>
     <div class="heroTags"><a href="/genres?genre=Fantasy">Fantasy</a><a href="/genres?genre=Romance">Romance</a><a href="/genres?genre=Action">Action</a><a href="/genres?genre=Isekai">Isekai</a></div>
