@@ -44,6 +44,13 @@ assert.ok(source.includes("apiWithTimeout('/api/leaderboard?period=all',{},10000
 assert.ok(source.includes('encodeURIComponent(String(author.author||\'\'))'),'Author catalog filters must encode author names safely');
 assert.ok(source.includes('id="homeNewTitle"'),'Homepage must include new arrivals');
 assert.ok(source.includes("apiWithTimeout('/api/novels?sort=newest&limit=6',{},10000)"),'New arrivals must use the published catalog newest sort');
+assert.ok(source.includes('id="homeRankingsTitle"'),'Homepage must include a top stories ranking preview');
+assert.ok(source.includes("Array.isArray(leaderData.novels)?leaderData.novels:[]"),'Ranking preview must use the real novel list from the public leaderboard response');
+assert.ok(source.includes("Number.isSafeInteger(Number(novel.id))&&Number(novel.id)>0"),'Ranking links must only use valid numeric novel identifiers');
+assert.ok(source.includes("Number(novel.views||0).toLocaleString()"),'Ranking metrics must come from real leaderboard views');
+assert.ok(source.includes("href=\"/leaderboard\""),'Ranking preview must link to the full leaderboard');
+assert.ok(genreStyles.includes(".homeRankingRow{display:grid;grid-template-columns:42px minmax(0,1fr) 78px 78px 18px"),'Ranking preview must use a structured desktop row');
+assert.ok(genreStyles.includes("@media(max-width:520px){.homeRankingRow{grid-template-columns:36px minmax(0,1fr) 58px 58px 12px}"),'Ranking preview must fit narrow phone screens');
 assert.ok(source.includes('id="homeQuickFilterTitle"'),'Homepage must include quick discovery filters');
 for(const filter of ['sort=views','sort=rating','sort=newest','status=ongoing','status=completed','kind=original','kind=fanfiction'])assert.ok(source.includes('/catalog?'+filter),`Quick filters must include ${filter}`);
 assert.ok(genreStyles.includes('.homeDiscoveryCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))'),'Discovery story cards must use a desktop grid');
