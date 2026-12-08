@@ -6,6 +6,11 @@ const app = await readFile("public/app.js", "utf8");
 const worker = await readFile("src/index.js", "utf8");
 const wrangler = await readFile("wrangler.toml", "utf8");
 
+assert.match(app, /list="catalogGenreOptions"/);
+assert.match(app, /list="catalogTagOptions"/);
+assert.match(app, /apiWithTimeout\('\/api\/genres'\)/);
+assert.match(app, /apiWithTimeout\('\/api\/tags'\)/);
+assert.match(app, /Catalog suggestions unavailable; free-text filters remain available/);
 assert.match(app, /async function apiWithTimeout\(path,opt=\{\},timeoutMs=12000\)/);
 assert.match(app, /new AbortController\(\)/);
 assert.match(app, /clearTimeout\(timer\)/);
