@@ -163,3 +163,24 @@ html[data-theme="dark"] .homeQuickFilterLinks a{border-color:var(--in-line,#3037
 html[data-theme="dark"] .homeRankingRow{background:var(--in-panel,#101421);border-color:var(--in-line,#303748);color:var(--in-white,#f4f3fb)}
 @media(max-width:520px){.homeRankingRow{grid-template-columns:36px minmax(0,1fr) 58px 58px 12px;gap:8px;padding:11px 9px}.homeRankingPosition{width:32px;height:34px}.homeRankingMetrics b{font-size:10px}.homeRankingMetrics small{font-size:9px}.homeRankingStory b{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.homeRankingRow{transition:none}.homeRankingRow:hover{transform:none}.homeRankingLoading{animation:none}}
+
+/* Chapter archive: compact, responsive browsing and batch actions. */
+.chapterArchive{padding:clamp(16px,3vw,28px)}
+.chapterArchiveHead{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.chapterArchiveHead h2,.batchUnlockPanel h2{margin:5px 0;font-size:clamp(22px,3vw,30px)}
+.chapterArchiveHead p,.batchUnlockPanel .sectionHead p{max-width:660px;margin:7px 0 0}
+.chapterArchiveStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.chapterArchiveStats .stat{display:flex;flex-direction:column;gap:5px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+.chapterArchiveStats .stat b{font-size:22px;font-variant-numeric:tabular-nums}
+.chapterArchiveStats .stat span{font-size:12px;color:var(--muted)}
+.chapterArchiveControls{display:grid;grid-template-columns:minmax(220px,2fr) repeat(2,minmax(140px,1fr));gap:12px;align-items:end;margin:18px 0}
+.chapterArchiveControls label,.batchUnlockControls label,.chapterArchiveSearch{display:flex;flex-direction:column;gap:7px;min-width:0}
+.chapterArchiveControls input,.chapterArchiveControls select,.batchUnlockControls select{width:100%;min-height:44px}
+.chapterArchiveResults{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:13px}
+.chapterArchive .chapterList{display:grid;gap:7px}
+.archiveChapter[hidden]{display:none!important}
+.batchUnlockPanel{padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.batchUnlockControls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-top:16px}
+.batchUnlockControls label{min-width:180px;flex:1}
+.batchUnlockControls button{min-height:44px}
+@media(max-width:640px){.chapterArchiveControls{grid-template-columns:1fr 1fr}.chapterArchiveSearch{grid-column:1/-1}.chapterArchiveHead{flex-direction:column}.chapterArchiveStats{gap:7px}.chapterArchiveStats .stat{padding:11px 9px}.chapterArchiveStats .stat b{font-size:19px}.chapterArchiveStats .stat span{font-size:11px}.chapterArchiveResults{align-items:flex-start;flex-direction:column}.batchUnlockControls{align-items:stretch;flex-direction:column}.batchUnlockControls label{width:100%}}
