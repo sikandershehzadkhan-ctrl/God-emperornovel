@@ -132,6 +132,10 @@ async function home(){
    <div class="homeLibraryHeading"><div><div class="eyebrow"><span class="eyebrowDot"></span> YOUR PERSONAL STORY SPACE</div><h2 id="homeLibraryTitle">Your library, <span>always within reach.</span></h2><p>Pick up where you left off, revisit saved worlds and keep your reading journey in sync.</p></div><a class="ghost" href="/library">Open my library <span>↗</span></a></div>
    <div id="homeLibraryContent" class="homeLibraryContent" aria-live="polite"><div class="homeLibraryLoading"><span class="skeletonCard"></span><span class="skeletonCard"></span></div></div>
   </section>
+  <section class="homeRecommendationShelf" aria-labelledby="homeRecommendationTitle">
+   <div class="homeRecommendationHeading"><div><div class="eyebrow"><span class="eyebrowDot"></span> CURATED FOR YOUR NEXT CHAPTER</div><h2 id="homeRecommendationTitle">Stories worth <span>discovering.</span></h2><p>Recommendations from Imperial Novel's rights-cleared published catalog.</p></div><a class="ghost" href="/catalog">Explore the catalog <span>↗</span></a></div>
+   <div id="homeRecommendationContent" class="homeRecommendationContent" aria-live="polite"><div class="homeRecommendationLoading"><span class="skeletonCard"></span><span class="skeletonCard"></span><span class="skeletonCard"></span></div></div>
+  </section>
   <section class="homeFormatShelf" aria-labelledby="homeFormatTitle">
    <div class="homeFormatHeading"><div><div class="eyebrow"><span class="eyebrowDot"></span> ONE LIBRARY · MANY WAYS TO TELL A STORY</div><h2 id="homeFormatTitle">Start with the kind of story <span>you love.</span></h2><p>Novels and fanfiction are at the heart of Imperial Novel. Explore other formats whenever you're ready.</p></div><a class="ghost" href="/formats">All formats <span>↗</span></a></div>
    <div class="homeFormatGrid">
@@ -201,6 +205,22 @@ async function home(){
  }catch(error){
   const target=$('#homeLibraryContent');
   if(target)target.innerHTML='<div class="homeLibraryGuest"><div><b>Your library is available inside your account.</b><p>'+esc(error.message||'We could not load your personal shelves right now.')+'</p></div><a class="secondary" href="/library">Open library</a></div>';
+ }
+
+ try{
+  const target=$('#homeRecommendationContent');
+  if(!target)return;
+  const me=await apiWithTimeout('/api/me',{},8000);
+  if(!me.user){
+   target.innerHTML='<div class="homeRecommendationGuest"><div><b>Your next favourite deserves a personal introduction.</b><p>Sign in to receive recommendations from Imperial Novel’s eligible published catalog.</p></div><div class="actions"><a class="primary" href="/login">Sign in</a><a class="secondary" href="/register">Create account</a></div></div>';
+  }else{
+   const rows=await apiWithTimeout('/api/recommendations',{},10000);
+   const eligible=Array.isArray(rows)?rows:[];
+   target.innerHTML=eligible.length?'<div class="homeRecommendationGrid">'+eligible.slice(0,6).map(card).join('')+'</div>':'<div class="homeRecommendationEmpty">Your recommendation shelf is being prepared. Explore the catalog while new eligible picks become available.</div>';
+  }
+ }catch(error){
+  const target=$('#homeRecommendationContent');
+  if(target)target.innerHTML='<div class="homeRecommendationEmpty" role="status">Personal recommendations are temporarily unavailable. <a href="/catalog">Browse the catalog</a>.</div>';
  }
 
 }
