@@ -31,6 +31,13 @@ assert.equal(normalizeCatalogPagination(null, null, 51).limit, 24);
 assert.equal(normalizeCatalogPagination("1", "0", 51).limit, 1);
 
 const worker = await readFile("src/index.js", "utf8");
+const browser = await readFile("public/app.js", "utf8");
+const served = await readFile("public/app-17.24.0.js", "utf8");
+assert.equal(browser, served, "The served versioned browser bundle must match the editable source.");
+assert.match(browser, /Showing \$\{first\}–\$\{last\} of \$\{total\} stories/);
+assert.match(browser, /d\.has_previous/);
+assert.match(browser, /d\.has_next/);
+assert.match(browser, /aria-label\x3d\x22Catalog pagination\x22/);
 const start = worker.indexOf('if(p==="/api/novels"){');
 const end = worker.indexOf("let nm=p.match", start);
 assert.ok(start >= 0 && end > start, "Catalog API handler must exist");
