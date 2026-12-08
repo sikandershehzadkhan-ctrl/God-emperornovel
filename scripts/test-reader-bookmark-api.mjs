@@ -8,7 +8,6 @@ assert.ok(start >= 0 && end > start, "The authenticated bookmark mutation route 
 const handler = worker.slice(start, end);
 
 assert.match(handler, /need\(u\)/, "Bookmark mutations must require an authenticated session.");
-  "A missing chapter number must not be interpreted as a clear request.");
 assert.match(handler, /rawChapter=b\.chapter_number/);
 assert.match(handler, /typeof rawChapter==="number"/);
 assert.match(handler, /typeof rawChapter==="string"/);
