@@ -27,6 +27,7 @@ assert.deepEqual(normalizeCatalogPagination("3", "24", 51), {
 assert.equal(normalizeCatalogPagination("999", "24", 51).page, 3);
 assert.equal(normalizeCatalogPagination("bad", "bad", 51).page, 1);
 assert.equal(normalizeCatalogPagination("1", "500", 51).limit, 50);
+assert.equal(normalizeCatalogPagination(null, null, 51).limit, 24);
 assert.equal(normalizeCatalogPagination("1", "0", 51).limit, 1);
 
 const worker = await readFile("src/index.js", "utf8");
