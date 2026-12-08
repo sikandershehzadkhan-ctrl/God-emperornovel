@@ -38,7 +38,7 @@ for (const name of new Set(['app.js', scriptMatch[1]])) {
  const app = fs.readFileSync('public/' + name, 'utf8');
  assert.ok(app.includes('async function formatDirectory()'), name + ' includes format directory');
  assert.ok(app.includes('async function formatLanding(kind)'), name + ' includes format shelves');
- assert.ok(app.includes('Playback is not enabled for this format.'), name + ' avoids implying unconfigured playback');
+ assert.ok(app.includes('Playback, downloads, and external provider integrations are not enabled by a format label.'), name + ' avoids implying unconfigured playback or downloads');
  assert.ok(app.includes("type!=='imperial_comic_chapter'"), name + ' validates structured comic payloads');
  assert.ok(app.includes('initComicViewer()'), name + ' initializes comic reading modes');
  assert.ok(app.includes('Switch to single-page mode'), name + ' supports single-page comic reading');
