@@ -38,7 +38,7 @@ for (const name of new Set(['app.js', scriptMatch[1]])) {
  const app = fs.readFileSync('public/' + name, 'utf8');
  assert.ok(app.includes('async function formatDirectory()'), name + ' includes format directory');
  assert.ok(app.includes('async function formatLanding(kind)'), name + ' includes format shelves');
- assert.ok(app.includes('Playback is not enabled for this format.'), name + ' avoids implying unconfigured playback');
+ assert.ok(app.includes('Playback, downloads, and external provider integrations are not enabled by a format label.'), name + ' avoids implying unconfigured playback or downloads');
  assert.ok(app.includes("type!=='imperial_comic_chapter'"), name + ' validates structured comic payloads');
  assert.ok(app.includes('initComicViewer()'), name + ' initializes comic reading modes');
  assert.ok(app.includes('Switch to single-page mode'), name + ' supports single-page comic reading');
@@ -118,7 +118,7 @@ assert.ok(runtime.includes('"Switch to light mode"') && runtime.includes('"Switc
 assert.ok(runtime.includes('"vi"') && runtime.includes('"fa"') && runtime.includes('value="vi">Tiếng Việt') && runtime.includes('value="fa">فارسی'), 'Vietnamese and Persian are selectable interface languages');
 assert.ok(runtime.includes('const t={...IN_LANG.en,...(IN_LANG[c]||{})}') && runtime.includes('e.textContent=key;return'), 'Missing translations safely fall back to English instead of retaining a previous language');
 assert.ok(runtime.includes("document.body.classList.remove('menu-open');setINLang(document.documentElement.lang||'en')") && runtime.includes("document.body.classList.add('menu-open');setINLang(document.documentElement.lang||'en')"), 'Opening and closing the menu refreshes its localized accessibility label');
-assert.ok(runtime.includes("applyImperialTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');setINLang(document.documentElement.lang||'en')"), 'Theme-toggle accessibility label follows the newly selected theme');
+assert.ok(runtime.includes("applyImperialTheme(themes[(themes.indexOf(current)+1)%themes.length]);setINLang(document.documentElement.lang||'en')") && runtime.includes("btn.setAttribute('aria-label','Switch to '+next+' theme')"), 'Theme toggle cycles the six site themes and announces the next theme accessibly');
 
 
 const formatCss = fs.readFileSync(`public/imperial-formats-${version}.css`,'utf8');

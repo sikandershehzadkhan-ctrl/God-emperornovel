@@ -1,0 +1,110 @@
+/* Imperial Novel six-theme system.
+   Site appearance is independent from reader canvas preferences.
+   Semantic tokens are shared by public pages, dashboards and publishing surfaces. */
+:root{
+ --in-theme-bg:#fbfcff;--in-theme-panel:#ffffff;--in-theme-panel-2:#f5f4fb;
+ --in-theme-text:#171629;--in-theme-muted:#77768a;--in-theme-line:#e4e3ee;
+ --in-theme-accent:#6a0dad;--in-theme-accent-2:#0f52ba;--in-theme-accent-soft:#eee8fa;
+ --in-theme-shadow:0 12px 34px rgba(47,40,91,.08);
+}
+html[data-imperial-theme="light"]{
+ color-scheme:light;
+ --in-theme-bg:#fbfcff;--in-theme-panel:#fff;--in-theme-panel-2:#f5f4fb;
+ --in-theme-text:#171629;--in-theme-muted:#77768a;--in-theme-line:#e4e3ee;
+ --in-theme-accent:#6a0dad;--in-theme-accent-2:#0f52ba;--in-theme-accent-soft:#eee8fa;
+}
+html[data-imperial-theme="dark"]{
+ color-scheme:dark;
+ --in-theme-bg:#0b1215;--in-theme-panel:#151f24;--in-theme-panel-2:#1b282e;
+ --in-theme-text:#e8edef;--in-theme-muted:#aab7bd;--in-theme-line:rgba(196,213,220,.16);
+ --in-theme-accent:#c08aff;--in-theme-accent-2:#6aa5ff;--in-theme-accent-soft:#292039;
+}
+html[data-imperial-theme="midnight"]{
+ color-scheme:dark;
+ --in-theme-bg:#05070c;--in-theme-panel:#0b1215;--in-theme-panel-2:#111a24;
+ --in-theme-text:#d6dee8;--in-theme-muted:#9aa8bb;--in-theme-line:rgba(164,184,211,.17);
+ --in-theme-accent:#a78bfa;--in-theme-accent-2:#5b9bff;--in-theme-accent-soft:#19172e;
+}
+html[data-imperial-theme="sepia"]{
+ color-scheme:light;
+ --in-theme-bg:#f4ecd8;--in-theme-panel:#fbf5e8;--in-theme-panel-2:#e9dfc5;
+ --in-theme-text:#3b3024;--in-theme-muted:#75664f;--in-theme-line:#d6c7a5;
+ --in-theme-accent:#755a36;--in-theme-accent-2:#536b78;--in-theme-accent-soft:#e8dcc1;
+}
+html[data-imperial-theme="imperial"]{
+ color-scheme:dark;
+ --in-theme-bg:#100b18;--in-theme-panel:#20132c;--in-theme-panel-2:#291a38;
+ --in-theme-text:#f1eafa;--in-theme-muted:#c0aecf;--in-theme-line:rgba(201,170,230,.19);
+ --in-theme-accent:#c08aff;--in-theme-accent-2:#8aa9ff;--in-theme-accent-soft:#38204c;
+}
+html[data-imperial-theme="cosmic"]{
+ color-scheme:dark;
+ --in-theme-bg:#080b20;--in-theme-panel:#171638;--in-theme-panel-2:#211e4b;
+ --in-theme-text:#edf0ff;--in-theme-muted:#afb5d8;--in-theme-line:rgba(174,174,255,.2);
+ --in-theme-accent:#9b91ff;--in-theme-accent-2:#67c8ff;--in-theme-accent-soft:#29235b;
+}
+html[data-imperial-theme] body{background:var(--in-theme-bg);color:var(--in-theme-text)}
+html[data-imperial-theme] .top,html[data-imperial-theme] .mobileNav,html[data-imperial-theme] .menuDrawer{
+ background:var(--in-theme-panel);color:var(--in-theme-text);border-color:var(--in-theme-line)
+}
+html[data-imperial-theme] .brand b,html[data-imperial-theme] .page,
+html[data-imperial-theme] .page h1,html[data-imperial-theme] .page h2,
+html[data-imperial-theme] .page h3,html[data-imperial-theme] .sectionHead h2,
+html[data-imperial-theme] .cardTitle,html[data-imperial-theme] .catalogTitle,
+html[data-imperial-theme] .panel h2{color:var(--in-theme-text)}
+html[data-imperial-theme] .navlinks a,html[data-imperial-theme] .footer,
+html[data-imperial-theme] .muted,html[data-imperial-theme] .sectionHead p{color:var(--in-theme-muted)}
+html[data-imperial-theme] .navlinks a:hover,html[data-imperial-theme] .navlinks a.active,
+html[data-imperial-theme] .mobileNav a.active,html[data-imperial-theme] .menuDrawer a:hover{
+ color:var(--in-theme-accent);background:var(--in-theme-accent-soft)
+}
+html[data-imperial-theme] .card,html[data-imperial-theme] .catalogCard,
+html[data-imperial-theme] .panel,html[data-imperial-theme] .settingsPanel,
+html[data-imperial-theme] .novelHero,html[data-imperial-theme] .catalogTop,
+html[data-imperial-theme] .side,html[data-imperial-theme] .accountMenu,
+html[data-imperial-theme] .chapter{
+ color:var(--in-theme-text);background:var(--in-theme-panel);
+ border-color:var(--in-theme-line);box-shadow:var(--in-theme-shadow)
+}
+html[data-imperial-theme] input,html[data-imperial-theme] select,
+html[data-imperial-theme] textarea,html[data-imperial-theme] .search{
+ color:var(--in-theme-text);background:var(--in-theme-panel);
+ border-color:var(--in-theme-line)
+}
+html[data-imperial-theme] input::placeholder,html[data-imperial-theme] textarea::placeholder{color:var(--in-theme-muted)}
+html[data-imperial-theme] .primary,html[data-imperial-theme] .heroSearch button{
+ background:var(--in-theme-accent);border-color:var(--in-theme-accent);color:#fff;box-shadow:none
+}
+html[data-imperial-theme] .secondary,html[data-imperial-theme] .ghost,
+html[data-imperial-theme] .iconbtn,html[data-imperial-theme] .menuToggle{
+ color:var(--in-theme-text);background:var(--in-theme-panel);border-color:var(--in-theme-line)
+}
+html[data-imperial-theme] .pill,html[data-imperial-theme] .rankBadge{
+ color:var(--in-theme-accent);background:var(--in-theme-accent-soft);border-color:var(--in-theme-line)
+}
+html[data-imperial-theme] .footer{border-color:var(--in-theme-line);background:var(--in-theme-panel)}
+html[data-imperial-theme] :is(a,button,input,select,textarea,[tabindex]):focus-visible{
+ outline:2px solid var(--in-theme-accent);outline-offset:3px
+}
+html[data-imperial-theme="sepia"] .hero.imperialArchiveHero,
+html[data-imperial-theme="sepia"] .homeHeroUpgrade{
+ background:linear-gradient(120deg,#eee2c8,#f8f1e2);border-color:#d6c7a5;box-shadow:none
+}
+html[data-imperial-theme="sepia"] .homeHeroUpgrade h1,
+html[data-imperial-theme="sepia"] .homeHeroUpgrade .nextHeroLead{color:#3b3024}
+html[data-imperial-theme="sepia"] .homeHeroUpgrade h1 span{color:#755a36;background:none;-webkit-text-fill-color:currentColor}
+html[data-imperial-theme="sepia"] .homeHeroUpgrade .heroTags a{color:#59452d;border-color:#cbbb99;background:#f8f1e2}
+html[data-imperial-theme="sepia"] .homeHeroEyebrow{color:#755a36}
+html[data-imperial-theme="dark"] .homeHeroUpgrade,
+html[data-imperial-theme="midnight"] .homeHeroUpgrade,
+html[data-imperial-theme="imperial"] .homeHeroUpgrade,
+html[data-imperial-theme="cosmic"] .homeHeroUpgrade{
+ background:radial-gradient(ellipse at 78% 40%,color-mix(in srgb,var(--in-theme-accent-2) 16%,transparent),transparent 34%),
+ radial-gradient(ellipse at 75% 85%,color-mix(in srgb,var(--in-theme-accent) 18%,transparent),transparent 38%),var(--in-theme-panel);
+ border-color:var(--in-theme-line)
+}
+html[data-imperial-theme="dark"] .homeHeroUpgrade h1,
+html[data-imperial-theme="midnight"] .homeHeroUpgrade h1,
+html[data-imperial-theme="imperial"] .homeHeroUpgrade h1,
+html[data-imperial-theme="cosmic"] .homeHeroUpgrade h1{color:var(--in-theme-text)}
+@media(prefers-reduced-motion:reduce){html[data-imperial-theme] *,html[data-imperial-theme] *:before,html[data-imperial-theme] *:after{scroll-behavior:auto;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
