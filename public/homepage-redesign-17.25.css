@@ -188,3 +188,10 @@ html[data-theme="dark"] .homeRankingRow{background:var(--in-panel,#101421);borde
 /* Reader feedback should remain visible without interrupting the chapter. */
 .readerNotice{min-height:1.35em;margin:8px 0;color:var(--muted);font-size:13px}
 .readerTool:focus-visible,.readerChapterItem:focus-visible{outline:2px solid var(--accent,#a78bfa);outline-offset:3px}
+
+/* Novel detail: make taxonomy and archive navigation clear and touch-friendly. */
+.novelTaxonomyLink{display:inline-flex;align-items:center;min-height:32px;text-decoration:none;transition:border-color .16s ease,background .16s ease}
+.novelTaxonomyLink:hover{border-color:var(--accent,#8b5cf6);background:var(--panel2,rgba(139,92,246,.09))}
+.novelChapterPreview .chapterList{display:grid;gap:7px}
+.novelArchiveFoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:620px){.novelArchiveFoot{align-items:flex-start;flex-direction:column}.novelTaxonomyLink{min-height:36px}}
