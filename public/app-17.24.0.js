@@ -136,6 +136,31 @@ async function home(){
    <div class="homeRecommendationHeading"><div><div class="eyebrow"><span class="eyebrowDot"></span> CURATED FOR YOUR NEXT CHAPTER</div><h2 id="homeRecommendationTitle">Stories worth <span>discovering.</span></h2><p>Recommendations from Imperial Novel's rights-cleared published catalog.</p></div><a class="ghost" href="/catalog">Explore the catalog <span>↗</span></a></div>
    <div id="homeRecommendationContent" class="homeRecommendationContent" aria-live="polite"><div class="homeRecommendationLoading"><span class="skeletonCard"></span><span class="skeletonCard"></span><span class="skeletonCard"></span></div></div>
   </section>
+  <section class="homeFeaturedShelf" aria-labelledby="homeFeaturedTitle">
+   <div class="homeDiscoveryHeading"><div><div class="eyebrow"><span class="eyebrowDot"></span> EDITORIAL SPOTLIGHT</div><h2 id="homeFeaturedTitle">The stories <span>in the spotlight.</span></h2><p>Highly rated stories from the published, rights-cleared catalog.</p></div><a class="ghost" href="/catalog?sort=rating">Top rated <span>↗</span></a></div>
+   <div id="homeFeaturedContent" class="homeDiscoveryCards" aria-live="polite"><div class="skeletonCard"></div><div class="skeletonCard"></div><div class="skeletonCard"></div></div>
+  </section>
+  <section class="homeAuthorsShelf" aria-labelledby="homeAuthorsTitle">
+   <div class="homeDiscoveryHeading"><div><div class="eyebrow"><span class="eyebrowDot"></span> CREATORS TO KNOW</div><h2 id="homeAuthorsTitle">Meet the <span>storytellers.</span></h2><p>Authors with published work in the Imperial catalog.</p></div><a class="ghost" href="/leaderboard">Author rankings <span>↗</span></a></div>
+   <div id="homeAuthorsContent" class="homeAuthorsGrid" aria-live="polite"><div class="homeAuthorsLoading"></div><div class="homeAuthorsLoading"></div><div class="homeAuthorsLoading"></div></div>
+  </section>
+  <section class="homeNewShelf" aria-labelledby="homeNewTitle">
+   <div class="homeDiscoveryHeading"><div><div class="eyebrow"><span class="eyebrowDot"></span> JUST ENTERED THE REALM</div><h2 id="homeNewTitle">Fresh arrivals.</h2><p>Recently published stories, ordered by their catalog creation date.</p></div><a class="ghost" href="/catalog?sort=newest">See new releases <span>↗</span></a></div>
+   <div id="homeNewContent" class="homeDiscoveryCards" aria-live="polite"><div class="skeletonCard"></div><div class="skeletonCard"></div><div class="skeletonCard"></div></div>
+  </section>
+  <section class="homeQuickFilters" aria-labelledby="homeQuickFilterTitle">
+   <div><div class="eyebrow"><span class="eyebrowDot"></span> YOUR DISCOVERY CONTROLS</div><h2 id="homeQuickFilterTitle">Find your exact <span>next read.</span></h2><p>Jump into the catalog with useful filters already applied.</p></div>
+   <div class="homeQuickFilterLinks">
+    <a href="/catalog?sort=trending">Trending now <span>↗</span></a>
+    <a href="/catalog?sort=views">Most viewed <span>↗</span></a>
+    <a href="/catalog?sort=rating">Top rated <span>↗</span></a>
+    <a href="/catalog?sort=newest">Newest stories <span>↗</span></a>
+    <a href="/catalog?status=ongoing">Ongoing series <span>↗</span></a>
+    <a href="/catalog?status=completed">Completed stories <span>↗</span></a>
+    <a href="/catalog?kind=original">Original novels <span>↗</span></a>
+    <a href="/catalog?kind=fanfiction">Fanfiction <span>↗</span></a>
+   </div>
+  </section>
   <section class="homeFormatShelf" aria-labelledby="homeFormatTitle">
    <div class="homeFormatHeading"><div><div class="eyebrow"><span class="eyebrowDot"></span> ONE LIBRARY · MANY WAYS TO TELL A STORY</div><h2 id="homeFormatTitle">Start with the kind of story <span>you love.</span></h2><p>Novels and fanfiction are at the heart of Imperial Novel. Explore other formats whenever you're ready.</p></div><a class="ghost" href="/formats">All formats <span>↗</span></a></div>
    <div class="homeFormatGrid">
@@ -221,6 +246,24 @@ async function home(){
  }catch(error){
   const target=$('#homeRecommendationContent');
   if(target)target.innerHTML='<div class="homeRecommendationEmpty" role="status">Personal recommendations are temporarily unavailable. <a href="/catalog">Browse the catalog</a>.</div>';
+ }
+
+ try{
+  const [featuredData,newData,leaderData]=await Promise.all([
+   apiWithTimeout('/api/novels?sort=rating&limit=6',{},10000),
+   apiWithTimeout('/api/novels?sort=newest&limit=6',{},10000),
+   apiWithTimeout('/api/leaderboard?period=all',{},10000)
+  ]);
+  const featured=$('#homeFeaturedContent'),fresh=$('#homeNewContent'),authors=$('#homeAuthorsContent');
+  const featuredRows=Array.isArray(featuredData.results)?featuredData.results:[];
+  const newRows=Array.isArray(newData.results)?newData.results:[];
+  const authorRows=Array.isArray(leaderData.authors)?leaderData.authors:[];
+  if(featured)featured.innerHTML=featuredRows.length?featuredRows.map(card).join(''):'<div class="homeDiscoveryEmpty">No rated stories are available yet. <a href="/catalog">Explore the catalog</a>.</div>';
+  if(fresh)fresh.innerHTML=newRows.length?newRows.map(card).join(''):'<div class="homeDiscoveryEmpty">No newly published stories are available yet. <a href="/catalog?sort=newest">Browse the catalog</a>.</div>';
+  if(authors)authors.innerHTML=authorRows.length?authorRows.slice(0,6).map((author,index)=>'<a class="homeAuthorCard" href="/catalog?author='+encodeURIComponent(String(author.author||''))+'"><span class="homeAuthorOrdinal">'+String(index+1).padStart(2,'0')+'</span><span class="homeAuthorIdentity"><b>'+esc(author.author||'Unknown author')+'</b><small>'+Number(author.novels||0)+' published '+(Number(author.novels||0)===1?'story':'stories')+'</small></span><span class="homeAuthorArrow" aria-hidden="true">↗</span></a>').join(''):'<div class="homeDiscoveryEmpty">Author rankings will appear as published stories join the catalog.</div>';
+ }catch(error){
+  const message='<div class="homeDiscoveryEmpty" role="status">This discovery shelf is temporarily unavailable. <a href="/catalog">Browse the live catalog</a>.</div>';
+  for(const selector of ['#homeFeaturedContent','#homeNewContent','#homeAuthorsContent']){const target=$(selector);if(target)target.innerHTML=message}
  }
 
 }
