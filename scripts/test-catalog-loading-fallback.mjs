@@ -59,6 +59,7 @@ assert.match(catalogApi, /has_next:page<totalPages/);
 assert.match(app, /function card\(n\)[\s\S]*homeStoryTags/);
 assert.match(app, /encodeURIComponent\(String\(n\.id\)\)/);
 assert.match(app, /formatKindLabel\(n\.kind\)/);
-assert.match(app, /Array\.isArray\(n\.genres\)/);
+assert.match(app, /typeof n\.genres===.string./);
+assert.match(app, /genreRows\.map\(g=>String/);
 const homeCardCss = await readFile("public/homepage-redesign-17.25.css", "utf8");
 assert.match(homeCardCss, /\.homeStoryTags/);
