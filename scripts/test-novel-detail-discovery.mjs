@@ -16,7 +16,7 @@ for (const fragment of [
   "chapters.slice(-20).reverse()",
   "formatKindLabel(n.kind)",
   "/catalog?genre=",
-  "/catalog?tag="
+  "/catalog?tag=",
   "encodeURIComponent(slug)",
   "const resumeChapter=Math.max(1,Number(n.bookmark)||1)",
   "Continue Reading",
