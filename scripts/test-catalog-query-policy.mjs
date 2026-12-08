@@ -43,7 +43,7 @@ const end = worker.indexOf("let nm=p.match", start);
 assert.ok(start >= 0 && end > start, "Catalog API handler must exist");
 const handler = worker.slice(start, end);
 assert.match(handler, /normalizeCatalogMinRating\(q\.get\("min_rating"\)\)/);
-assert.match(handler, /SELECT COUNT\\(\\*\\) AS total"\\+where/);
+assert.match(handler, /SELECT COUNT\(\*\) AS total"\+where/);
 assert.match(handler, /normalizeCatalogPagination\(q\.get\("page"\),q\.get\("limit"\),total\)/);
 assert.match(handler, /total_pages,has_previous,has_next/);
 assert.match(handler, /\+where\+.*GROUP BY n\.id ORDER BY/s);
