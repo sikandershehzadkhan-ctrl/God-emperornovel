@@ -143,6 +143,18 @@ async function home(){
     <a class="homeFormatCard" href="/format/manhwa"><span class="homeFormatGlyph" aria-hidden="true">▥</span><span class="homeFormatCopy"><b>Manhwa & webtoons</b><small>Scroll into another world.</small></span><span class="homeFormatArrow" aria-hidden="true">↗</span></a>
    </div>
   </section>
+  <section class="homeGenreShelf" aria-labelledby="homeGenreTitle">
+   <div class="homeGenreHeading"><div><div class="eyebrow"><span class="eyebrowDot"></span> FIND YOUR NEXT OBSESSION</div><h2 id="homeGenreTitle">Explore worlds by <span>genre.</span></h2><p>Choose a doorway. The next story is yours to discover.</p></div><a class="ghost" href="/genres">Browse all genres <span>↗</span></a></div>
+   <div class="homeGenreGrid">
+    <a class="homeGenreCard genreFantasy" href="/genres?genre=Fantasy"><span aria-hidden="true">✧</span><b>Fantasy</b><small>Magic · Kingdoms · Myth</small><i aria-hidden="true">↗</i></a>
+    <a class="homeGenreCard genreRomance" href="/genres?genre=Romance"><span aria-hidden="true">♡</span><b>Romance</b><small>Love · Bonds · Drama</small><i aria-hidden="true">↗</i></a>
+    <a class="homeGenreCard genreAction" href="/genres?genre=Action"><span aria-hidden="true">⚔</span><b>Action</b><small>Conflict · Courage · Power</small><i aria-hidden="true">↗</i></a>
+    <a class="homeGenreCard genreMystery" href="/genres?genre=Mystery"><span aria-hidden="true">⌕</span><b>Mystery</b><small>Secrets · Clues · Suspense</small><i aria-hidden="true">↗</i></a>
+    <a class="homeGenreCard genreSciFi" href="/genres?genre=Science%20Fiction"><span aria-hidden="true">✦</span><b>Science Fiction</b><small>Futures · Space · Discovery</small><i aria-hidden="true">↗</i></a>
+    <a class="homeGenreCard genreAdventure" href="/genres?genre=Adventure"><span aria-hidden="true">⌁</span><b>Adventure</b><small>Journeys · Trials · Wonder</small><i aria-hidden="true">↗</i></a>
+   </div>
+   <div class="homeGenreFooter"><span>Looking for the community's favourites?</span><a href="/leaderboard">Explore the reader leaderboard ↗</a></div>
+  </section>
   <section class="section nextShelf">
    <div class="sectionHead"><div><div class="eyebrow"><span class="eyebrowDot"></span> THE CURRENT ROTATION</div><h2>Stories with momentum.</h2><p>Real published stories from the Imperial catalog. No made-up counters, no filler.</p></div><a class="ghost" href="/catalog?sort=trending">Explore all <span>↗</span></a></div>
    <div id="trend" class="grid homeStoryGrid"><div class="skeletonCard"></div><div class="skeletonCard"></div><div class="skeletonCard"></div></div>
