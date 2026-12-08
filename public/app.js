@@ -170,6 +170,14 @@ async function home(){
   </section>
   <section class="section nextShelf">
    <div class="sectionHead"><div><div class="eyebrow"><span class="eyebrowDot"></span> THE CURRENT ROTATION</div><h2>Stories with momentum.</h2><p>Real published stories from the Imperial catalog. No made-up counters, no filler.</p></div><a class="ghost" href="/catalog?sort=trending">Explore all <span>↗</span></a></div>
+   <form id="homeDiscoveryForm" class="homeDiscoveryControls" role="search" aria-label="Filter published stories">
+    <label><span>Search the library</span><input id="homeDiscoveryQuery" name="q" type="search" maxlength="120" placeholder="Title, author or keyword"></label>
+    <label><span>Story format</span><select id="homeDiscoveryKind" name="kind"><option value="">All formats</option><option value="original">Original novels</option><option value="fanfiction">Fanfiction</option><option value="light_novel">Light novels</option><option value="web_novel">Web novels</option><option value="manga">Manga</option><option value="manhwa">Manhwa</option><option value="manhua">Manhua</option><option value="webtoon">Webtoons</option><option value="comic">Comics</option><option value="graphic_novel">Graphic novels</option></select></label>
+    <label><span>Sort by</span><select id="homeDiscoverySort" name="sort"><option value="trending">Trending</option><option value="updated">Recently updated</option><option value="views">Most viewed</option><option value="rating">Highest rated</option><option value="chapters">Most chapters</option><option value="newest">Newest published</option></select></label>
+    <button type="submit">Find stories <span aria-hidden="true">↗</span></button>
+    <a href="/catalog">Advanced filters</a>
+   </form>
+   <div id="homeDiscoveryMeta" class="homeDiscoveryMeta" aria-live="polite">Showing the current trending selection</div>
    <div id="trend" class="grid homeStoryGrid"><div class="skeletonCard"></div><div class="skeletonCard"></div><div class="skeletonCard"></div></div>
   </section>
   <section class="nextFeatureDeck">
@@ -193,6 +201,32 @@ async function home(){
   const renderHomeStories=(selector,rows,empty)=>{const el=$(selector);el.classList.toggle('singleStory',rows.length===1);el.classList.toggle('multiStory',rows.length>1);el.innerHTML=rows.length?rows.map(card).join():`<div class="empty homeCatalogEmpty" style="grid-column:1/-1">${empty}</div>`};
   renderHomeStories('#trend',trendRows,'The catalog is growing. Be among the first to discover what comes next.');
   renderHomeStories('#latest',distinctLatestRows,'No new updates yet. Explore the catalog and find your first world.');
+  const discoveryForm=$('#homeDiscoveryForm'),discoveryMeta=$('#homeDiscoveryMeta'),discoveryGrid=$('#trend');
+  let discoveryRequest=0;
+  discoveryForm?.addEventListener('submit',async event=>{
+   event.preventDefault();
+   const requestId=++discoveryRequest;
+   const params=new URLSearchParams({sort:$('#homeDiscoverySort').value||'trending',limit:'10'});
+   const query=$('#homeDiscoveryQuery').value.trim(),kind=$('#homeDiscoveryKind').value;
+   if(query)params.set('q',query);
+   if(kind)params.set('kind',kind);
+   discoveryForm.setAttribute('aria-busy','true');
+   discoveryMeta.textContent='Searching published, rights-cleared stories…';
+   discoveryGrid.innerHTML='<div class="skeletonCard"></div><div class="skeletonCard"></div><div class="skeletonCard"></div>';
+   try{
+    const result=await apiWithTimeout('/api/novels?'+params.toString());
+    if(requestId!==discoveryRequest)return;
+    const rows=Array.isArray(result.results)?result.results:[];
+    renderHomeStories('#trend',rows,'No published stories match those filters. Try another format or search term.');
+    discoveryMeta.textContent=rows.length?'Showing '+rows.length+' matching published stories':'No matching published stories';
+   }catch(error){
+    if(requestId!==discoveryRequest)return;
+    discoveryGrid.innerHTML='<div class="notice" role="alert" style="grid-column:1/-1"><b>Search could not be completed.</b><p>'+esc(error.message||'Please try again.')+'</p><a href="/catalog">Open advanced catalog</a></div>';
+    discoveryMeta.textContent='The catalog search is temporarily unavailable.';
+   }finally{
+    if(requestId===discoveryRequest)discoveryForm.removeAttribute('aria-busy');
+   }
+  });
  }catch(error){
   const notice=`<div class="notice" role="alert" style="grid-column:1/-1"><b>Story shelves could not be loaded.</b><p>${esc(error.message||'Please try again in a moment.')}</p><a class="secondary" href="/">Try again</a></div>`;
   $('#trend').innerHTML=notice;$('#latest').innerHTML=notice;
