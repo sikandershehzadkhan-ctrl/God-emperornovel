@@ -128,3 +128,7 @@ html[data-theme="dark"] .nextReaderPromise{background:var(--in-panel);border-col
 .batchUnlockControls label{min-width:180px;flex:1}
 .batchUnlockControls button{min-height:44px}
 @media(max-width:640px){.chapterArchiveControls{grid-template-columns:1fr 1fr}.chapterArchiveSearch{grid-column:1/-1}.chapterArchiveHead{flex-direction:column}.chapterArchiveStats{gap:7px}.chapterArchiveStats .stat{padding:11px 9px}.chapterArchiveStats .stat b{font-size:19px}.chapterArchiveStats .stat span{font-size:11px}.chapterArchiveResults{align-items:flex-start;flex-direction:column}.batchUnlockControls{align-items:stretch;flex-direction:column}.batchUnlockControls label{width:100%}}
+
+/* Reader feedback should remain visible without interrupting the chapter. */
+.readerNotice{min-height:1.35em;margin:8px 0;color:var(--muted);font-size:13px}
+.readerTool:focus-visible,.readerChapterItem:focus-visible{outline:2px solid var(--accent,#a78bfa);outline-offset:3px}
