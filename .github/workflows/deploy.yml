@@ -273,6 +273,10 @@ jobs:
           printf '%s' "$js" | grep -F 'id="trend"' >/dev/null
           printf '%s' "$js" | grep -F 'id="latest"' >/dev/null
           printf '%s' "$js" | grep -F 'href="/library"' >/dev/null
+          printf '%s' "$js" | grep -F 'homeRankings' >/dev/null
+          printf '%s' "$js" | grep -F 'homeRankNovels' >/dev/null
+          printf '%s' "$js" | grep -F 'homeRankAuthors' >/dev/null
+          printf '%s' "$js" | grep -F '/api/leaderboard?period=' >/dev/null
           printf '%s' "$js" | grep -F 'imperialLanguageSelect' >/dev/null
           if printf '%s' "$js" | grep -F 'heroSideCard' >/dev/null; then
             echo "::error::Legacy hero card is still in the live runtime."
