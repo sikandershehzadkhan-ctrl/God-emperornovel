@@ -143,6 +143,10 @@ async function home(){
    <div class="sectionHead"><div><div class="eyebrow"><span class="eyebrowDot"></span> THE CURRENT ROTATION</div><h2>Stories with momentum.</h2><p>Real published stories from the Imperial catalog. No made-up counters, no filler.</p></div><a class="ghost" href="/catalog?sort=trending">Explore all <span>↗</span></a></div>
    <div id="trend" class="grid homeStoryGrid"><div class="skeletonCard"></div><div class="skeletonCard"></div><div class="skeletonCard"></div></div>
   </section>
+  <section class="section nextShelf homeEditorialShelf" aria-labelledby="homeStandoutsTitle">
+   <div class="sectionHead"><div><div class="eyebrow"><span class="eyebrowDot"></span> READER-RATED DISCOVERIES</div><h2 id="homeStandoutsTitle">Stories worth discovering.</h2><p>Published, rights-cleared novels ordered by their current catalog rating.</p></div><a class="ghost" href="/catalog?sort=rating">Browse top rated <span>↗</span></a></div>
+   <div id="homeStandouts" class="grid homeStoryGrid"><div class="skeletonCard"></div><div class="skeletonCard"></div><div class="skeletonCard"></div></div>
+  </section>
   <section class="nextFeatureDeck">
    <div class="nextFeatureIntro"><div class="eyebrow"><span class="eyebrowDot"></span> NOT JUST ANOTHER READER</div><h2>Read the lore.<br><span>Build the universe.</span></h2><p>A whole creative ecosystem built around the stories you love and the worlds you want to make.</p><a class="featureInlineLink" href="/author">Meet your Creator Studio <span>↗</span></a></div>
    <a class="nextFeatureTile featureTrend" href="/trend-factory"><span class="featureMeta">01 / DISCOVER</span><span class="featureGlyph">⌁</span><b>Trend Factory</b><p>Spot story signals, explore metadata and find creators worth inviting. Rights review stays in control.</p><span class="featureInlineLink">Read the signals ↗</span></a>
@@ -154,6 +158,10 @@ async function home(){
   <section class="section nextShelf">
    <div class="sectionHead"><div><div class="eyebrow"><span class="eyebrowDot"></span> FRESH FROM THE REALM</div><h2>New chapters. New reasons to stay.</h2><p>Recently updated stories from the live catalog.</p></div><a class="ghost" href="/catalog?sort=updated">Latest updates <span>↗</span></a></div>
    <div id="latest" class="grid homeStoryGrid"><div class="skeletonCard"></div><div class="skeletonCard"></div><div class="skeletonCard"></div></div>
+  </section>
+  <section class="section nextShelf homeEditorialShelf" aria-labelledby="homeNewArrivalsTitle">
+   <div class="sectionHead"><div><div class="eyebrow"><span class="eyebrowDot"></span> JUST ARRIVED</div><h2 id="homeNewArrivalsTitle">New to the realm.</h2><p>Recently published additions from the live Imperial catalog.</p></div><a class="ghost" href="/catalog?sort=newest">All new releases <span>↗</span></a></div>
+   <div id="homeNewArrivals" class="grid homeStoryGrid"><div class="skeletonCard"></div><div class="skeletonCard"></div><div class="skeletonCard"></div></div>
   </section>
   <section class="homeDiscoveryDesk" aria-labelledby="homeGenreTitle">
    <div class="homeDiscoveryHead"><div><div class="eyebrow"><span class="eyebrowDot"></span> FIND YOUR NEXT OBSESSION</div><h2 id="homeGenreTitle">Explore by <span>genre.</span></h2><p>Choose a mood, enter a new world, and let the next story find you.</p></div><a class="ghost" href="/genres">All genres <span>↗</span></a></div>
@@ -173,7 +181,7 @@ async function home(){
   <section class="homeRankings" aria-labelledby="homeRankingsTitle">
    <div class="homeDiscoveryHead"><div><div class="eyebrow"><span class="eyebrowDot"></span> THE IMPERIAL CHARTS</div><h2 id="homeRankingsTitle">Stories rising <span>through the realm.</span></h2><p>Ranked from real published-catalog activity, not promotional placements.</p></div><a class="ghost" href="/leaderboard">Full rankings <span>↗</span></a></div>
    <div class="homeRankTabs" role="group" aria-label="Ranking period"><button type="button" class="homeRankTab is-active" data-home-period="weekly" aria-pressed="true">Weekly</button><button type="button" class="homeRankTab" data-home-period="monthly" aria-pressed="false">Monthly</button><button type="button" class="homeRankTab" data-home-period="all" aria-pressed="false">All time</button></div>
-   <div class="homeRankColumns"><section class="homeRankPanel" aria-labelledby="homeTopStoriesTitle"><div class="homeRankPanelHead"><h3 id="homeTopStoriesTitle">Top novels</h3><a href="/leaderboard">View all ↗</a></div><div id="homeRankNovels" class="homeRankList"><div class="homeContinueLoading" aria-live="polite">Loading live rankings…</div></div></section><section class="homeRankPanel" aria-labelledby="homeTopAuthorsTitle"><div class="homeRankPanelHead"><h3 id="homeTopAuthorsTitle">Top authors</h3><a href="/leaderboard">View all ↗</a></div><div id="homeRankAuthors" class="homeRankList"><div class="homeContinueLoading" aria-live="polite">Loading author rankings…</div></div></section></div>
+   <div class="homeRankColumns"><section class="homeRankPanel" aria-labelledby="homeTopStoriesTitle"><div class="homeRankPanelHead"><h3 id="homeTopStoriesTitle">Top novels</h3><a href="/leaderboard">View all ↗</a></div><div id="homeRankNovels" class="homeRankList"><div class="homeContinueLoading" aria-live="polite">Loading live rankings…</div></div></section><section class="homeRankPanel" aria-labelledby="homeTopAuthorsTitle"><div class="homeRankPanelHead"><h3 id="homeTopAuthorsTitle">Popular authors</h3><a href="/leaderboard">View all ↗</a></div><div id="homeRankAuthors" class="homeRankList"><div class="homeContinueLoading" aria-live="polite">Loading author rankings…</div></div></section></div>
    <p class="homeRankFootnote">Rankings reflect the selected period's available activity. New or empty catalogs may have no ranked entries yet.</p>
   </section>
   <section class="nextReaderPromise"><span class="promiseIcon">◈</span><div><b>Clear rules. Your reading, your call.</b><p>Imperial Crowns and chapter unlocks show their real status. Payments remain pending until manually reviewed.</p></div><a href="/tickets">Imperial Crown Vault ↗</a></section>
@@ -185,6 +193,15 @@ async function home(){
   const renderHomeStories=(selector,rows,empty)=>{const el=$(selector);el.classList.toggle('singleStory',rows.length===1);el.classList.toggle('multiStory',rows.length>1);el.innerHTML=rows.length?rows.map(card).join():`<div class="empty homeCatalogEmpty" style="grid-column:1/-1">${empty}</div>`};
   renderHomeStories('#trend',trendRows,'The catalog is growing. Be among the first to discover what comes next.');
   renderHomeStories('#latest',distinctLatestRows,'No new updates yet. Explore the catalog and find your first world.');
+  const renderEditorialShelf=(selector,rows,empty)=>{const el=$(selector);el.classList.toggle('singleStory',rows.length===1);el.classList.toggle('multiStory',rows.length>1);el.innerHTML=rows.length?rows.map(card).join():`<div class="empty homeCatalogEmpty" style="grid-column:1/-1">${empty}</div>`};
+  try{
+   const [rated,newest]=await Promise.all([apiWithTimeout('/api/novels?sort=rating&limit=8'),apiWithTimeout('/api/novels?sort=newest&limit=8')]);
+   renderEditorialShelf('#homeStandouts',rated.results||[],'No rated stories are available yet. Ratings will appear as readers review published novels.');
+   renderEditorialShelf('#homeNewArrivals',newest.results||[],'No new releases have been published yet. Check back as the catalog grows.');
+  }catch(shelfError){
+   const message='<div class="notice" role="status" style="grid-column:1/-1">This discovery shelf is temporarily unavailable. <a href="/catalog">Browse the live catalog</a>.</div>';
+   $('#homeStandouts').innerHTML=message;$('#homeNewArrivals').innerHTML=message;
+  }
  }catch(error){
   const notice=`<div class="notice" role="alert" style="grid-column:1/-1"><b>Story shelves could not be loaded.</b><p>${esc(error.message||'Please try again in a moment.')}</p><a class="secondary" href="/">Try again</a></div>`;
   $('#trend').innerHTML=notice;$('#latest').innerHTML=notice;
