@@ -21,7 +21,7 @@ The reader previously wrote a bookmark automatically whenever an unlocked chapte
 ## Security and data boundaries
 
 - No new API route, schema, or cross-account data access is introduced.
-- The existing authenticated bookmark API continues to derive ownership from the session, rejects an omitted chapter number, and physically deletes the account-scoped row when an explicit zero is submitted.
+- The existing authenticated bookmark API continues to derive ownership from the session, rejects omitted, null, boolean, fractional, and malformed chapter identifiers, accepts positive integers or digit-only strings, and physically deletes the account-scoped row only when an explicit numeric zero is submitted.
 - Guest bookmarks remain on the current device and are not presented as account-synced.
 
 ## Validation
