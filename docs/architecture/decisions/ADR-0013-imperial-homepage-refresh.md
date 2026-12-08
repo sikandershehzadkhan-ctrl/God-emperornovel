@@ -39,3 +39,6 @@ The homepage gains a clearer brand-led entry point without introducing a second 
 
 - Improve catalog filtering with database-backed genre and tag autocomplete suggestions from the existing `/api/genres` and `/api/tags` endpoints. Keep free-text entry available when suggestions fail or a user needs a custom slug; do not introduce a duplicate taxonomy source.
 - Return a database-counted total and explicit previous/next pagination flags from `GET /api/novels`, applying the exact same published and rights-cleared filters as the result query. Show the actual result range and page count in the catalog; never infer another page merely because the current page is full.
+
+
+- Enrich homepage story cards with API-provided genre labels, content format, and publication status alongside the existing rating and chapter metadata. Escape all displayed labels, encode novel IDs in card links, and omit unavailable genre labels rather than inventing them. Keep the metadata compact and responsive on mobile.
