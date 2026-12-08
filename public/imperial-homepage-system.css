@@ -1,6 +1,6 @@
 /* Imperial Novel homepage design-system layer.
    Loaded after legacy homepage styling and consumes the six-theme semantic tokens. */
-.homePage{color:var(--in-theme-text)}
+.homePage{color:var(--in-theme-text);background:var(--in-theme-bg)}
 .homePage>.wrap{padding-bottom:clamp(44px,6vw,84px)}
 .homePage .homeHeroUpgrade{
  position:relative;isolation:isolate;overflow:hidden;min-height:500px;
