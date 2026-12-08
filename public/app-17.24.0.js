@@ -30,7 +30,8 @@ function img(url,title=''){
 function ratingText(value){const rating=Number(value);return Number.isFinite(rating)&&rating>=1&&rating<=10?Math.round(rating)+'/10':'Not rated'}
 function uniqueLatestStories(trendingRows,latestRows){const trendingIds=new Set((trendingRows||[]).map(row=>row?.id).filter(id=>id!==null&&id!==undefined).map(String));return (latestRows||[]).filter(row=>row?.id===null||row?.id===undefined||!trendingIds.has(String(row.id)))}
 function card(n){
- const genres=(Array.isArray(n.genres)?n.genres:[]).slice(0,2).map(g=>typeof g==='string'?g:g?.name).filter(Boolean).map(g=>'<span>'+esc(g)+'</span>').join('');
+ const genreRows=Array.isArray(n.genres)?n.genres:(typeof n.genres==='string'?n.genres.split(','):[]);
+ const genres=genreRows.map(g=>String(typeof g==='string'?g:g?.name||'').trim()).filter(Boolean).slice(0,2).map(g=>'<span>'+esc(g)+'</span>').join('');
  const status=String(n.status||'ongoing').replace(/[_-]+/g,' ');
  const format=formatKindLabel(n.kind);
  return `<a class="card" href="/novel/${encodeURIComponent(String(n.id))}"><div class="cover"><img src="${img(n.cover_url,n.title)}" alt="${esc(n.title)} cover" loading="lazy" decoding="async" fetchpriority="low" onerror="this.onerror=null;this.src='/story-cover-placeholder.svg'"></div><div class="cardBody"><div class="cardTitle">${esc(n.title)}</div><div class="muted">${esc(n.author||'Unknown author')}</div><div class="meta"><span>★ ${ratingText(n.rating)}</span><span>◷ ${Number(n.chapter_count||n.latest_chapter||0)} ch.</span></div><div class="homeStoryTags">${genres}<span>${esc(format)}</span><span>${esc(status)}</span></div></div></a>`;
