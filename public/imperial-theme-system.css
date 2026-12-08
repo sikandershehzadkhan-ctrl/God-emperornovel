@@ -62,7 +62,7 @@ html[data-imperial-theme] .card,html[data-imperial-theme] .catalogCard,
 html[data-imperial-theme] .panel,html[data-imperial-theme] .settingsPanel,
 html[data-imperial-theme] .novelHero,html[data-imperial-theme] .catalogTop,
 html[data-imperial-theme] .side,html[data-imperial-theme] .accountMenu,
-html[data-imperial-theme] .readerBox,html[data-imperial-theme] .chapter{
+html[data-imperial-theme] .chapter{
  color:var(--in-theme-text);background:var(--in-theme-panel);
  border-color:var(--in-theme-line);box-shadow:var(--in-theme-shadow)
 }
