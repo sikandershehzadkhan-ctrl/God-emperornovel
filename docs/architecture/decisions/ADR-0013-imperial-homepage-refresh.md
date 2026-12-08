@@ -36,3 +36,5 @@ The pull request must pass the existing source validation, browser JavaScript sy
 ## Consequences
 
 The homepage gains a clearer brand-led entry point without introducing a second catalog implementation or changing backend contracts. The separate stylesheet allows the visual layer to be reviewed and rolled back independently.
+
+- Improve catalog filtering with database-backed genre and tag autocomplete suggestions from the existing `/api/genres` and `/api/tags` endpoints. Keep free-text entry available when suggestions fail or a user needs a custom slug; do not introduce a duplicate taxonomy source.
