@@ -82,6 +82,8 @@ assert.ok(backend.includes('if(p==="/api/history"&&m==="GET"){const e=need(u);if
 assert.ok(backend.includes('if(p==="/api/library"&&m==="GET"){const e=need(u);if(e)return e;return json('),'Saved library must be authenticated and return the current user\'s own saved novels');
 assert.ok(backend.includes('if(p==="/api/recommendations"&&m==="GET"){const e=need(u);if(e)return e;'),'Personal recommendations must be authenticated');
 assert.ok(backend.includes('return json(rows.map(x=>({...toPublicNovel(x),reason:x.reason,score:x.score})))'),'Personal recommendations must return a normalized array when curated rows exist');
-assert.ok(backend.includes('return json(fallback.map(toPublicNovel))'),'Personal recommendations must return eligible catalog fallback rows when curated picks are empty');
+assert.ok(backend.includes("return json(fallback.map((x,i)=>({...toPublicNovel(x),reason:'Popular with Imperial readers',score:100-i})))"),'Personal recommendations must return normalized eligible fallback rows when curated picks are empty');
+assert.ok(backend.includes('AND n.id NOT IN(SELECT novel_id FROM follows WHERE user_id=?) AND n.id NOT IN(SELECT novel_id FROM history WHERE user_id=?)'),'Curated and fallback recommendations must exclude novels the reader already follows or has in reading history');
+assert.ok(backend.includes('.bind(u.id,u.id,u.id).all()).results'),'Curated recommendation exclusions must be scoped to the authenticated reader');
 
 console.log('Homepage regression passed: shelf de-duplication, genre navigation, responsive breakpoints, and served bundle parity.');
