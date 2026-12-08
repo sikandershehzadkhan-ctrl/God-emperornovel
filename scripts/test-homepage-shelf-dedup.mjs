@@ -68,6 +68,11 @@ assert.ok(genreStyles.includes('.homeDiscoveryCards{display:grid;grid-template-c
 assert.ok(genreStyles.includes('.homeAuthorsGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))'),'Author cards must use a desktop grid');
 assert.ok(genreStyles.includes('@media(max-width:440px){.homeDiscoveryCards,.homeAuthorsGrid{grid-template-columns:1fr}'),'Discovery shelves must adapt to narrow phones');
 
+
+for(const slug of ['fantasy','romance','action','isekai','mystery','science-fiction','adventure']){
+ assert.ok(source.includes('href="/catalog?genre='+slug+'"'),`Homepage genre shortcut must use the catalog's slug-based filter: ${slug}`);
+}
+assert.ok(!source.includes('href="/genres?genre='),'Homepage genre shortcuts must not send unsupported genre query parameters to the genre directory');
 const routeRegistry=fs.readFileSync('src/route-registry.mjs','utf8');
 const backend=fs.readFileSync('src/index.js','utf8');
 const staticRoutes=new Set(Array.from(routeRegistry.matchAll(/"path": "([^"]+)"/g),match=>match[1]));
