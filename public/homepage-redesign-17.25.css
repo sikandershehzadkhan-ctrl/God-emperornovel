@@ -93,3 +93,10 @@ html[data-theme="dark"] .nextReaderPromise{background:var(--in-panel);border-col
 .homeEditorialShelf .sectionHead{align-items:end}
 .homeEditorialShelf .homeCatalogEmpty{padding:24px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13px;line-height:1.65}
 @media(max-width:680px){.homeEditorialShelf{margin-top:40px}.homeEditorialShelf .sectionHead{align-items:start;gap:12px}.homeEditorialShelf .sectionHead>.ghost{white-space:nowrap}}
+
+
+/* Compact, factual metadata on homepage discovery cards. */
+.homeStoryTags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;min-width:0}
+.homeStoryTags span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 7px;border:1px solid var(--line);border-radius:999px;background:var(--panel2,rgba(139,92,246,.055));color:var(--muted);font-size:10px;font-weight:650;line-height:1.25;text-transform:capitalize}
+.homeStoryTags span:first-child{border-color:rgba(139,92,246,.24);color:#8b5cf6}
+@media(max-width:620px){.homeStoryTags{gap:4px;margin-top:8px}.homeStoryTags span{padding:4px 6px;font-size:9px}}
