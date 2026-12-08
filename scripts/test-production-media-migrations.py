@@ -57,7 +57,6 @@ def run():
         "SELECT id, novel_id, chapter_number, title FROM chapters"
     ).fetchall()
 
-    migration_0018 = (MIGRATIONS / "0018_media_asset_registry.sql").read_text()
     media_migrations = [
         (MIGRATIONS / f"{number}_{name}.sql").read_text()
         for number, name in [
@@ -70,11 +69,13 @@ def run():
         ]
     ]
 
-    # Apply the actual media migration chain in order, then repeat it to
-    # exercise the CREATE IF NOT EXISTS portions where applicable.
+    # Apply the actual media migration chain exactly once. Migration 0021
+    # contains ALTER TABLE ADD COLUMN and is intentionally not replayed:
+    # D1's migration ledger, not SQL idempotency, prevents double application.
     for migration in media_migrations:
         db.executescript(migration)
-    for migration in media_migrations:
+    for migration in (media_migrations[0], media_migrations[1], media_migrations[2],
+                      media_migrations[4], media_migrations[5]):
         db.executescript(migration)
 
     assert db.execute("SELECT id, username, role FROM users").fetchall() == before_users
@@ -218,8 +219,8 @@ def run():
     ).fetchone()[0] == 0
 
     db.close()
-    print("PASS: media migrations 0018-0019 survive repeat application, preserve existing rows,")
-    print("      enforce approved-and-ready rights gates, and retain FK/uniqueness protections.")
+    print("PASS: media migrations 0018-0023 preserve sentinel rows and enforce rights,")
+    print("      ownership, reviewer, draft-only, foreign-key, and uniqueness safeguards.")
 
 
 if __name__ == "__main__":
