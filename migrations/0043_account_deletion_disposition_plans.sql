@@ -1,5 +1,6 @@
 -- Immutable, version-bound disposition plans. This stores review decisions only;
 -- it does not authorize account erasure or modify creator/financial records.
+-- Media assets and immutable media-rights review history have explicit disposition keys.
 
 CREATE TABLE IF NOT EXISTS account_deletion_disposition_plans (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -24,8 +25,9 @@ CREATE TABLE IF NOT EXISTS account_deletion_disposition_items (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   plan_id INTEGER NOT NULL,
   dependency_key TEXT NOT NULL CHECK (dependency_key IN (
-    'creator_content','creator_rights','ownership_transfers','financial_ledger',
-    'donations_refunds_disputes','moderation_legal_holds','ai_projects',
+    'creator_content','creator_rights','media_assets','media_rights_reviews',
+    'ownership_transfers','financial_ledger','donations_refunds_disputes',
+    'moderation_legal_holds','ai_projects',
     'omniportal_jobs','sessions_notifications','provider_records','backups'
   )),
   outcome TEXT NOT NULL CHECK (outcome IN (
