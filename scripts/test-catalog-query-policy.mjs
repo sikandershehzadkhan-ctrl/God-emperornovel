@@ -1,0 +1,50 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { normalizeCatalogMinRating, normalizeCatalogPagination } from "../src/catalog-query-policy.mjs";
+
+assert.equal(normalizeCatalogMinRating("8"), 8);
+assert.equal(normalizeCatalogMinRating(10), 10);
+assert.equal(normalizeCatalogMinRating(99), 10);
+assert.equal(normalizeCatalogMinRating(-3), 0);
+assert.equal(normalizeCatalogMinRating("not-a-number"), 0);
+
+assert.deepEqual(normalizeCatalogPagination("1", "24", 0), {
+  page: 1, limit: 24, total: 0, total_pages: 0,
+  has_previous: false, has_next: false, offset: 0
+});
+assert.deepEqual(normalizeCatalogPagination("1", "24", 51), {
+  page: 1, limit: 24, total: 51, total_pages: 3,
+  has_previous: false, has_next: true, offset: 0
+});
+assert.deepEqual(normalizeCatalogPagination("2", "24", 51), {
+  page: 2, limit: 24, total: 51, total_pages: 3,
+  has_previous: true, has_next: true, offset: 24
+});
+assert.deepEqual(normalizeCatalogPagination("3", "24", 51), {
+  page: 3, limit: 24, total: 51, total_pages: 3,
+  has_previous: true, has_next: false, offset: 48
+});
+assert.equal(normalizeCatalogPagination("999", "24", 51).page, 3);
+assert.equal(normalizeCatalogPagination("bad", "bad", 51).page, 1);
+assert.equal(normalizeCatalogPagination("1", "500", 51).limit, 50);
+assert.equal(normalizeCatalogPagination(null, null, 51).limit, 24);
+assert.equal(normalizeCatalogPagination("1", "0", 51).limit, 1);
+
+const worker = await readFile("src/index.js", "utf8");
+const browser = await readFile("public/app.js", "utf8");
+const served = await readFile("public/app-17.24.0.js", "utf8");
+assert.equal(browser, served, "The served versioned browser bundle must match the editable source.");
+assert.match(browser, /Showing \$\{first\}–\$\{last\} of \$\{total\} stories/);
+assert.match(browser, /d\.has_previous/);
+assert.match(browser, /d\.has_next/);
+assert.match(browser, /setAttribute\('aria-label','Catalog pagination'\)/);
+const start = worker.indexOf('if(p==="/api/novels"){');
+const end = worker.indexOf("let nm=p.match", start);
+assert.ok(start >= 0 && end > start, "Catalog API handler must exist");
+const handler = worker.slice(start, end);
+assert.match(handler, /normalizeCatalogMinRating\(q\.get\("min_rating"\)\)/);
+assert.match(handler, /SELECT COUNT\(\*\) AS total"\+where/);
+assert.match(handler, /normalizeCatalogPagination\(q\.get\("page"\),q\.get\("limit"\),total\)/);
+assert.match(handler, /total_pages,has_previous,has_next/);
+assert.match(handler, /\+where\+.*GROUP BY n\.id ORDER BY/s);
+console.log("PASS: catalog rating thresholds use the full 1–10 scale and pagination reports exact filtered totals and valid page bounds.");

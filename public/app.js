@@ -288,12 +288,13 @@ async function catalog(){const root=$('#app');const qs=new URLSearchParams(locat
   grid.innerHTML='<div class="skeletonCard" aria-hidden="true"></div><div class="skeletonCard" aria-hidden="true"></div><div class="skeletonCard" aria-hidden="true"></div><div class="skeletonCard" aria-hidden="true"></div>';
   try{
    const d=await apiWithTimeout('/api/novels?'+p,{},12000),items=d.results||[];
-   count.textContent=items.length?`Showing ${items.length} ${items.length===1?'story':'stories'} · Page ${d.page}`:'No stories found';
+   const currentPage=Number(d.page||page),pageSize=Number(d.limit||24),total=Number(d.total||items.length),totalPages=Number(d.total_pages||0),first=items.length?((currentPage-1)*pageSize)+1:0,last=items.length?first+items.length-1:0;count.textContent=items.length?`Showing ${first}–${last} of ${total} stories · Page ${currentPage} of ${totalPages}`:'No stories found';
    grid.innerHTML=items.length?items.map(catalogCard).join():`<div class="catalogEmpty" style="grid-column:1/-1"><div class="catalogEmptyIcon">♛</div><h2>No works matched this selection.</h2><p>Try another title, genre, tag, status, format, language or rating.</p><div class="catalogEmptyActions"><a class="primary" href="/catalog">Reset Catalog</a><a class="secondary" href="/genres">Browse Genres</a><a class="ghost" href="/tags">Browse Tags</a></div></div>`;
    grid.removeAttribute('aria-busy');
-   const pager=$('#pager');pager.innerHTML='';
-   if(d.page>1){p.set('page',d.page-1);pager.insertAdjacentHTML('beforeend',`<a class="secondary" href="/catalog?${p}">← Previous</a>`)}
-   if(items.length===d.limit){p.set('page',d.page+1);pager.insertAdjacentHTML('beforeend',`<a class="primary" href="/catalog?${p}">Next →</a>`)}
+   const pager=$('#pager');pager.innerHTML='';pager.setAttribute('role','navigation');pager.setAttribute('aria-label','Catalog pagination');
+   if(d.has_previous){p.set('page',currentPage-1);pager.insertAdjacentHTML('beforeend',`<a class="secondary" rel="prev" href="/catalog?${p}">← Previous</a>`)}
+   if(totalPages>0)pager.insertAdjacentHTML('beforeend',`<span class="pagerStatus" aria-current="page">Page ${currentPage} of ${totalPages}</span>`);
+   if(d.has_next){p.set('page',currentPage+1);pager.insertAdjacentHTML('beforeend',`<a class="primary" rel="next" href="/catalog?${p}">Next →</a>`)}
   }catch(error){
    count.textContent='Catalog temporarily unavailable';grid.removeAttribute('aria-busy');$('#pager').innerHTML='';
    grid.innerHTML=`<div class="notice" role="alert" style="grid-column:1/-1"><h2>We could not load the catalog.</h2><p>${esc(error.message||'Please try again in a moment.')}</p><button class="primary" id="catalogRetry" type="button">Try again</button></div>`;
