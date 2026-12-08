@@ -26,7 +26,7 @@ Keep `public/app.js` byte-for-byte synchronized with the served `public/app-17.2
 - Preserve the live catalog API as the source of homepage novel data.
 
 - Add a homepage rankings preview backed by the existing `GET /api/leaderboard?period=weekly|monthly|all` endpoint. Display only API-returned published, rights-cleared novels and author aggregates; provide period controls and a link to the full leaderboard. Do not synthesize rank entries or scores.
-- Add reader-rated discovery and new-release homepage shelves using the existing `GET /api/novels?sort=rating` and `GET /api/novels?sort=newest` catalog query contracts. The Worker catalog endpoint remains the source of truth and applies its published-status and rights filters. Do not label rating-sorted stories as staff/editorial picks or invent release dates.
+- Add reader-rated discovery and new-release homepage shelves using the existing `GET /api/novels?sort=rating` and `GET /api/novels?sort=newest` catalog query contracts. The Worker catalog endpoint remains the source of truth and applies its published-status and rights filters. Its minimum-rating filter must respect the platform's 1–10 rating scale, including thresholds above 5. Do not label rating-sorted stories as staff/editorial picks or invent release dates.
 - Do not change production data or deploy from this decision.
 
 ## Validation
