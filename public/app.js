@@ -29,7 +29,17 @@ function img(url,title=''){
 }
 function ratingText(value){const rating=Number(value);return Number.isFinite(rating)&&rating>=1&&rating<=10?Math.round(rating)+'/10':'Not rated'}
 function uniqueLatestStories(trendingRows,latestRows){const trendingIds=new Set((trendingRows||[]).map(row=>row?.id).filter(id=>id!==null&&id!==undefined).map(String));return (latestRows||[]).filter(row=>row?.id===null||row?.id===undefined||!trendingIds.has(String(row.id)))}
-function card(n){return `<a class="card" href="/novel/${n.id}"><div class="cover"><img src="${img(n.cover_url,n.title)}" alt="${esc(n.title)} cover" loading="lazy" decoding="async" fetchpriority="low" onerror="this.onerror=null;this.src='/story-cover-placeholder.svg'"></div><div class="cardBody"><div class="cardTitle">${esc(n.title)}</div><div class="muted">${esc(n.author||'Unknown author')}</div><div class="meta"><span>★ ${ratingText(n.rating)}</span><span>◷ ${Number(n.chapter_count||n.latest_chapter||0)} ch.</span></div></div></a>`}
+function card(n){
+ const id=Number(n?.id);
+ if(!Number.isSafeInteger(id)||id<1)return '';
+ const title=String(n.title||'Untitled story');
+ const rightsLabels={original:'Original',public_domain:'Public domain',licensed:'Licensed',authorized:'Authorized'};
+ const rights=rightsLabels[String(n.rights_status||'').toLowerCase()]||'Rights reviewed';
+ const format=String(n.kind||'novel').replaceAll('_',' ').replace(/\\b\\w/g,c=>c.toUpperCase());
+ const chapterValue=Number(n.chapter_count??n.latest_chapter??0);
+ const chapters=Number.isFinite(chapterValue)?Math.max(0,Math.trunc(chapterValue)):0;
+ return `<a class="card" href="/novel/${id}"><div class="cover"><img src="${img(n.cover_url,title)}" alt="${esc(title)} cover" loading="lazy" decoding="async" fetchpriority="low" onerror="this.onerror=null;this.src='/story-cover-placeholder.svg'"></div><div class="cardBody"><div class="storyTrustLine"><span class="storyRightsBadge">${esc(rights)}</span><span class="storyFormatBadge">${esc(format)}</span></div><div class="cardTitle">${esc(title)}</div><div class="muted">${esc(n.author||'Unknown author')}</div><div class="meta"><span>★ ${ratingText(n.rating)}</span><span>◷ ${chapters} ch.</span></div></div></a>`;
+}
 function chapterRow(ch,id){return `<a class="chapter" href="/read/${id}/${ch.chapter_number}"><span class="chapterNo">${ch.chapter_number}</span><span><b>${esc(ch.title)}</b><br><span class="muted">${ch.is_locked?'Locked · '+ch.ticket_cost+' Imperial Crowns':'Free to read'}</span></span><span class="lock">${ch.is_locked?'⌑':'›'}</span></a>`}
 const COMIC_FORMATS=new Set(['manga','manhwa','manhua','webtoon','comic','graphic_novel']);
 function renderRichTextNode(node){
