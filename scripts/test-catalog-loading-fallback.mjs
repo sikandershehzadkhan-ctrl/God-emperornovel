@@ -55,3 +55,10 @@ assert.match(catalogApi, /SELECT COUNT\(\*\) AS total FROM novels n/);
 assert.match(catalogApi, /total_pages:totalPages/);
 assert.match(catalogApi, /has_previous:page>1/);
 assert.match(catalogApi, /has_next:page<totalPages/);
+
+assert.match(app, /function card\(n\)[\\s\\S]*homeStoryTags/);
+assert.match(app, /encodeURIComponent\(String\(n\.id\)\)/);
+assert.match(app, /formatKindLabel\(n\.kind\)/);
+assert.match(app, /Array\.isArray\(n\.genres\)/);
+const homeCardCss = await readFile("public/homepage-redesign-17.25.css", "utf8");
+assert.match(homeCardCss, /\.homeStoryTags/);
