@@ -50,3 +50,5 @@ The homepage gains a clearer brand-led entry point without introducing a second 
 - Improve reader bookmark correctness: resolve the authenticated session when opening a chapter, toggle saved state rather than always writing a bookmark, and use the server's supported chapter_number=0 behavior to clear a signed-in user's bookmark. Guests retain a local bookmark. Add non-blocking accessible feedback and allow Escape to close the chapter drawer. Keep reading progress and display preferences local to the device; server-side chapter history/bookmarks remain account-synced.
 
 - Separate reading history from manual bookmarks: opening an unlocked chapter records `/api/history` only. Do not silently overwrite `/api/bookmark` on chapter load; explicit bookmark controls own bookmark creation and removal. This preserves a user's deliberate removal while keeping account reading history current.
+
+- Improve reader navigation semantics: expose the chapter drawer relationship with `aria-controls`, name the chapter navigation landmark, and make the initial bookmark button's accessible name reflect its saved state.
