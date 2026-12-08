@@ -74,3 +74,26 @@ html[data-theme="dark"] .homeLibraryPanelHead b,html[data-theme="dark"] .homeLib
 html[data-theme="dark"] .homeLibraryItem:hover,html[data-theme="dark"] .homeLibrarySaved:hover{background:rgba(255,255,255,.045)}
 @media(max-width:700px){.homeLibraryHeading{align-items:flex-start;flex-direction:column;gap:12px}.homeLibraryGrid,.homeLibraryLoading{grid-template-columns:1fr}.homeLibraryGuest{align-items:flex-start;flex-direction:column}.homeLibraryShelf{margin-top:38px}}
 @media(prefers-reduced-motion:reduce){.homeLibraryItem,.homeLibrarySaved{transition:none}}
+
+
+/* Homepage discovery: genre gateway */
+.homeGenreShelf{margin:54px 0 12px}
+.homeGenreHeading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:19px}
+.homeGenreHeading h2{margin:8px 0 9px;font:500 clamp(27px,3.4vw,38px)/1.08 Georgia,serif;letter-spacing:-.035em}
+.homeGenreHeading h2 span{color:#8b5cf6}
+.homeGenreHeading p{margin:0;color:var(--muted,#727987);font-size:14px;line-height:1.6}
+.homeGenreGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.homeGenreCard{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr) 20px;grid-template-rows:auto auto;align-items:center;column-gap:12px;min-height:91px;padding:17px;border:1px solid var(--line,#e6e4ee);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--text,#171923);background:linear-gradient(120deg,var(--panel,#fff),var(--panel2,#f8f6fc));transition:transform .18s,border-color .18s,box-shadow .18s}
+.homeGenreCard:hover{transform:translateY(-2px);border-color:rgba(139,92,246,.42);box-shadow:0 10px 28px rgba(48,28,82,.08)}
+.homeGenreCard>span{grid-row:1/3;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:rgba(139,92,246,.12);color:#8752c6;font-size:23px}
+.homeGenreCard>b{align-self:end;font-size:14px;letter-spacing:-.01em}
+.homeGenreCard>small{align-self:start;margin-top:4px;color:var(--muted,#727987);font-size:10px;letter-spacing:.015em}
+.homeGenreCard>i{grid-column:3;grid-row:1/3;justify-self:end;color:var(--accent,#6a0dad);font-style:normal;font-size:15px}
+.genreRomance>span{background:rgba(210,91,143,.12);color:#c45b91}.genreAction>span{background:rgba(44,113,190,.12);color:#397fbd}.genreMystery>span{background:rgba(92,104,137,.13);color:#68789f}.genreSciFi>span{background:rgba(35,151,157,.12);color:#31949a}.genreAdventure>span{background:rgba(190,132,56,.13);color:#b47a36}
+.homeGenreFooter{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px;padding:14px 17px;border:1px solid var(--line,#e6e4ee);border-radius:13px;color:var(--muted,#727987);font-size:12px}
+.homeGenreFooter a{color:var(--accent,#6a0dad);font-weight:750;text-decoration:none}
+html[data-theme="dark"] .homeGenreCard{color:var(--in-white,#f4f3fb);background:linear-gradient(120deg,var(--in-panel,#111624),rgba(113,72,165,.09));border-color:var(--in-line,#303748)}
+html[data-theme="dark"] .homeGenreFooter{border-color:var(--in-line,#303748)}
+@media(max-width:760px){.homeGenreGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.homeGenreHeading{align-items:flex-start;flex-direction:column;gap:10px}}
+@media(max-width:420px){.homeGenreGrid{grid-template-columns:1fr}.homeGenreCard{min-height:78px;padding:13px}.homeGenreFooter{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.homeGenreCard{transition:none}.homeGenreCard:hover{transform:none}}
