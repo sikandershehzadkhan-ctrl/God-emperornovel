@@ -1,6 +1,6 @@
 const positiveSafeInteger = value => {
   if (typeof value === "number") return Number.isSafeInteger(value) && value > 0;
-  if (typeof value !== "string" || !/^\\d+$/.test(value.trim())) return false;
+  if (typeof value !== "string" || !/^\d+$/.test(value.trim())) return false;
   const parsed = Number(value);
   return Number.isSafeInteger(parsed) && parsed > 0;
 };
