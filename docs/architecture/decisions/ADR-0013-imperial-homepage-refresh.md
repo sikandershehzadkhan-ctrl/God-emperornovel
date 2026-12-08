@@ -42,3 +42,5 @@ The homepage gains a clearer brand-led entry point without introducing a second 
 
 
 - Enrich homepage story cards with API-provided genre labels, content format, and publication status alongside the existing rating and chapter metadata. Escape all displayed labels, encode novel IDs in card links, and omit unavailable genre labels rather than inventing them. Keep the metadata compact and responsive on mobile.
+
+- Improve the public novel detail page using only the existing rights-cleared detail API: link displayed genre and tag metadata to the corresponding catalog filters, use the platform's format label, retain the authenticated reading-resume destination, and show the 20 most recent published chapters in reverse chronological order. Keep the full chapter archive available as a separate destination; show a truthful empty state when a story has no published chapters. No new data source or invented reader metrics are introduced.
