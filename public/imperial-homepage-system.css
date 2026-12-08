@@ -138,3 +138,16 @@
 .homePage .homeStoryGrid .storyFormatBadge{background:var(--in-theme-panel-2);color:var(--in-theme-muted)}
 .homePage .homeStoryGrid .cardBody{min-width:0}
 .homePage .homeStoryGrid .cardTitle{overflow-wrap:anywhere}
+
+/* Homepage live discovery controls */
+.homePage .homeDiscoveryControls{display:grid;grid-template-columns:minmax(180px,1.6fr) repeat(2,minmax(130px,1fr)) auto;align-items:end;gap:10px;margin:0 0 12px;padding:14px;border:1px solid var(--in-theme-line);border-radius:16px;background:var(--in-theme-panel)}
+.homePage .homeDiscoveryControls label{display:grid;gap:6px;min-width:0;color:var(--in-theme-muted);font-size:11px;font-weight:700}
+.homePage .homeDiscoveryControls input,.homePage .homeDiscoveryControls select{width:100%;min-width:0;min-height:44px;padding:0 12px;border:1px solid var(--in-theme-line);border-radius:10px;background:var(--in-theme-bg);color:var(--in-theme-text);font:inherit;font-size:13px}
+.homePage .homeDiscoveryControls button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--in-theme-accent);color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.homePage .homeDiscoveryControls a{grid-column:1/-1;justify-self:end;color:var(--in-theme-accent);font-size:12px;font-weight:700;text-decoration:none}
+.homePage .homeDiscoveryControls :is(input,select,button,a):focus-visible{outline:3px solid var(--in-theme-accent);outline-offset:3px}
+.homePage .homeDiscoveryControls[aria-busy="true"] button{opacity:.7;cursor:progress}
+.homePage .homeDiscoveryMeta{min-height:22px;margin:0 2px 10px;color:var(--in-theme-muted);font-size:12px}
+@media(max-width:720px){.homePage .homeDiscoveryControls{grid-template-columns:1fr 1fr}.homePage .homeDiscoveryControls label:first-child{grid-column:1/-1}.homePage .homeDiscoveryControls button{width:100%}}
+@media(max-width:420px){.homePage .homeDiscoveryControls{grid-template-columns:1fr}.homePage .homeDiscoveryControls label:first-child{grid-column:auto}.homePage .homeDiscoveryControls a{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){.homePage .homeDiscoveryControls *{scroll-behavior:auto}}
