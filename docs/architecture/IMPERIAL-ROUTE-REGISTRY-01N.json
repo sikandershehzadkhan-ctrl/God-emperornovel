@@ -1168,7 +1168,7 @@
   "runtimeRegistrySourceBlob": "src/route-registry.mjs@f9e06a10049108d30a202acee995e531d412abec",
   "apiAuthorizationRegistry": "docs/architecture/API-AUTHORIZATION-REGISTRY-01N.json",
   "apiAuthorizationStatus": "All 74 exact API paths/methods and 13 dynamic patterns are inventoried; critical admin, user-owned, author-owned, public-rights, Omni connector, and payment-webhook policies are source-tested. Adversarial D1-backed runtime tests remain open.",
-  "apiAuthorizationRegistrySourceBlob": "docs/architecture/API-AUTHORIZATION-REGISTRY-01N.json@0aeff97bb414c2fc621b265ca3d2a7cbd03d6ed3",
+  "apiAuthorizationRegistrySourceBlob": "docs/architecture/API-AUTHORIZATION-REGISTRY-01N.json@17697cb11fd22983676b28feb6a0584e90b9b181",
   "lifecyclePolicy": {
     "allowedStates": [
       "implemented",
