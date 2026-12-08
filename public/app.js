@@ -258,12 +258,12 @@ async function catalog(){const root=$('#app');const qs=new URLSearchParams(locat
   grid.innerHTML='<div class="skeletonCard" aria-hidden="true"></div><div class="skeletonCard" aria-hidden="true"></div><div class="skeletonCard" aria-hidden="true"></div><div class="skeletonCard" aria-hidden="true"></div>';
   try{
    const d=await apiWithTimeout('/api/novels?'+p,{},12000),items=d.results||[];
-   count.textContent=items.length?`Showing ${items.length} ${items.length===1?'story':'stories'} · Page ${d.page}`:'No stories found';
+   const first=items.length?(d.page-1)*d.limit+1:0,last=(d.page-1)*d.limit+items.length;count.textContent=items.length?`Showing ${first}–${last} of ${d.total} stories · Page ${d.page} of ${Math.max(1,d.total_pages)}`:d.total?`No stories on page ${d.page} of ${d.total_pages}`:'No stories found';
    grid.innerHTML=items.length?items.map(catalogCard).join():`<div class="catalogEmpty" style="grid-column:1/-1"><div class="catalogEmptyIcon">♛</div><h2>No works matched this selection.</h2><p>Try another title, genre, tag, status, format, language or rating.</p><div class="catalogEmptyActions"><a class="primary" href="/catalog">Reset Catalog</a><a class="secondary" href="/genres">Browse Genres</a><a class="ghost" href="/tags">Browse Tags</a></div></div>`;
    grid.removeAttribute('aria-busy');
    const pager=$('#pager');pager.innerHTML='';
-   if(d.page>1){p.set('page',d.page-1);pager.insertAdjacentHTML('beforeend',`<a class="secondary" href="/catalog?${p}">← Previous</a>`)}
-   if(items.length===d.limit){p.set('page',d.page+1);pager.insertAdjacentHTML('beforeend',`<a class="primary" href="/catalog?${p}">Next →</a>`)}
+   if(d.has_previous){p.set('page',d.page-1);pager.insertAdjacentHTML('beforeend',`<a class="secondary" href="/catalog?${p}">← Previous</a>`)}
+   if(d.has_next){p.set('page',d.page+1);pager.insertAdjacentHTML('beforeend',`<a class="primary" href="/catalog?${p}">Next →</a>`)}
   }catch(error){
    count.textContent='Catalog temporarily unavailable';grid.removeAttribute('aria-busy');$('#pager').innerHTML='';
    grid.innerHTML=`<div class="notice" role="alert" style="grid-column:1/-1"><h2>We could not load the catalog.</h2><p>${esc(error.message||'Please try again in a moment.')}</p><button class="primary" id="catalogRetry" type="button">Try again</button></div>`;
