@@ -7,8 +7,9 @@ CREATE TABLE IF NOT EXISTS account_deletion_disposition_findings (
   review_id INTEGER NOT NULL,
   request_id INTEGER NOT NULL,
   dependency_key TEXT NOT NULL CHECK (dependency_key IN (
-    'creator_content','creator_rights','ownership_transfers','financial_ledger',
-    'donations_refunds_disputes','moderation_legal_holds','ai_projects',
+    'creator_content','creator_rights','media_assets','media_rights_reviews',
+    'ownership_transfers','financial_ledger','donations_refunds_disputes',
+    'moderation_legal_holds','ai_projects',
     'omniportal_jobs','sessions_notifications','provider_records','backups'
   )),
   revision INTEGER NOT NULL CHECK (revision > 0),
@@ -51,7 +52,7 @@ BEGIN
         SELECT 1 FROM account_deletion_reviewer_assignments a
         WHERE a.user_id=NEW.reviewer_id AND a.revoked_at IS NULL
           AND (
-            (NEW.dependency_key IN ('creator_content','creator_rights','ownership_transfers') AND a.role_key='creator_rights_reviewer')
+            (NEW.dependency_key IN ('creator_content','creator_rights','media_assets','media_rights_reviews','ownership_transfers') AND a.role_key='creator_rights_reviewer')
             OR (NEW.dependency_key IN ('financial_ledger','donations_refunds_disputes') AND a.role_key='finance_compliance_reviewer')
             OR (NEW.dependency_key IN ('moderation_legal_holds','ai_projects','omniportal_jobs','sessions_notifications','provider_records','backups') AND a.role_key='privacy_administrator')
           )
