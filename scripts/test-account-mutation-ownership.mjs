@@ -40,10 +40,10 @@ for (const path of mutations) {
 // User-specific recommendations must scope both personalized rows and fallback exclusions.
 const recommendations = route("/api/recommendations", "GET");
 assert.ok(recommendations.includes("need(u)") && recommendations.includes("r.user_id=?") &&
-  recommendations.includes(".bind(u.id)"),
+  recommendations.includes(".bind(u.id,u.id,u.id)"),
   "recommendations must require a session and scope personalized rows to that session");
-assert.ok(recommendations.includes("follows WHERE user_id=?") &&
-  recommendations.includes(".bind(u.id)"),
+assert.ok(recommendations.includes("follows WHERE user_id=?") && recommendations.includes("history WHERE user_id=?") &&
+  recommendations.includes(".bind(u.id,u.id)"),
   "recommendation fallback must exclude only the authenticated user's follows");
 
 console.log("PASS: account mutation routes derive ownership from the authenticated session; personalized recommendations are user-scoped.");
