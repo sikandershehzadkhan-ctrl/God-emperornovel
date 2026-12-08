@@ -34,7 +34,7 @@ function card(n){
  if(!Number.isSafeInteger(id)||id<1)return '';
  const title=String(n.title||'Untitled story');
  const rightsLabels={original:'Original',public_domain:'Public domain',licensed:'Licensed',authorized:'Authorized'};
- const rights=rightsLabels[String(n.rights_status||'').toLowerCase()]||'Rights reviewed';
+ const rights=rightsLabels[String(n.rights_status||'').toLowerCase()]||'Status unavailable';
  const format=String(n.kind||'novel').replaceAll('_',' ').replace(/\\b\\w/g,c=>c.toUpperCase());
  const chapterValue=Number(n.chapter_count??n.latest_chapter??0);
  const chapters=Number.isFinite(chapterValue)?Math.max(0,Math.trunc(chapterValue)):0;
