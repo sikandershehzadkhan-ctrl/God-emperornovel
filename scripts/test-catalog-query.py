@@ -31,7 +31,7 @@ for nid in range(1, 81):
         (nid, f"Fantasy Story {nid}", f"Author {nid % 9}", "A fantasy adventure",
          "alternate fantasy", "ongoing" if nid % 3 else "completed",
          "fanfiction" if nid % 4 == 0 else "original", "English" if nid % 2 else "Urdu",
-         nid * 7, 1 + (nid % 5), "2026-01-01", f"2026-02-{(nid % 27) + 1:02d}",
+         nid * 7, 1 + (nid % 10), "2026-01-01", f"2026-02-{(nid % 27) + 1:02d}",
          "published" if nid % 11 else "draft"))
     for gid in range(1, 5):
         db.execute("INSERT INTO novel_genres VALUES(?,?)", (nid, gid))
@@ -130,7 +130,7 @@ def run(base, filters, sort, page=1, limit=17):
     if filters.get("author"):
         sql += " AND LOWER(n.author)=LOWER(?)"; args.append(filters["author"])
     if filters.get("min_rating", 0) > 0:
-        sql += " AND n.rating>=?"; args.append(min(5, filters["min_rating"]))
+        sql += " AND n.rating>=?"; args.append(min(10, filters["min_rating"]))
     if base == OLD:
         sql += " GROUP BY n.id"
     order = {
@@ -150,6 +150,7 @@ cases = [
     ({"genre": "genre-2", "tag": "tag-3"}, "updated"),
     ({"status": "completed", "kind": "fanfiction"}, "newest"),
     ({"language": "urdu", "min_rating": 3}, "rating"),
+    ({"min_rating": 8}, "rating"),
     ({"author": "author 4"}, "updated"),
 ]
 for filters, sort in cases:
@@ -158,3 +159,9 @@ for filters, sort in cases:
     assert old_rows == new_rows, (filters, sort, old_rows[:1], new_rows[:1])
     assert all(row["chapter_count"] == 37 for row in new_rows)
 print(f"PASS: {len(cases)} catalog query parity cases; relationship row multiplication removed.")
+
+# A 8+/10 filter must retain only genuinely high-rated rows, not cap the threshold at 5.
+high_rated = run(NEW, {"min_rating": 8}, "rating", limit=50)
+assert high_rated and all(row["rating"] >= 8 for row in high_rated), high_rated
+assert any(row["rating"] < 8 for row in run(NEW, {}, "rating", limit=50)), "Fixture must include lower-rated rows"
+print(f"PASS: 8+/10 filter returns {len(high_rated)} qualifying catalog rows.")

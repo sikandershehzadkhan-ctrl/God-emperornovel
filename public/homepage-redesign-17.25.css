@@ -37,3 +37,98 @@ html[data-theme="dark"] .nextReaderPromise{background:var(--in-panel);border-col
 @media(max-width:850px){.homeHeroUpgrade{grid-template-columns:minmax(0,1fr) minmax(235px,.72fr);padding:34px 27px;min-height:470px}.homeHeroArt{min-height:330px}.homeHeroBook{transform:translate(-18px,0) rotate(-8deg) scale(.88)}.homeHeroBookBack{transform:translate(35px,8px) rotate(12deg) scale(.88)}}
 @media(max-width:620px){.homeHeroUpgrade{grid-template-columns:1fr;min-height:0;padding:28px 20px 18px;border-radius:22px}.homeHeroUpgrade h1{font-size:clamp(43px,12vw,58px)}.homeHeroUpgrade .nextHeroLead{font-size:14px}.homeHeroUpgrade .heroSearch{min-height:54px;padding-left:12px;gap:8px}.homeHeroUpgrade .heroSearch button{padding:0 12px;font-size:11px}.homeHeroUpgrade .heroSearch input{font-size:12px}.homeHeroArt{min-height:270px;margin-top:5px}.homeHeroBook{width:145px;height:205px;padding:15px 13px}.homeHeroBook b{font-size:20px}.homeHeroBookBack{transform:translate(34px,4px) rotate(12deg) scale(.92)}.homeHeroBookFront{transform:translate(-27px,0) rotate(-8deg) scale(.92)}.homeHeroCrest{width:60px;height:69px;right:7%;top:4%}.homeHeroCaption{bottom:1%;font-size:7px}.homeFormatShelf{margin-top:40px}.homeStoryGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 @media(prefers-reduced-motion:reduce){.homeFormatCard,.nextFeatureTile{transition:none}}
+
+/* Homepage discovery and personalized reading desk. */
+.homeDiscoveryDesk,.homeReadingDesk{margin-top:58px}
+.homeDiscoveryHead{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}
+.homeDiscoveryHead h2{margin:8px 0 7px;font:500 clamp(27px,3.5vw,39px)/1.12 Georgia,serif;letter-spacing:-.035em;color:var(--text)}
+.homeDiscoveryHead h2 span{color:#8b5cf6}
+.homeDiscoveryHead p{margin:0;color:var(--muted);line-height:1.65;font-size:14px}
+.homeGenreGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.homeGenreGrid>a{min-height:112px;display:grid;grid-template-columns:42px 1fr;grid-template-rows:auto auto;align-content:center;column-gap:13px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);text-decoration:none;transition:transform .18s,border-color .18s}
+.homeGenreGrid>a:hover{transform:translateY(-2px);border-color:rgba(139,92,246,.5)}
+.homeGenreGrid>a>span{grid-row:1/3;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:rgba(139,92,246,.11);color:#9a72ed;font-size:23px}
+.homeGenreGrid b{align-self:end;color:var(--text);font-size:15px}
+.homeGenreGrid small{margin-top:4px;color:var(--muted);font-size:11px}
+.homeContinueList{display:grid;gap:10px}
+.homeContinueCard{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}
+.homeContinueMark{display:grid;place-items:center;flex:0 0 42px;height:48px;border-radius:10px;background:linear-gradient(145deg,rgba(139,92,246,.2),rgba(15,82,186,.12));color:#9b7bea;font-size:20px}
+.homeContinueInfo{display:grid;gap:4px;min-width:0;flex:1}
+.homeContinueInfo b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font-size:14px}
+.homeContinueInfo span,.homeContinueInfo small{color:var(--muted);font-size:12px}
+.homeContinueCard>a{flex:0 0 auto;color:#8b5cf6;font-size:12px;font-weight:750;text-decoration:none}
+.homeContinueGuest{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.homeContinueGuest b{color:var(--text);font:500 21px Georgia,serif}
+.homeContinueGuest p{margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+.homeContinueGuest>div:last-child{display:flex;gap:9px;flex-wrap:wrap}
+.homeContinueGuest .primary,.homeContinueGuest .secondary{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 15px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:750}
+.homeContinueLoading,.homeContinueEmpty{padding:19px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13px}
+.homeContinueEmpty a{color:#8b5cf6}
+@media(max-width:680px){.homeDiscoveryDesk,.homeReadingDesk{margin-top:42px}.homeDiscoveryHead{align-items:start}.homeGenreGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.homeGenreGrid>a{min-height:100px;padding:13px;grid-template-columns:36px 1fr;column-gap:10px}.homeGenreGrid>a>span{width:36px;height:36px;font-size:19px}.homeGenreGrid b{font-size:13px}.homeGenreGrid small{font-size:10px}.homeContinueGuest{align-items:start;flex-direction:column}.homeContinueCard{gap:10px;padding:12px}.homeContinueCard>a{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.homeGenreGrid>a{transition:none}}
+
+/* Live homepage rankings, sourced from the rights-filtered leaderboard API. */
+.homeRankings{margin-top:58px}
+.homeRankTabs{display:flex;gap:7px;margin:0 0 15px;padding:5px;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.homeRankTab{min-height:38px;padding:0 15px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.homeRankTab.is-active{background:rgba(139,92,246,.14);color:var(--text)}
+.homeRankColumns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.homeRankPanel{min-width:0;padding:18px;border:1px solid var(--line);border-radius:17px;background:var(--panel)}
+.homeRankPanelHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.homeRankPanelHead h3{margin:0;color:var(--text);font:500 21px Georgia,serif}
+.homeRankPanelHead>a{color:#8b5cf6;font-size:11px;font-weight:750;text-decoration:none}
+.homeRankList{display:grid;gap:2px}
+.homeRankRow{display:flex;align-items:center;gap:11px;min-width:0;padding:12px 2px;border-top:1px solid var(--line);text-decoration:none}
+.homeRankNumber{flex:0 0 31px;color:#9a72ed;font:600 15px Georgia,serif}
+.homeRankCopy{display:grid;gap:3px;min-width:0;flex:1}
+.homeRankCopy b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font-size:13px}
+.homeRankCopy small{color:var(--muted);font-size:10px}
+.homeRankValue{flex:0 0 auto;color:var(--muted);font-size:10px;font-weight:700}
+.homeRankFootnote{margin:12px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
+@media(max-width:680px){.homeRankings{margin-top:42px}.homeRankColumns{grid-template-columns:1fr;gap:10px}.homeRankPanel{padding:15px}.homeRankTab{padding:0 12px;font-size:11px}.homeRankRow{gap:9px}.homeRankValue{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.homeRankTab{scroll-behavior:auto}}
+
+/* Catalog-powered homepage discovery shelves. */
+.homeEditorialShelf{content-visibility:auto;contain-intrinsic-size:auto 520px}
+.homeEditorialShelf .sectionHead{align-items:end}
+.homeEditorialShelf .homeCatalogEmpty{padding:24px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13px;line-height:1.65}
+@media(max-width:680px){.homeEditorialShelf{margin-top:40px}.homeEditorialShelf .sectionHead{align-items:start;gap:12px}.homeEditorialShelf .sectionHead>.ghost{white-space:nowrap}}
+
+
+/* Compact, factual metadata on homepage discovery cards. */
+.homeStoryTags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;min-width:0}
+.homeStoryTags span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 7px;border:1px solid var(--line);border-radius:999px;background:var(--panel2,rgba(139,92,246,.055));color:var(--muted);font-size:10px;font-weight:650;line-height:1.25;text-transform:capitalize}
+.homeStoryTags span:first-child{border-color:rgba(139,92,246,.24);color:#8b5cf6}
+@media(max-width:620px){.homeStoryTags{gap:4px;margin-top:8px}.homeStoryTags span{padding:4px 6px;font-size:9px}}
+
+/* Novel detail: make taxonomy and archive navigation clear and touch-friendly. */
+.novelTaxonomyLink{display:inline-flex;align-items:center;min-height:32px;text-decoration:none;transition:border-color .16s ease,background .16s ease}
+.novelTaxonomyLink:hover{border-color:var(--accent,#8b5cf6);background:var(--panel2,rgba(139,92,246,.09))}
+.novelChapterPreview .chapterList{display:grid;gap:7px}
+.novelArchiveFoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:620px){.novelArchiveFoot{align-items:flex-start;flex-direction:column}.novelTaxonomyLink{min-height:36px}}
+
+/* Chapter archive: compact, responsive browsing and batch actions. */
+.chapterArchive{padding:clamp(16px,3vw,28px)}
+.chapterArchiveHead{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.chapterArchiveHead h2,.batchUnlockPanel h2{margin:5px 0;font-size:clamp(22px,3vw,30px)}
+.chapterArchiveHead p,.batchUnlockPanel .sectionHead p{max-width:660px;margin:7px 0 0}
+.chapterArchiveStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.chapterArchiveStats .stat{display:flex;flex-direction:column;gap:5px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+.chapterArchiveStats .stat b{font-size:22px;font-variant-numeric:tabular-nums}
+.chapterArchiveStats .stat span{font-size:12px;color:var(--muted)}
+.chapterArchiveControls{display:grid;grid-template-columns:minmax(220px,2fr) repeat(2,minmax(140px,1fr));gap:12px;align-items:end;margin:18px 0}
+.chapterArchiveControls label,.batchUnlockControls label,.chapterArchiveSearch{display:flex;flex-direction:column;gap:7px;min-width:0}
+.chapterArchiveControls input,.chapterArchiveControls select,.batchUnlockControls select{width:100%;min-height:44px}
+.chapterArchiveResults{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:13px}
+.chapterArchive .chapterList{display:grid;gap:7px}
+.archiveChapter[hidden]{display:none!important}
+.batchUnlockPanel{padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.batchUnlockControls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-top:16px}
+.batchUnlockControls label{min-width:180px;flex:1}
+.batchUnlockControls button{min-height:44px}
+@media(max-width:640px){.chapterArchiveControls{grid-template-columns:1fr 1fr}.chapterArchiveSearch{grid-column:1/-1}.chapterArchiveHead{flex-direction:column}.chapterArchiveStats{gap:7px}.chapterArchiveStats .stat{padding:11px 9px}.chapterArchiveStats .stat b{font-size:19px}.chapterArchiveStats .stat span{font-size:11px}.chapterArchiveResults{align-items:flex-start;flex-direction:column}.batchUnlockControls{align-items:stretch;flex-direction:column}.batchUnlockControls label{width:100%}}
+
+/* Reader feedback should remain visible without interrupting the chapter. */
+.readerNotice{min-height:1.35em;margin:8px 0;color:var(--muted);font-size:13px}
+.readerTool:focus-visible,.readerChapterItem:focus-visible{outline:2px solid var(--accent,#a78bfa);outline-offset:3px}
