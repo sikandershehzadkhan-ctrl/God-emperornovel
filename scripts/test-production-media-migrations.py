@@ -71,6 +71,12 @@ def run():
     pending_id = db.execute(
         "SELECT id FROM media_assets WHERE object_key='fixture/pending.webp'"
     ).fetchone()[0]
+    # Registry-level metadata limits must reject malformed or oversized uploads.
+    expect_integrity_error(db, "INSERT INTO media_assets(owner_user_id, object_key, mime_type, size_bytes) VALUES (7, 'fixture/invalid.svg', 'image/svg+xml', 1024)")
+    expect_integrity_error(db, "INSERT INTO media_assets(owner_user_id, object_key, mime_type, size_bytes) VALUES (7, 'fixture/oversized.webp', 'image/webp', 20971521)")
+    expect_integrity_error(db, "INSERT INTO media_assets(owner_user_id, object_key, mime_type, size_bytes, sha256_hex) VALUES (7, 'fixture/bad-hash.webp', 'image/webp', 1024, 'not-a-sha256')")
+    expect_integrity_error(db, "INSERT INTO media_assets(owner_user_id, object_key, mime_type, size_bytes) VALUES (7, 'fixture/pending.webp', 'image/webp', 1024)")
+
     expect_integrity_error(
         db,
         "INSERT INTO comic_chapter_pages(chapter_id, media_asset_id, page_number) VALUES (91, ?, 1)",
