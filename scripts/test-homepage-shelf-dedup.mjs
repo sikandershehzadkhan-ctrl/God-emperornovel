@@ -57,6 +57,8 @@ assert.ok(source.includes('id="homeRankingsTitle"'),'Homepage must include a top
 assert.ok(source.includes("Array.isArray(leaderData.novels)?leaderData.novels:[]"),'Ranking preview must use the real novel list from the public leaderboard response');
 assert.ok(source.includes("Number.isSafeInteger(Number(novel.id))&&Number(novel.id)>0"),'Ranking links must only use valid numeric novel identifiers');
 assert.ok(source.includes("Number(novel.views||0).toLocaleString()"),'Ranking metrics must come from real leaderboard views');
+assert.ok(source.includes("Number(novel.unlocks||0).toLocaleString()"),'Ranking preview must expose the actual unlock count used as its primary ranking signal');
+assert.ok(source.includes("Ordered by real chapter unlock activity, then views and ratings."),'Ranking explanation must disclose the actual ranking order');
 assert.ok(source.includes("href=\"/leaderboard\""),'Ranking preview must link to the full leaderboard');
 assert.ok(genreStyles.includes(".homeRankingRow{display:grid;grid-template-columns:42px minmax(0,1fr) 78px 78px 18px"),'Ranking preview must use a structured desktop row');
 assert.ok(genreStyles.includes("@media(max-width:520px){.homeRankingRow{grid-template-columns:36px minmax(0,1fr) 58px 58px 12px;"),'Ranking preview must fit narrow phone screens');
