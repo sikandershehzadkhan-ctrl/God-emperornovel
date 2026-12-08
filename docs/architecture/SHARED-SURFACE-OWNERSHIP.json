@@ -280,14 +280,15 @@
         "docs/MEDIA-HOSTING-OPTIONS-2026-10-31.md",
         "docs/OPEN_SOURCE_INTEGRATION_REGISTER.md",
         "docs/OPERATIONS-D1-RECOVERY-17.21.md",
+        "docs/operations/PRODUCTION-D1-BASELINE-RECOVERY-PLAN.md",
+        "docs/operations/production-schema-release-attestation.json",
         "docs/PRODUCTION-SCHEMA-UPGRADE-ASSESSMENT.md",
         "docs/RELEASE-16.65.0-MODERN-SMART-IMPERIAL.md",
         "docs/RELEASE-17.22.0-AUTHOR-APPLICATIONS.md",
         "docs/RELEASE-17.23.0-COMIC-AUTHOR-STUDIO.md",
         "docs/RELEASE-17.24.0-AUTHOR-STUDIO-RICH-TEXT.md",
         "docs/SOURCE-RECOVERY-REPORT.md",
-        "docs/SUSTAINABLE-REVENUE-MODEL.md",
-        "docs/operations/production-schema-release-attestation.json"
+        "docs/SUSTAINABLE-REVENUE-MODEL.md"
       ],
       "requiresAdr": false,
       "accountableRole": "Documentation owner",
