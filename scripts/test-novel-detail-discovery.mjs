@@ -15,14 +15,14 @@ for (const fragment of [
   "const chapters=Array.isArray(n.chapters)?n.chapters:[]",
   "chapters.slice(-20).reverse()",
   "formatKindLabel(n.kind)",
-  "/catalog?genre="
+  "/catalog?genre=",
   "/catalog?tag="
   "encodeURIComponent(slug)",
   "const resumeChapter=Math.max(1,Number(n.bookmark)||1)",
   "Continue Reading",
   "Latest Chapters",
   "Open full archive",
-  "Browse all "+chapterCount+" chapters",
+  "Browse all '",
   "No published chapters are available yet.",
   "loadCommunity(id)",
   "libraryBtn",
