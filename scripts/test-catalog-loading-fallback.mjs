@@ -105,6 +105,8 @@ assert.ok(readerStart >= 0 && readerEnd > readerStart);
 const readerPage = app.slice(readerStart, readerEnd);
 assert.match(readerPage, /Promise\.all\(\[api\('\/api\/novels\/'\+id\),api\('\/api\/me'\)/);
 assert.match(readerPage, /chapter_number:nextChapter/);
+assert.match(readerPage, /api\('\/api\/history',[\s\S]*chapter_number:num/);
+assert.doesNotMatch(readerPage, /api\('\/api\/bookmark',[\s\S]*chapter_number:num/);
 assert.match(readerPage, /readerNotice/);
 assert.match(readerPage, /Remove chapter bookmark/);
 assert.match(readerPage, /Escape/);
