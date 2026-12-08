@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Disposable SQLite rehearsal for the exact media migrations 0018 and 0019.
+"""Disposable SQLite rehearsal for the exact media migrations 0018 through 0023.
 
 This is a local-only fixture. It never connects to Cloudflare or production D1.
 It uses a deliberately minimal parent-table fixture and sentinel rows, then verifies
