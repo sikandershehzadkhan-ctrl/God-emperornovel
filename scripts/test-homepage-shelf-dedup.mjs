@@ -67,4 +67,21 @@ for(const filter of ['sort=views','sort=rating','sort=newest','status=ongoing','
 assert.ok(genreStyles.includes('.homeDiscoveryCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))'),'Discovery story cards must use a desktop grid');
 assert.ok(genreStyles.includes('.homeAuthorsGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))'),'Author cards must use a desktop grid');
 assert.ok(genreStyles.includes('@media(max-width:440px){.homeDiscoveryCards,.homeAuthorsGrid{grid-template-columns:1fr}'),'Discovery shelves must adapt to narrow phones');
+
+const routeRegistry=fs.readFileSync('src/route-registry.mjs','utf8');
+const backend=fs.readFileSync('src/index.js','utf8');
+const staticRoutes=new Set(Array.from(routeRegistry.matchAll(/"path": "([^"]+)"/g),match=>match[1]));
+for(const path of ['/','/catalog','/genres','/library','/history','/leaderboard','/formats','/author','/trend-factory','/community','/tickets','/login','/register','/search']){
+ assert.ok(staticRoutes.has(path),`Homepage destination ${path} must exist in the canonical route registry`);
+}
+assert.ok(routeRegistry.includes('"pattern": "^/format/[^/]+/?$"'),'Homepage format cards must resolve through the registered dynamic format route');
+assert.ok(routeRegistry.includes('"pattern": "^/novel/\\\\d+/?$"'),'Novel cards must resolve through the registered dynamic novel route');
+assert.ok(routeRegistry.includes('"pattern": "^/read/\\\\d+/\\\\d+/?$"'),'Continue-reading links must resolve through the registered reader route');
+assert.ok(backend.includes('if(p==="/api/me")return json({user:u?'),'Homepage account gate must use the existing nullable current-user API');
+assert.ok(backend.includes('if(p==="/api/history"&&m==="GET"){const e=need(u);if(e)return e;return json('),'Reading history must be authenticated and return the current user\'s own history');
+assert.ok(backend.includes('if(p==="/api/library"&&m==="GET"){const e=need(u);if(e)return e;return json('),'Saved library must be authenticated and return the current user\'s own saved novels');
+assert.ok(backend.includes('if(p==="/api/recommendations"&&m==="GET"){const e=need(u);if(e)return e;'),'Personal recommendations must be authenticated');
+assert.ok(backend.includes('return json(rows.map(x=>({...toPublicNovel(x),reason:x.reason,score:x.score})))'),'Personal recommendations must return a normalized array when curated rows exist');
+assert.ok(backend.includes('return json(fallback.map(toPublicNovel))'),'Personal recommendations must return eligible catalog fallback rows when curated picks are empty');
+
 console.log('Homepage regression passed: shelf de-duplication, genre navigation, responsive breakpoints, and served bundle parity.');
