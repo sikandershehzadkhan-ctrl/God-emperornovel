@@ -19,4 +19,5 @@ assert.ok(app.includes("applyImperialTheme($('#setSiteTheme').value)"),'Settings
 assert.ok(html.includes('/imperial-theme-system.css'),'Public HTML must load the six-theme stylesheet');
 assert.ok(sw.includes('/imperial-theme-system.css'),'Service worker must precache the six-theme stylesheet');
 assert.ok(css.includes('prefers-reduced-motion:reduce'),'Theme system must preserve reduced-motion preferences');
+assert.ok(!css.includes('html[data-imperial-theme] .readerBox'),'Site themes must not override the reader-specific canvas theme');
 console.log('Imperial six-theme system regression passed: six site themes, compatibility mapping, live settings, stylesheet delivery and reduced motion.');
