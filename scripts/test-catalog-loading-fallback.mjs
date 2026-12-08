@@ -63,3 +63,18 @@ assert.match(app, /typeof n\.genres===.string./);
 assert.match(app, /genreRows\.map\(g=>String/);
 const homeCardCss = await readFile("public/homepage-redesign-17.25.css", "utf8");
 assert.match(homeCardCss, /\.homeStoryTags/);
+
+const novelStart = app.indexOf("async function novel(){");
+const novelEnd = app.indexOf("async function", novelStart + 20);
+assert.ok(novelStart >= 0 && novelEnd > novelStart);
+const novelPage = app.slice(novelStart, novelEnd);
+assert.match(novelPage, /Latest Chapters/);
+assert.match(novelPage, /chapters\.slice\(-20\)\.reverse\(\)/);
+assert.match(novelPage, /genreLinks/);
+assert.match(novelPage, /tagLinks/);
+assert.match(novelPage, /encodeURIComponent\(slug\)/);
+assert.match(novelPage, /Open full archive/);
+assert.match(novelPage, /Continue Reading/);
+assert.match(novelPage, /No published chapters are available yet/);
+assert.match(app, /function chapterRow\(ch,id\)/);
+console.log("PASS: novel detail page links genre/tag taxonomy, resumes reading, and previews the 20 latest published chapters.");
