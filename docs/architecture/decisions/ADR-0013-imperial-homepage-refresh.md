@@ -24,6 +24,8 @@ Keep `public/app.js` byte-for-byte synchronized with the served `public/app-17.2
 - Do not copy third-party artwork or brand assets.
 - Preserve mobile responsiveness, keyboard access, reduced-motion preferences, and the existing search form semantics. Keep personalized reading history scoped to the authenticated account; do not expose it to guests or other users.
 - Preserve the live catalog API as the source of homepage novel data.
+
+- Add a homepage rankings preview backed by the existing `GET /api/leaderboard?period=weekly|monthly|all` endpoint. Display only API-returned published, rights-cleared novels and author aggregates; provide period controls and a link to the full leaderboard. Do not synthesize rank entries or scores.
 - Do not change production data or deploy from this decision.
 
 ## Validation
