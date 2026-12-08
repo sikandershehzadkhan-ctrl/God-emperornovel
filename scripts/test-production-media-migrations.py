@@ -2,8 +2,8 @@
 """Disposable SQLite rehearsal for the exact media migrations 0018 and 0019.
 
 This is a local-only fixture. It never connects to Cloudflare or production D1.
-It models the existing parent tables and sentinel rows, then verifies migration
-ordering, idempotency, rights gates, foreign keys, and data preservation.
+It uses a deliberately minimal parent-table fixture and sentinel rows, then verifies
+migration ordering, idempotency, rights gates, foreign keys, and data preservation.
 """
 from pathlib import Path
 import sqlite3
@@ -25,7 +25,7 @@ def run():
     db.execute("PRAGMA foreign_keys = ON")
     assert db.execute("PRAGMA foreign_keys").fetchone()[0] == 1
 
-    # Minimal production-shaped parent schema: preserve existing IDs and rows.
+    # Minimal parent-table fixture: preserve the sentinel IDs and rows.
     db.executescript("""
         CREATE TABLE users (
             id INTEGER PRIMARY KEY,
