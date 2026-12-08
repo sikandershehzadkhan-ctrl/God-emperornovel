@@ -10,6 +10,9 @@ const handler = worker.slice(start, end);
 assert.match(handler, /need\(u\)/, "Bookmark mutations must require an authenticated session.");
 assert.match(handler, /hasOwnProperty\.call\(b,"chapter_number"\)/,
   "A missing chapter number must not be interpreted as a clear request.");
+assert.match(handler, /rawChapter=b\.chapter_number/);
+assert.match(handler, /typeof rawChapter==="number"/);
+assert.match(handler, /typeof rawChapter==="string"/);
 assert.match(handler, /chapterNumber===0/);
 assert.match(handler, /DELETE FROM bookmarks WHERE user_id=\? AND novel_id=\?/);
 assert.match(handler, /\.bind\(u\.id,nid\)/,
