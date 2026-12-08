@@ -30,6 +30,10 @@ const catalogLoad = app.slice(loadStart, loadEnd);
 assert.match(catalogLoad, /apiWithTimeout\('/);
 assert.match(catalogLoad, /skeletonCard/);
 assert.match(catalogLoad, /catalogRetry/);
+assert.match(catalogLoad, /d\.total_pages/);
+assert.match(catalogLoad, /d\.has_previous/);
+assert.match(catalogLoad, /d\.has_next/);
+assert.match(catalogLoad, /Showing \$\{first\}–\$\{last\} of \$\{d\.total\} stories/);
 assert.match(catalogLoad, /catch\(error\)/);
 
 assert.match(app, /else if\(p==='\/discover'\|\|p==='\/catalog'\)await catalog\(\)/);
@@ -43,3 +47,11 @@ assert.match(fetchDispatch, /else if\(!p\.includes\("\."\)\)r=await html\(req,en
 assert.equal(resolvePageRoute("/discover")?.shell, "catalog.html", "The runtime route registry must map direct Discover to the catalog shell");
 
 console.log("PASS: homepage/catalog API requests time out safely, render retry states, and /discover resolves to the catalog.");
+
+const catalogApiStart = worker.indexOf('if(p==="/api/novels")');
+const catalogApiEnd = worker.indexOf("let nm=p.match", catalogApiStart);
+const catalogApi = worker.slice(catalogApiStart, catalogApiEnd);
+assert.match(catalogApi, /SELECT COUNT\(\*\) AS total FROM novels n/);
+assert.match(catalogApi, /total_pages:totalPages/);
+assert.match(catalogApi, /has_previous:page>1/);
+assert.match(catalogApi, /has_next:page<totalPages/);
