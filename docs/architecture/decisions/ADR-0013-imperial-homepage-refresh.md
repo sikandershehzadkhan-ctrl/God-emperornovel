@@ -12,23 +12,23 @@ The repository also serves a version-stamped browser bundle from `public/index.h
 
 ## Decision
 
-Refresh the homepage presentation with an original, responsive Imperial Storyverse hero, accessible search form, genre shortcuts, and CSS-generated editorial book artwork. Retain existing homepage sections, route destinations, catalog API calls, story-card rendering, and trending/latest deduplication behavior.
+Refresh the homepage presentation with an original, responsive Imperial Storyverse hero, accessible search form, format shortcuts, live catalog shelves, genre discovery, and a personalized reading desk. The reading desk uses the authenticated session's `/api/me` and `/api/history` responses, renders only the current user's recent reading records, and gives guests sign-in and registration routes. Retain existing homepage sections, route destinations, catalog API calls, story-card rendering, and trending/latest deduplication behavior.
 
 Load the new presentation layer as a separate versioned stylesheet. Keep the homepage change isolated from Worker routes, D1 schema, authentication, authorization, payment processing, and chapter-unlock logic.
 
-Update the browser bundle parity regression test to compare `public/app.js` with the currently served `public/app-17.24.0.js` asset.
+Keep `public/app.js` byte-for-byte synchronized with the served `public/app-17.24.0.js` bundle. Update the deployment smoke checks to assert the actual hero, format shelf, live catalog shelves, and Library navigation rather than obsolete copy.
 
 ## Constraints
 
 - Do not add fabricated catalog entries, reader counts, ratings, or platform statistics.
 - Do not copy third-party artwork or brand assets.
-- Preserve mobile responsiveness, keyboard access, reduced-motion preferences, and the existing search form semantics.
+- Preserve mobile responsiveness, keyboard access, reduced-motion preferences, and the existing search form semantics. Keep personalized reading history scoped to the authenticated account; do not expose it to guests or other users.
 - Preserve the live catalog API as the source of homepage novel data.
 - Do not change production data or deploy from this decision.
 
 ## Validation
 
-The pull request must pass the existing source validation, browser JavaScript syntax checks, application build, ownership governance, and architecture graph checks. Review the homepage at mobile and desktop widths before merge and production deployment.
+The pull request must pass the existing source validation, browser JavaScript syntax checks, application build, ownership governance, architecture graph checks, and the browser-bundle parity regression test. Review the homepage at mobile and desktop widths before merge and production deployment.
 
 ## Consequences
 
