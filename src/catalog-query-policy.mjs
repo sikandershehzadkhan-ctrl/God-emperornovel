@@ -5,6 +5,7 @@ export function normalizeCatalogMinRating(value) {
 }
 
 function finiteInteger(value, fallback, minimum = 0) {
+  if (value === null || value === undefined || String(value).trim() === "") return fallback;
   const parsed = Number(value);
   if (!Number.isFinite(parsed) || !Number.isSafeInteger(Math.floor(parsed))) return fallback;
   return Math.max(minimum, Math.floor(parsed));
