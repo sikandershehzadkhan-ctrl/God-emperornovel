@@ -15,4 +15,17 @@ assert.deepEqual(Array.from(uniqueLatestStories([],latest),x=>x.id),[1,3,'2',4],
 assert.deepEqual(Array.from(uniqueLatestStories([{id:1}],[{title:'Missing ID'}]),x=>x.title),['Missing ID'],'Rows without IDs must not be accidentally removed');
 assert.ok(source.includes('const distinctLatestRows=uniqueLatestStories(trendRows,latestRows);'),'Homepage must compute a distinct latest shelf');
 assert.ok(source.includes("renderHomeStories('#latest',distinctLatestRows"),'Homepage must render the de-duplicated latest shelf');
-console.log('Homepage shelf regression passed: cross-shelf de-duplication, stable order, and empty-ID safety.');
+
+const genreStyles=fs.readFileSync('public/homepage-redesign-17.25.css','utf8');
+const entry=fs.readFileSync('public/index.html','utf8');
+assert.ok(source.includes('id="homeGenreTitle"'),'Homepage must include the genre discovery shelf');
+for(const genre of ['Fantasy','Romance','Action','Mystery','Science Fiction','Adventure']){
+ assert.ok(source.includes('>'+genre+'</b>'),`Genre discovery must include ${genre}`);
+}
+assert.ok(source.includes('href="/genres">Browse all genres'),'Genre shelf must link to the full genre directory');
+assert.ok(source.includes('href="/leaderboard">Explore the reader leaderboard'),'Genre discovery must expose the existing reader leaderboard');
+assert.ok(genreStyles.includes('.homeGenreGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}'),'Genre shelf must have a desktop grid layout');
+assert.ok(genreStyles.includes('@media(max-width:760px){.homeGenreGrid{grid-template-columns:repeat(2,minmax(0,1fr))}'),'Genre shelf must adapt to tablet/mobile widths');
+assert.ok(genreStyles.includes('@media(max-width:420px){.homeGenreGrid{grid-template-columns:1fr}'),'Genre shelf must adapt to narrow phones');
+assert.ok(entry.includes('/homepage-redesign-17.25.css'),'Public entry point must load the homepage redesign stylesheet');
+console.log('Homepage regression passed: shelf de-duplication, genre navigation, responsive breakpoints, and served bundle parity.');
