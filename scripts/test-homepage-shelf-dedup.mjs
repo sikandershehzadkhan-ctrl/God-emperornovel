@@ -28,6 +28,15 @@ assert.ok(genreStyles.includes('.homeGenreGrid{display:grid;grid-template-column
 assert.ok(genreStyles.includes('@media(max-width:760px){.homeGenreGrid{grid-template-columns:repeat(2,minmax(0,1fr))}'),'Genre shelf must adapt to tablet/mobile widths');
 assert.ok(genreStyles.includes('@media(max-width:420px){.homeGenreGrid{grid-template-columns:1fr}'),'Genre shelf must adapt to narrow phones');
 assert.ok(entry.includes('/homepage-redesign-17.25.css'),'Public entry point must load the homepage redesign stylesheet');
+const navigationStyles=fs.readFileSync("public/style-17.24.0.css","utf8");
+assert.ok(source.includes("document.querySelector('#imperialMenuClose')?.focus()"),"Opening the navigation drawer must move keyboard focus inside it");
+assert.ok(source.includes("if(wasOpen)menuButton?.focus()"),"Closing the navigation drawer must restore focus to its trigger");
+assert.ok(source.includes("e.key==='Tab'&&menuDrawer"),"The open navigation drawer must keep keyboard focus inside");
+assert.ok(source.includes("if(e.key==='Escape')"),"The navigation drawer must close on Escape");
+assert.ok(navigationStyles.includes(".mobileNav a{display:flex;flex:1 1 0;min-width:0;min-height:44px"),"Mobile navigation items must have responsive 44px minimum touch targets");
+assert.ok(navigationStyles.includes("[dir=\"rtl\"] .menuDrawer{inset:0 0 0 auto;transform:translateX(105%)"),"The navigation drawer must open from the correct side in RTL languages");
+assert.ok(navigationStyles.includes("env(safe-area-inset-bottom)"),"Mobile navigation must respect device safe-area insets");
+
 
 assert.ok(source.includes('id="homeRecommendationTitle"'),'Homepage must include the personalized recommendation shelf');
 assert.ok(source.includes("apiWithTimeout('/api/recommendations',{},10000)"),'Signed-in homepage must use the existing recommendations API');
