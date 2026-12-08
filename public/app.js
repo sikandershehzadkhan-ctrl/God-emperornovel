@@ -116,7 +116,7 @@ async function home(){
     <h1>Every world has<br><span>a beginning.</span></h1>
     <p class="nextHeroLead">Find the story that keeps you turning pages. Or create the world readers haven't discovered yet.</p>
     <form class="heroSearch" action="/search" method="get" role="search"><span aria-hidden="true">${iconSvg("search")}</span><input name="q" type="search" placeholder="Search novels, authors, genres..." aria-label="Search novels, genres and authors"><button type="submit">Discover <span aria-hidden="true">↗</span></button></form>
-    <div class="heroTags"><a href="/genres?genre=Fantasy">Fantasy</a><a href="/genres?genre=Romance">Romance</a><a href="/genres?genre=Action">Action</a><a href="/genres?genre=Isekai">Isekai</a></div>
+    <div class="heroTags"><a href="/catalog?genre=fantasy">Fantasy</a><a href="/catalog?genre=romance">Romance</a><a href="/catalog?genre=action">Action</a><a href="/catalog?genre=isekai">Isekai</a></div>
     <div class="heroPromise">READ <i>•</i> CREATE <i>•</i> CONQUER <span class="promiseText">Original stories. Authorized worlds. Reader-first.</span></div>
    </div>
    <div class="homeHeroArt" aria-hidden="true">
@@ -179,12 +179,12 @@ async function home(){
   <section class="homeGenreShelf" aria-labelledby="homeGenreTitle">
    <div class="homeGenreHeading"><div><div class="eyebrow"><span class="eyebrowDot"></span> FIND YOUR NEXT OBSESSION</div><h2 id="homeGenreTitle">Explore worlds by <span>genre.</span></h2><p>Choose a doorway. The next story is yours to discover.</p></div><a class="ghost" href="/genres">Browse all genres <span>↗</span></a></div>
    <div class="homeGenreGrid">
-    <a class="homeGenreCard genreFantasy" href="/genres?genre=Fantasy"><span aria-hidden="true">✧</span><b>Fantasy</b><small>Magic · Kingdoms · Myth</small><i aria-hidden="true">↗</i></a>
-    <a class="homeGenreCard genreRomance" href="/genres?genre=Romance"><span aria-hidden="true">♡</span><b>Romance</b><small>Love · Bonds · Drama</small><i aria-hidden="true">↗</i></a>
-    <a class="homeGenreCard genreAction" href="/genres?genre=Action"><span aria-hidden="true">⚔</span><b>Action</b><small>Conflict · Courage · Power</small><i aria-hidden="true">↗</i></a>
-    <a class="homeGenreCard genreMystery" href="/genres?genre=Mystery"><span aria-hidden="true">⌕</span><b>Mystery</b><small>Secrets · Clues · Suspense</small><i aria-hidden="true">↗</i></a>
-    <a class="homeGenreCard genreSciFi" href="/genres?genre=Science%20Fiction"><span aria-hidden="true">✦</span><b>Science Fiction</b><small>Futures · Space · Discovery</small><i aria-hidden="true">↗</i></a>
-    <a class="homeGenreCard genreAdventure" href="/genres?genre=Adventure"><span aria-hidden="true">⌁</span><b>Adventure</b><small>Journeys · Trials · Wonder</small><i aria-hidden="true">↗</i></a>
+    <a class="homeGenreCard genreFantasy" href="/catalog?genre=fantasy"><span aria-hidden="true">✧</span><b>Fantasy</b><small>Magic · Kingdoms · Myth</small><i aria-hidden="true">↗</i></a>
+    <a class="homeGenreCard genreRomance" href="/catalog?genre=romance"><span aria-hidden="true">♡</span><b>Romance</b><small>Love · Bonds · Drama</small><i aria-hidden="true">↗</i></a>
+    <a class="homeGenreCard genreAction" href="/catalog?genre=action"><span aria-hidden="true">⚔</span><b>Action</b><small>Conflict · Courage · Power</small><i aria-hidden="true">↗</i></a>
+    <a class="homeGenreCard genreMystery" href="/catalog?genre=mystery"><span aria-hidden="true">⌕</span><b>Mystery</b><small>Secrets · Clues · Suspense</small><i aria-hidden="true">↗</i></a>
+    <a class="homeGenreCard genreSciFi" href="/catalog?genre=science-fiction"><span aria-hidden="true">✦</span><b>Science Fiction</b><small>Futures · Space · Discovery</small><i aria-hidden="true">↗</i></a>
+    <a class="homeGenreCard genreAdventure" href="/catalog?genre=adventure"><span aria-hidden="true">⌁</span><b>Adventure</b><small>Journeys · Trials · Wonder</small><i aria-hidden="true">↗</i></a>
    </div>
    <div class="homeGenreFooter"><span>Looking for the community's favourites?</span><a href="/leaderboard">Explore the reader leaderboard ↗</a></div>
   </section>
