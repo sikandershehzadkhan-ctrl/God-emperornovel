@@ -109,18 +109,23 @@ function pageStart(title,sub=''){return `<div class="page"><div class="wrap"><di
 async function home(){
  const root=$('#app');
  root.innerHTML=`<div class="page homePage"><div class="wrap">
-  <section class="hero nextHero imperialArchiveHero">
+  <section class="hero nextHero imperialArchiveHero homeHeroUpgrade">
    <div class="nextHeroGlow" aria-hidden="true"></div>
    <div class="nextHeroCopy">
-    
-    <h1>Open a world.<br><span>Shape an empire.</span></h1>
-    <p class="nextHeroLead">Discover stories worth staying up for, then create the worlds only you can imagine.</p>
-    <form class="heroSearch" action="/search" method="get" role="search"><span aria-hidden="true">${iconSvg("search")}</span><input name="q" type="search" placeholder="Search titles, tropes, worlds..." aria-label="Search novels, genres and authors"><button type="submit">Find your story <span aria-hidden="true">↗</span></button></form>
-    <div class="heroTags"><a href="/genres?genre=Fantasy">Fantasy</a><a href="/genres?genre=Progression">Progression</a><a href="/genres?genre=Romance">Romance</a><a href="/genres?genre=Isekai">Isekai</a></div>
-    <div class="heroPromise">Read • Create • Conquer <span class="promiseText">Original. Authorized. Reader-first.</span></div>
+    <div class="homeHeroEyebrow">✦ THE IMPERIAL STORYVERSE</div>
+    <h1>Every world has<br><span>a beginning.</span></h1>
+    <p class="nextHeroLead">Find the story that keeps you turning pages. Or create the world readers haven't discovered yet.</p>
+    <form class="heroSearch" action="/search" method="get" role="search"><span aria-hidden="true">${iconSvg("search")}</span><input name="q" type="search" placeholder="Search novels, authors, genres..." aria-label="Search novels, genres and authors"><button type="submit">Discover <span aria-hidden="true">↗</span></button></form>
+    <div class="heroTags"><a href="/genres?genre=Fantasy">Fantasy</a><a href="/genres?genre=Romance">Romance</a><a href="/genres?genre=Action">Action</a><a href="/genres?genre=Isekai">Isekai</a></div>
+    <div class="heroPromise">READ <i>•</i> CREATE <i>•</i> CONQUER <span class="promiseText">Original stories. Authorized worlds. Reader-first.</span></div>
    </div>
-   
-   
+   <div class="homeHeroArt" aria-hidden="true">
+    <div class="homeHeroHalo"></div><div class="homeHeroOrbit"></div>
+    <div class="homeHeroCrest"><b>IN</b><small>IMPERIAL<br>LIBRARY</small></div>
+    <div class="homeHeroBook homeHeroBookBack"><span>THE CHRONICLES</span><b>UNWRITTEN<br>REALMS</b><i>VOLUME ∞</i></div>
+    <div class="homeHeroBook homeHeroBookFront"><span>✦ A NEW LEGEND</span><b>BEYOND<br>THE<br>HORIZON</b><i>A STORY BEGINS</i></div>
+    <div class="homeHeroCaption">✦ YOUR NEXT WORLD AWAITS</div>
+   </div>
   </section>
   
   <section class="homeFormatShelf" aria-labelledby="homeFormatTitle">
