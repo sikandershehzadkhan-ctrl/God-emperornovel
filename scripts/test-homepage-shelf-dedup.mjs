@@ -28,4 +28,12 @@ assert.ok(genreStyles.includes('.homeGenreGrid{display:grid;grid-template-column
 assert.ok(genreStyles.includes('@media(max-width:760px){.homeGenreGrid{grid-template-columns:repeat(2,minmax(0,1fr))}'),'Genre shelf must adapt to tablet/mobile widths');
 assert.ok(genreStyles.includes('@media(max-width:420px){.homeGenreGrid{grid-template-columns:1fr}'),'Genre shelf must adapt to narrow phones');
 assert.ok(entry.includes('/homepage-redesign-17.25.css'),'Public entry point must load the homepage redesign stylesheet');
+
+assert.ok(source.includes('id="homeRecommendationTitle"'),'Homepage must include the personalized recommendation shelf');
+assert.ok(source.includes("apiWithTimeout('/api/recommendations',{},10000)"),'Signed-in homepage must use the existing recommendations API');
+assert.ok(source.includes("apiWithTimeout('/api/me',{},8000)"),'Recommendation shelf must determine authentication before requesting private recommendations');
+assert.ok(source.includes('homeRecommendationGuest'),'Signed-out readers must receive sign-in and registration entry points');
+assert.ok(source.includes('homeRecommendationEmpty'),'Empty and unavailable recommendation states must be handled');
+assert.ok(genreStyles.includes('.homeRecommendationGrid,.homeRecommendationLoading{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}'),'Recommendation cards must have a desktop grid');
+assert.ok(genreStyles.includes('@media(max-width:440px){.homeRecommendationGrid,.homeRecommendationLoading{grid-template-columns:1fr}'),'Recommendation cards must adapt to narrow phones');
 console.log('Homepage regression passed: shelf de-duplication, genre navigation, responsive breakpoints, and served bundle parity.');
