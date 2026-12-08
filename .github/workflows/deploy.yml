@@ -276,6 +276,10 @@ jobs:
           printf '%s' "$js" | grep -F 'homeRankings' >/dev/null
           printf '%s' "$js" | grep -F 'homeRankNovels' >/dev/null
           printf '%s' "$js" | grep -F 'homeRankAuthors' >/dev/null
+          printf '%s' "$js" | grep -F 'homeStandouts' >/dev/null
+          printf '%s' "$js" | grep -F 'homeNewArrivals' >/dev/null
+          printf '%s' "$js" | grep -F '/api/novels?sort=rating&limit=8' >/dev/null
+          printf '%s' "$js" | grep -F '/api/novels?sort=newest&limit=8' >/dev/null
           printf '%s' "$js" | grep -F '/api/leaderboard?period=' >/dev/null
           printf '%s' "$js" | grep -F 'imperialLanguageSelect' >/dev/null
           if printf '%s' "$js" | grep -F 'heroSideCard' >/dev/null; then
