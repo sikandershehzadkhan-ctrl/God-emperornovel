@@ -13,7 +13,7 @@ const reader = app.slice(start, end);
 
 assert.match(reader, /Promise\.all\(\[api\('\/api\/novels\/'\+id\),api\('\/api\/me'\)/);
 assert.match(reader, /guestBookmark/);
-assert.match(reader, /readerBookmark:'\\+id/);
+assert.match(reader, /readerBookmark:'\+id/);
 assert.match(reader, /chapter_number:nextChapter/);
 assert.match(reader, /wasSaved\?0:num/);
 assert.match(reader, /localStorage\.removeItem\('readerBookmark:'\+id\)/);
