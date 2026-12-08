@@ -191,6 +191,27 @@ def run():
         (pending_id,),
     )
 
+    # The per-creator storage quota is 100 MiB. Four 20 MiB assets fit
+    # beside the small fixtures; a fifth would exceed the quota.
+    for index in range(4):
+        db.execute(
+            "INSERT INTO media_assets(owner_user_id, object_key, mime_type, size_bytes) VALUES (7, ?, 'image/webp', 20971520)",
+            (f"fixture/quota-{index}.webp",),
+        )
+    expect_integrity_error(
+        db,
+        "INSERT INTO media_assets(owner_user_id, object_key, mime_type, size_bytes) VALUES (7, 'fixture/quota-overflow.webp', 'image/webp', 20971520)",
+    )
+    quota_asset_id = db.execute(
+        "SELECT id FROM media_assets WHERE object_key='fixture/quota-0.webp'"
+    ).fetchone()[0]
+    db.execute("UPDATE media_assets SET status='deleted' WHERE id=?", (quota_asset_id,))
+    expect_integrity_error(
+        db,
+        "UPDATE media_assets SET status='ready' WHERE id=?",
+        (quota_asset_id,),
+    )
+
     # Existing records remain intact after all attempted failures.
     assert db.execute("SELECT id, username, role FROM users").fetchall() == before_users
     assert db.execute(
@@ -207,6 +228,11 @@ def run():
     assert db.execute(
         "SELECT COUNT(*) FROM comic_chapter_pages WHERE chapter_id=91"
     ).fetchone()[0] == 0
+    # Immutable rights history deliberately blocks automatic account
+    # deletion for an owner/reviewer until an explicit retention disposition.
+    expect_integrity_error(db, "DELETE FROM users WHERE id=7")
+    expect_integrity_error(db, "DELETE FROM users WHERE id=8")
+
     # A separate owner with an unreviewed asset can be removed cleanly. The
     # reviewed asset above intentionally retains an immutable review FK and
     # therefore requires an explicit retention/disposition workflow.
