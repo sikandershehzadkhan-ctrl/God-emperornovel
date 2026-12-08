@@ -100,3 +100,10 @@ html[data-theme="dark"] .nextReaderPromise{background:var(--in-panel);border-col
 .homeStoryTags span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 7px;border:1px solid var(--line);border-radius:999px;background:var(--panel2,rgba(139,92,246,.055));color:var(--muted);font-size:10px;font-weight:650;line-height:1.25;text-transform:capitalize}
 .homeStoryTags span:first-child{border-color:rgba(139,92,246,.24);color:#8b5cf6}
 @media(max-width:620px){.homeStoryTags{gap:4px;margin-top:8px}.homeStoryTags span{padding:4px 6px;font-size:9px}}
+
+/* Novel detail: make taxonomy and archive navigation clear and touch-friendly. */
+.novelTaxonomyLink{display:inline-flex;align-items:center;min-height:32px;text-decoration:none;transition:border-color .16s ease,background .16s ease}
+.novelTaxonomyLink:hover{border-color:var(--accent,#8b5cf6);background:var(--panel2,rgba(139,92,246,.09))}
+.novelChapterPreview .chapterList{display:grid;gap:7px}
+.novelArchiveFoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:620px){.novelArchiveFoot{align-items:flex-start;flex-direction:column}.novelTaxonomyLink{min-height:36px}}
