@@ -36,4 +36,17 @@ assert.ok(source.includes('homeRecommendationGuest'),'Signed-out readers must re
 assert.ok(source.includes('homeRecommendationEmpty'),'Empty and unavailable recommendation states must be handled');
 assert.ok(genreStyles.includes('.homeRecommendationGrid,.homeRecommendationLoading{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))'),'Recommendation cards must have a desktop grid');
 assert.ok(genreStyles.includes('@media(max-width:440px){.homeRecommendationGrid,.homeRecommendationLoading{grid-template-columns:1fr}'),'Recommendation cards must adapt to narrow phones');
+
+assert.ok(source.includes('id="homeFeaturedTitle"'),'Homepage must include the featured stories shelf');
+assert.ok(source.includes("apiWithTimeout('/api/novels?sort=rating&limit=6',{},10000)"),'Featured stories must use the published catalog rating sort');
+assert.ok(source.includes('id="homeAuthorsTitle"'),'Homepage must include a popular authors shelf');
+assert.ok(source.includes("apiWithTimeout('/api/leaderboard?period=all',{},10000)"),'Popular authors must use the existing public leaderboard API');
+assert.ok(source.includes('encodeURIComponent(String(author.author||\'\'))'),'Author catalog filters must encode author names safely');
+assert.ok(source.includes('id="homeNewTitle"'),'Homepage must include new arrivals');
+assert.ok(source.includes("apiWithTimeout('/api/novels?sort=newest&limit=6',{},10000)"),'New arrivals must use the published catalog newest sort');
+assert.ok(source.includes('id="homeQuickFilterTitle"'),'Homepage must include quick discovery filters');
+for(const filter of ['sort=views','sort=rating','sort=newest','status=ongoing','status=completed','kind=original','kind=fanfiction'])assert.ok(source.includes('/catalog?'+filter),`Quick filters must include ${filter}`);
+assert.ok(genreStyles.includes('.homeDiscoveryCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}'),'Discovery story cards must use a desktop grid');
+assert.ok(genreStyles.includes('.homeAuthorsGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}'),'Author cards must use a desktop grid');
+assert.ok(genreStyles.includes('@media(max-width:440px){.homeDiscoveryCards,.homeAuthorsGrid{grid-template-columns:1fr}'),'Discovery shelves must adapt to narrow phones');
 console.log('Homepage regression passed: shelf de-duplication, genre navigation, responsive breakpoints, and served bundle parity.');
