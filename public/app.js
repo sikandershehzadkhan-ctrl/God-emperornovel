@@ -144,6 +144,10 @@ async function home(){
    <div class="homeDiscoveryHeading"><div><div class="eyebrow"><span class="eyebrowDot"></span> CREATORS TO KNOW</div><h2 id="homeAuthorsTitle">Meet the <span>storytellers.</span></h2><p>Authors with published work in the Imperial catalog.</p></div><a class="ghost" href="/leaderboard">Author rankings <span>↗</span></a></div>
    <div id="homeAuthorsContent" class="homeAuthorsGrid" aria-live="polite"><div class="homeAuthorsLoading"></div><div class="homeAuthorsLoading"></div><div class="homeAuthorsLoading"></div></div>
   </section>
+  <section class="homeRankingsShelf" aria-labelledby="homeRankingsTitle">
+   <div class="homeDiscoveryHeading"><div><div class="eyebrow"><span class="eyebrowDot"></span> COMMUNITY READING SIGNALS</div><h2 id="homeRankingsTitle">The realm's <span>top stories.</span></h2><p>Ranked from real published-catalog activity, with no invented scores or positions.</p></div><a class="ghost" href="/leaderboard">Full rankings <span>↗</span></a></div>
+   <div id="homeRankingsContent" class="homeRankingsList" aria-live="polite"><div class="homeRankingLoading"></div><div class="homeRankingLoading"></div><div class="homeRankingLoading"></div></div>
+  </section>
   <section class="homeNewShelf" aria-labelledby="homeNewTitle">
    <div class="homeDiscoveryHeading"><div><div class="eyebrow"><span class="eyebrowDot"></span> JUST ENTERED THE REALM</div><h2 id="homeNewTitle">Fresh arrivals.</h2><p>Recently published stories, ordered by their catalog creation date.</p></div><a class="ghost" href="/catalog?sort=newest">See new releases <span>↗</span></a></div>
    <div id="homeNewContent" class="homeDiscoveryCards" aria-live="polite"><div class="skeletonCard"></div><div class="skeletonCard"></div><div class="skeletonCard"></div></div>
@@ -254,16 +258,18 @@ async function home(){
    apiWithTimeout('/api/novels?sort=newest&limit=6',{},10000),
    apiWithTimeout('/api/leaderboard?period=all',{},10000)
   ]);
-  const featured=$('#homeFeaturedContent'),fresh=$('#homeNewContent'),authors=$('#homeAuthorsContent');
+  const featured=$('#homeFeaturedContent'),fresh=$('#homeNewContent'),authors=$('#homeAuthorsContent'),rankings=$('#homeRankingsContent');
   const featuredRows=Array.isArray(featuredData.results)?featuredData.results:[];
   const newRows=Array.isArray(newData.results)?newData.results:[];
   const authorRows=Array.isArray(leaderData.authors)?leaderData.authors:[];
+  const rankedRows=Array.isArray(leaderData.novels)?leaderData.novels:[];
   if(featured)featured.innerHTML=featuredRows.length?featuredRows.map(card).join(''):'<div class="homeDiscoveryEmpty">No rated stories are available yet. <a href="/catalog">Explore the catalog</a>.</div>';
   if(fresh)fresh.innerHTML=newRows.length?newRows.map(card).join(''):'<div class="homeDiscoveryEmpty">No newly published stories are available yet. <a href="/catalog?sort=newest">Browse the catalog</a>.</div>';
   if(authors)authors.innerHTML=authorRows.length?authorRows.slice(0,6).map((author,index)=>'<a class="homeAuthorCard" href="/catalog?author='+encodeURIComponent(String(author.author||''))+'"><span class="homeAuthorOrdinal">'+String(index+1).padStart(2,'0')+'</span><span class="homeAuthorIdentity"><b>'+esc(author.author||'Unknown author')+'</b><small>'+Number(author.novels||0)+' published '+(Number(author.novels||0)===1?'story':'stories')+'</small></span><span class="homeAuthorArrow" aria-hidden="true">↗</span></a>').join(''):'<div class="homeDiscoveryEmpty">Author rankings will appear as published stories join the catalog.</div>';
+  if(rankings)rankings.innerHTML=rankedRows.filter(novel=>Number.isSafeInteger(Number(novel.id))&&Number(novel.id)>0).slice(0,5).map((novel,index)=>'<a class="homeRankingRow" href="/novel/'+Number(novel.id)+'"><span class="homeRankingPosition">'+String(index+1).padStart(2,'0')+'</span><span class="homeRankingStory"><b>'+esc(novel.title||'Untitled story')+'</b><small>'+esc(novel.author||'Unknown author')+'</small></span><span class="homeRankingMetrics"><b>'+Number(novel.views||0).toLocaleString()+'</b><small>views</small></span><span class="homeRankingMetrics"><b>'+Number(novel.chapter_count||0).toLocaleString()+'</b><small>chapters</small></span><span class="homeRankingArrow" aria-hidden="true">↗</span></a>').join('')||'<div class="homeDiscoveryEmpty">Story rankings will appear when published catalog activity is available.</div>';
  }catch(error){
   const message='<div class="homeDiscoveryEmpty" role="status">This discovery shelf is temporarily unavailable. <a href="/catalog">Browse the live catalog</a>.</div>';
-  for(const selector of ['#homeFeaturedContent','#homeNewContent','#homeAuthorsContent']){const target=$(selector);if(target)target.innerHTML=message}
+  for(const selector of ['#homeFeaturedContent','#homeNewContent','#homeAuthorsContent','#homeRankingsContent']){const target=$(selector);if(target)target.innerHTML=message}
  }
 
 }
