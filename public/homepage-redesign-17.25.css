@@ -66,3 +66,24 @@ html[data-theme="dark"] .nextReaderPromise{background:var(--in-panel);border-col
 .homeContinueEmpty a{color:#8b5cf6}
 @media(max-width:680px){.homeDiscoveryDesk,.homeReadingDesk{margin-top:42px}.homeDiscoveryHead{align-items:start}.homeGenreGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.homeGenreGrid>a{min-height:100px;padding:13px;grid-template-columns:36px 1fr;column-gap:10px}.homeGenreGrid>a>span{width:36px;height:36px;font-size:19px}.homeGenreGrid b{font-size:13px}.homeGenreGrid small{font-size:10px}.homeContinueGuest{align-items:start;flex-direction:column}.homeContinueCard{gap:10px;padding:12px}.homeContinueCard>a{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.homeGenreGrid>a{transition:none}}
+
+/* Live homepage rankings, sourced from the rights-filtered leaderboard API. */
+.homeRankings{margin-top:58px}
+.homeRankTabs{display:flex;gap:7px;margin:0 0 15px;padding:5px;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.homeRankTab{min-height:38px;padding:0 15px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.homeRankTab.is-active{background:rgba(139,92,246,.14);color:var(--text)}
+.homeRankColumns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.homeRankPanel{min-width:0;padding:18px;border:1px solid var(--line);border-radius:17px;background:var(--panel)}
+.homeRankPanelHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.homeRankPanelHead h3{margin:0;color:var(--text);font:500 21px Georgia,serif}
+.homeRankPanelHead>a{color:#8b5cf6;font-size:11px;font-weight:750;text-decoration:none}
+.homeRankList{display:grid;gap:2px}
+.homeRankRow{display:flex;align-items:center;gap:11px;min-width:0;padding:12px 2px;border-top:1px solid var(--line);text-decoration:none}
+.homeRankNumber{flex:0 0 31px;color:#9a72ed;font:600 15px Georgia,serif}
+.homeRankCopy{display:grid;gap:3px;min-width:0;flex:1}
+.homeRankCopy b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font-size:13px}
+.homeRankCopy small{color:var(--muted);font-size:10px}
+.homeRankValue{flex:0 0 auto;color:var(--muted);font-size:10px;font-weight:700}
+.homeRankFootnote{margin:12px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
+@media(max-width:680px){.homeRankings{margin-top:42px}.homeRankColumns{grid-template-columns:1fr;gap:10px}.homeRankPanel{padding:15px}.homeRankTab{padding:0 12px;font-size:11px}.homeRankRow{gap:9px}.homeRankValue{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.homeRankTab{scroll-behavior:auto}}
