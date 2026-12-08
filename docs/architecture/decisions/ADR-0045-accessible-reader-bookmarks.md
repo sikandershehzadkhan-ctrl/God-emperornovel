@@ -21,10 +21,10 @@ The reader previously wrote a bookmark automatically whenever an unlocked chapte
 ## Security and data boundaries
 
 - No new API route, schema, or cross-account data access is introduced.
-- The existing authenticated bookmark API continues to derive ownership from the session.
+- The existing authenticated bookmark API continues to derive ownership from the session, rejects an omitted chapter number, and physically deletes the account-scoped row when an explicit zero is submitted.
 - Guest bookmarks remain on the current device and are not presented as account-synced.
 
 ## Validation
 
-- Regression tests cover signed-in/guest toggle paths, remove semantics, accessible labels/status, drawer navigation semantics, Escape handling, reader preference persistence, absence of automatic bookmark writes, and browser bundle parity.
+- Regression tests cover signed-in/guest toggle paths, physical row deletion, missing-identifier rejection, session-derived ownership, accessible labels/status, drawer navigation semantics, Escape handling, reader preference persistence, absence of automatic bookmark writes, and browser bundle parity.
 - Reader focus indicators and non-blocking status feedback are styled in the existing reader visual layer.
