@@ -39,6 +39,7 @@ assert.match(browser, /d\.has_previous/);
 assert.match(browser, /d\.has_next/);
 assert.match(browser, /setAttribute\('aria-label','Catalog pagination'\)/);
 assert.match(browser, /type="search" name="q" aria-label="Search titles, authors, and tropes"/, "Catalog search must expose a programmatic accessible name.");
+assert.match(browser, /name="author" aria-label="Filter by author name"/, "Catalog author filter must expose an explicit accessible name.");
 for (const [name, label] of [
   ["sort", "Sort catalog results"],
   ["status", "Filter by publication status"],
