@@ -18,7 +18,7 @@ const rejected = [
   { novel_id: 1.5, chapter_number: 1 },
   { novel_id: true, chapter_number: 1 },
   { novel_id: "1x", chapter_number: "1" },
-  { novel_id: " 1 ", chapter_number: "1" },
+  { novel_id: "1 2", chapter_number: "1" },
   { novel_id: Number.MAX_SAFE_INTEGER + 1, chapter_number: 1 },
   { novel_id: 1, chapter_number: 0 },
   { novel_id: 1, chapter_number: -2 },
