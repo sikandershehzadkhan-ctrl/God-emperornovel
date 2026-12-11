@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "contractId": "catalog-exact-author-filter",
+  "status": "proposed",
+  "owner": "catalog-discovery",
+  "decision": "The catalog provides an exact author-name filter that is retained in the URL and combined with existing catalog filters.",
+  "scope": [
+    "public/app.js",
+    "public/app-17.24.0.js",
+    "scripts/test-catalog-query-policy.mjs"
+  ],
+  "invariants": [
+    "Use the existing author query parameter supported by GET /api/novels.",
+    "Combine author filtering with keyword, genre, tag, status, format, language, rating and sort controls.",
+    "Keep editable and served browser bundles byte-for-byte identical.",
+    "Do not change publication eligibility, rights checks, ranking or stored data.",
+    "Do not fabricate catalog entries."
+  ],
+  "acceptance": [
+    "Catalog URL author parameter populates the author input on page load.",
+    "Submitting filters sends a trimmed author parameter to the existing catalog API.",
+    "Active-filter chips identify and remove the author filter without dropping other filters.",
+    "Author input has an explicit accessible name.",
+    "Regression test asserts the author filter control.",
+    "Cloudflare source validation, migration governance and Graphify checks pass."
+  ],
+  "releaseBoundary": "Frontend catalog discovery enhancement using the existing API author filter. Production deployment remains behind the manual release gate."
+}
