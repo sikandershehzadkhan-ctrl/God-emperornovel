@@ -15,6 +15,8 @@ assert.deepEqual(Array.from(uniqueLatestStories([],latest),x=>x.id),[1,3,'2',4],
 assert.deepEqual(Array.from(uniqueLatestStories([{id:1}],[{title:'Missing ID'}]),x=>x.title),['Missing ID'],'Rows without IDs must not be accidentally removed');
 assert.ok(source.includes('const distinctLatestRows=uniqueLatestStories(trendRows,latestRows);'),'Homepage must compute a distinct latest shelf');
 assert.ok(source.includes("renderHomeStories('#latest',distinctLatestRows"),'Homepage must render the de-duplicated latest shelf');
+assert.ok(source.includes('Browse published stories ↗</a>'),"Empty latest shelf must provide a working path to the published catalog");
+assert.ok(source.includes('href="/catalog?sort=updated"'),"Empty latest shelf CTA must open the updated catalog view");
 
 const genreStyles=fs.readFileSync('public/homepage-redesign-17.25.css','utf8');
 const entry=fs.readFileSync('public/index.html','utf8');
