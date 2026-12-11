@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "contractId": "catalog-search-accessible-name",
+  "status": "proposed",
+  "owner": "catalog-discovery",
+  "decision": "The catalog keyword search control must expose a programmatic accessible name and native search semantics without changing query behavior.",
+  "scope": [
+    "public/app.js",
+    "public/app-17.24.0.js",
+    "scripts/test-catalog-query-policy.mjs"
+  ],
+  "invariants": [
+    "Preserve the existing q query parameter and catalog submission behavior.",
+    "Keep the editable application source and served versioned browser bundle identical.",
+    "Do not change catalog API, filtering, ranking, pagination or publication eligibility.",
+    "Do not add fabricated catalog content or alter stored user data."
+  ],
+  "acceptance": [
+    "Catalog keyword input uses type=search.",
+    "Catalog keyword input has an explicit aria-label describing searchable fields.",
+    "Catalog regression test asserts the accessible name.",
+    "Cloudflare source validation and migration governance pass."
+  ],
+  "releaseBoundary": "Accessibility-only improvement to the catalog keyword search control; production release requires the manual production deployment gate."
+}
