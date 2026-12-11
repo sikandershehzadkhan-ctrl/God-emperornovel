@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "contractId": "catalog-filter-controls-accessible-names",
+  "status": "proposed",
+  "owner": "catalog-discovery",
+  "decision": "Every catalog filter control must expose a programmatic accessible name while preserving its existing query behavior.",
+  "scope": [
+    "public/app.js",
+    "public/app-17.24.0.js",
+    "scripts/test-catalog-query-policy.mjs"
+  ],
+  "invariants": [
+    "Preserve all existing catalog query parameter names and submission behavior.",
+    "Keep the editable application source and served versioned browser bundle identical.",
+    "Do not change catalog API, filtering, ranking, pagination or publication eligibility.",
+    "Do not add fabricated catalog content or alter stored user data."
+  ],
+  "acceptance": [
+    "Sort, status, format, and minimum-rating selects each have an explicit accessible name.",
+    "Genre, tag, and language text inputs each have an explicit accessible name.",
+    "Catalog regression test asserts all seven filter control names.",
+    "Cloudflare source validation and migration governance pass."
+  ],
+  "releaseBoundary": "Accessibility-only improvement to catalog filter controls; production release remains behind the manual production deployment gate."
+}
