@@ -38,6 +38,7 @@ assert.match(browser, /Showing \$\{first\}–\$\{last\} of \$\{total\} stories/)
 assert.match(browser, /d\.has_previous/);
 assert.match(browser, /d\.has_next/);
 assert.match(browser, /setAttribute\('aria-label','Catalog pagination'\)/);
+assert.match(browser, /type="search" name="q" aria-label="Search titles, authors, and tropes"/, "Catalog search must expose a programmatic accessible name.");
 const start = worker.indexOf('if(p==="/api/novels"){');
 const end = worker.indexOf("let nm=p.match", start);
 assert.ok(start >= 0 && end > start, "Catalog API handler must exist");
