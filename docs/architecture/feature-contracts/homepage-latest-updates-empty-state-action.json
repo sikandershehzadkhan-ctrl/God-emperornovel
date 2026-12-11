@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "contractId": "homepage-latest-updates-empty-state-action",
+  "status": "proposed",
+  "owner": "homepage-discovery",
+  "decision": "When the latest-updates shelf has no distinct newly updated novels, keep the empty state truthful and provide a direct route to the published catalog sorted by latest updates.",
+  "scope": [
+    "public/app.js",
+    "public/app-17.24.0.js",
+    "scripts/test-homepage-shelf-dedup.mjs"
+  ],
+  "invariants": [
+    "Do not fabricate novels, update timestamps, popularity, reviews or activity.",
+    "Do not change catalog API behavior, D1 data, database schema, ranking rules or publication eligibility.",
+    "Keep the editable application source and served versioned browser bundle identical.",
+    "The empty-state action must navigate to the existing catalog route with latest-update sorting."
+  ],
+  "acceptance": [
+    "The empty latest-updates shelf explains that no new updates have been published.",
+    "The empty state includes a visible link to /catalog?sort=updated.",
+    "The homepage shelf regression test asserts the link label and destination.",
+    "Cloudflare Source Validation and homepage regression checks pass."
+  ],
+  "releaseBoundary": "Homepage empty-state usability improvement only; requires all applicable CI governance checks and production smoke verification before release."
+}
