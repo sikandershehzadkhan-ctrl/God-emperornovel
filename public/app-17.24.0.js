@@ -212,7 +212,7 @@ async function home(){
   const distinctLatestRows=uniqueLatestStories(trendRows,latestRows);
   const renderHomeStories=(selector,rows,empty)=>{const el=$(selector);el.classList.toggle('singleStory',rows.length===1);el.classList.toggle('multiStory',rows.length>1);el.innerHTML=rows.length?rows.map(card).join():`<div class="empty homeCatalogEmpty" style="grid-column:1/-1">${empty}</div>`};
   renderHomeStories('#trend',trendRows,'The catalog is growing. Be among the first to discover what comes next.');
-  renderHomeStories('#latest',distinctLatestRows,'No new updates yet. Explore the catalog and find your first world.');
+  renderHomeStories('#latest',distinctLatestRows,'No new updates have been published yet. Explore every available story in the catalog. <a class="ghost" href="/catalog?sort=updated">Browse published stories ↗</a>');
  }catch(error){
   const notice=`<div class="notice" role="alert" style="grid-column:1/-1"><b>Story shelves could not be loaded.</b><p>${esc(error.message||'Please try again in a moment.')}</p><a class="secondary" href="/">Try again</a></div>`;
   $('#trend').innerHTML=notice;$('#latest').innerHTML=notice;
