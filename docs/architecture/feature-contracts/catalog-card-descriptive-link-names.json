@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "contractId": "catalog-card-descriptive-link-names",
+  "status": "proposed",
+  "owner": "catalog-discovery",
+  "decision": "Each catalog story card link must expose a concise accessible name identifying the story and author.",
+  "scope": [
+    "public/app.js",
+    "public/app-17.24.0.js",
+    "scripts/test-catalog-query-policy.mjs"
+  ],
+  "invariants": [
+    "Preserve existing story destinations and card presentation.",
+    "Keep editable source and served browser bundle identical.",
+    "Do not change catalog API, ranking, filtering, or publication eligibility.",
+    "Escape all story and author text before including it in an attribute."
+  ],
+  "acceptance": [
+    "Each catalog card anchor has an accessible name containing its escaped title and author.",
+    "Regression test asserts the descriptive accessible name.",
+    "Both browser bundles remain byte-for-byte identical."
+  ],
+  "releaseBoundary": "Accessibility-only card link improvement; production release remains behind the manual deployment gate."
+}

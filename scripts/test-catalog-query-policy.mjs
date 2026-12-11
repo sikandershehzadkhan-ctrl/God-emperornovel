@@ -50,6 +50,7 @@ for (const [name, label] of [
 ]) {
   assert.match(browser, new RegExp(name + '[^>]*aria-label="' + label + '"'), name + " catalog filter must expose a programmatic accessible name.");
 }
+assert.ok(browser.includes('aria-label="View ${esc(n.title)} by ${esc(n.author||"Unknown author")}"'), "Catalog story links must have concise, descriptive accessible names.");
 const start = worker.indexOf('if(p==="/api/novels"){');
 const end = worker.indexOf("let nm=p.match", start);
 assert.ok(start >= 0 && end > start, "Catalog API handler must exist");
