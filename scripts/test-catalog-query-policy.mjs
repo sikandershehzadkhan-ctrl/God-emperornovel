@@ -39,6 +39,17 @@ assert.match(browser, /d\.has_previous/);
 assert.match(browser, /d\.has_next/);
 assert.match(browser, /setAttribute\('aria-label','Catalog pagination'\)/);
 assert.match(browser, /type="search" name="q" aria-label="Search titles, authors, and tropes"/, "Catalog search must expose a programmatic accessible name.");
+for (const [name, label] of [
+  ["sort", "Sort catalog results"],
+  ["status", "Filter by publication status"],
+  ["kind", "Filter by work format"],
+  ["min_rating", "Filter by minimum rating"],
+  ["genre", "Filter by genre"],
+  ["tag", "Filter by tag"],
+  ["language", "Filter by language"]
+]) {
+  assert.match(browser, new RegExp(name + '[^>]*aria-label="' + label + '"'), name + " catalog filter must expose a programmatic accessible name.");
+}
 const start = worker.indexOf('if(p==="/api/novels"){');
 const end = worker.indexOf("let nm=p.match", start);
 assert.ok(start >= 0 && end > start, "Catalog API handler must exist");
