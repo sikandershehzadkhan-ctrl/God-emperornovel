@@ -7,7 +7,8 @@
   "scope": [
     "public/app.js",
     "package.json",
-    "scripts/test-reading-history-ui.mjs"
+    "scripts/test-reading-history-ui.mjs",
+    "public/app-17.24.0.js"
   ],
   "invariants": [
     "Use only the authenticated user's existing /api/history response; do not add cross-user or public reading-history access.",
