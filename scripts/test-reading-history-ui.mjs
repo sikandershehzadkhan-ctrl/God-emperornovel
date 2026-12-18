@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const app = await readFile(new URL("../public/app.js", import.meta.url), "utf8");
+const served = await readFile(new URL("../public/app-17.24.0.js", import.meta.url), "utf8");
+assert.equal(app, served, "served browser bundle must stay in sync with canonical app source");
 const start = app.indexOf("async function history(){");
 assert.notEqual(start, -1, "reading history page must exist");
 const end = app.indexOf("\nasync function following()", start);
