@@ -8,7 +8,7 @@ assert.equal(source,served,'Editable app source and served runtime must remain i
 const match=source.match(/function uniqueLatestStories\(trendingRows,latestRows\)\s*\{[\s\S]*?\}/);
 assert.ok(match,'Homepage shelf de-duplication helper must exist');
 const uniqueLatestStories=vm.runInNewContext(match[0]+'; uniqueLatestStories');
-const shelfRowsMatch=source.match(/function homepageShelfRows\\(result,key\\)\\s*\\{[\\s\\S]*?\\}/);
+const shelfRowsMatch=source.match(/function homepageShelfRows\(result,key\)\s*\{[\s\S]*?\}/);
 assert.ok(shelfRowsMatch,'Homepage discovery response helper must exist');
 const homepageShelfRows=vm.runInNewContext(shelfRowsMatch[0]+'; homepageShelfRows');
 assert.deepEqual(Array.from(homepageShelfRows({status:'fulfilled',value:{results:[{id:7}]}},'results'),row=>row.id),[7],'A successful shelf response must retain its own rows');
