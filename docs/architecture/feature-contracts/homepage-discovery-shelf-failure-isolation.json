@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "contractId": "homepage-discovery-shelf-failure-isolation",
+  "status": "proposed",
+  "owner": "homepage-discovery",
+  "decision": "Load Featured Stories, New Releases, and leaderboard data independently so a failure in one discovery API does not blank unrelated homepage shelves.",
+  "scope": [
+    "public/app.js",
+    "public/app-17.24.0.js",
+    "scripts/test-homepage-shelf-dedup.mjs"
+  ],
+  "invariants": [
+    "Each homepage discovery shelf renders from its own successful API response.",
+    "A failed or malformed response displays an unavailable state only in the affected shelf.",
+    "A valid empty response remains distinct from a failed or malformed response.",
+    "Do not fabricate novels, authors, ratings, unlocks, views, or activity.",
+    "Do not change API contracts, D1 data, database schema, authentication, rights eligibility, or ranking rules.",
+    "Keep public/app.js byte-for-byte synchronized with public/app-17.24.0.js."
+  ],
+  "acceptance": [
+    "Featured Stories and New Releases are requested independently from the leaderboard.",
+    "A failure in any one request does not suppress successfully loaded unrelated shelves.",
+    "Malformed response payloads are treated as unavailable rather than as genuine empty results.",
+    "Regression tests cover fulfilled, rejected, malformed, and independent-fallback outcomes.",
+    "Cloudflare Source Validation and homepage regression checks pass."
+  ],
+  "releaseBoundary": "Homepage discovery resilience only. Requires all applicable CI governance checks and production smoke verification before release."
+}
