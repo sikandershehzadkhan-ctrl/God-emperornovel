@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "contractId": "imperial-discover-catalog-synopsis-preview",
+  "status": "proposed",
+  "owner": "catalog-discovery",
+  "decision": "Public catalogue cards display a concise, safe synopsis preview when the existing public novel projection provides descriptive text.",
+  "scope": [
+    "public/app.js",
+    "public/app-17.24.0.js",
+    "public/style-17.24.0.css",
+    "scripts/test-catalog-card-synopsis.mjs",
+    "package.json"
+  ],
+  "invariants": [
+    "Use only the existing public synopsis, description or summary fields; do not expose private or unpublished content.",
+    "Preserve existing card destinations, metadata, rights labels, filtering, sorting and pagination.",
+    "Normalize whitespace, escape all synopsis text before rendering and cap previews at 180 characters.",
+    "Omit the synopsis element when descriptive text is empty.",
+    "Keep the editable browser source and versioned served browser bundle byte-for-byte identical.",
+    "Do not add database migrations or change the catalogue API projection."
+  ],
+  "acceptance": [
+    "A public description is rendered as a synopsis preview on its catalogue card.",
+    "Markup-like input is escaped and cannot become executable HTML.",
+    "Whitespace is normalized and long previews end with an ellipsis at the defined character limit.",
+    "Cards without descriptive text do not render an empty synopsis block.",
+    "The synopsis preview is visually clamped to three lines.",
+    "Cloudflare source validation, route registry validation, migration governance and Graphify checks pass."
+  ],
+  "releaseBoundary": "Catalogue-card presentation enhancement only. Production deployment remains behind the existing manual release gate."
+}
