@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const app = await readFile(new URL("../public/app.js", import.meta.url), "utf8");
+const servedBundle = await readFile(new URL("../public/app-17.24.0.js", import.meta.url), "utf8");
+const stylesheet = await readFile(new URL("../public/style-17.24.0.css", import.meta.url), "utf8");
+assert.equal(servedBundle, app, "served browser bundle must match the editable source");
+assert.match(stylesheet, /\\.catalogSynopsis\\{[^}]*-webkit-line-clamp:3/s, "synopsis preview must be clamped to three lines");
 const start = app.indexOf("function catalogCard(n){");
 assert.ok(start >= 0, "catalog card renderer must exist");
 const end = app.indexOf("\n", start);
