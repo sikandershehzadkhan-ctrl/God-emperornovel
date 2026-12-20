@@ -1138,3 +1138,7 @@ html[data-compact-cards="true"] .novelGrid{gap:10px}html[data-compact-cards="tru
 .readerPage[data-reader-theme="imperial"] ::selection{background:#7653a6;color:#fff}
 .readerPage[data-reader-theme="cosmic"] ::selection{background:#286b83;color:#fff}
 @media(prefers-reduced-motion:reduce){.readerPage,.readerPage *{scroll-behavior:auto!important;transition-duration:0.01ms!important;animation-duration:0.01ms!important;animation-iteration-count:1!important}}
+
+
+/* Imperial Discover: concise, scan-friendly synopsis preview on catalogue cards. */
+.catalogSynopsis{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:9px 0 0;color:var(--muted,#8b879b);font-size:12px;line-height:1.55;overflow-wrap:anywhere}
