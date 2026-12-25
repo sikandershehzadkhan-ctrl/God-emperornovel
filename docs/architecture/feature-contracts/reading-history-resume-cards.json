@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "contractId": "reading-history-resume-cards",
+  "status": "proposed",
+  "owner": "reader-experience",
+  "decision": "Reading History entries provide a clear, direct action to resume the exact last-read chapter.",
+  "scope": [
+    "public/app.js",
+    "package.json",
+    "scripts/test-reading-history-ui.mjs",
+    "public/app-17.24.0.js"
+  ],
+  "invariants": [
+    "Use only the authenticated user's existing /api/history response; do not add cross-user or public reading-history access.",
+    "Preserve the existing server-side authentication, novel publication and rights eligibility checks.",
+    "Resume links target the saved novel ID and chapter number returned by the history API.",
+    "Escape all user- or publisher-controlled display text before inserting it into HTML.",
+    "Do not change reading progress persistence, chapter unlocks, payments, database schema or deployment configuration."
+  ],
+  "acceptance": [
+    "Each history entry shows the novel cover, title, author and last reached chapter.",
+    "Each history entry exposes a direct Continue reading link to its saved chapter.",
+    "When updated_at is available, show a safely escaped last-read timestamp.",
+    "Keep the empty-history and sign-in/error states.",
+    "Run focused source regression assertions as part of the standard build."
+  ],
+  "releaseBoundary": "Reader-interface-only improvement; production release remains behind existing validation and manual deployment gates."
+}
