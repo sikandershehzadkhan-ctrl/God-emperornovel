@@ -67,7 +67,7 @@ assert.ok(source.includes('encodeURIComponent(String(author.author||\'\'))'),'Au
 assert.ok(source.includes('id="homeNewTitle"'),'Homepage must include new arrivals');
 assert.ok(source.includes("apiWithTimeout('/api/novels?sort=newest&limit=6',{},10000)"),'New arrivals must use the published catalog newest sort');
 assert.ok(source.includes('id="homeRankingsTitle"'),'Homepage must include a top stories ranking preview');
-assert.ok(source.includes("Array.isArray(leaderData.novels)?leaderData.novels:[]"),'Ranking preview must use the real novel list from the public leaderboard response');
+assert.ok(source.includes("rankedRows=homepageShelfRows(leaderResult,'novels')"),'Ranking preview must use the real novel list from the independently settled public leaderboard response');
 assert.ok(source.includes("Number.isSafeInteger(Number(novel.id))&&Number(novel.id)>0"),'Ranking links must only use valid numeric novel identifiers');
 assert.ok(source.includes("Number(novel.views||0).toLocaleString()"),'Ranking metrics must come from real leaderboard views');
 assert.ok(source.includes("Number(novel.unlocks||0).toLocaleString()"),'Ranking preview must expose the actual unlock count used as its primary ranking signal');
