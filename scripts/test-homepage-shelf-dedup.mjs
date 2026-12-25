@@ -8,6 +8,17 @@ assert.equal(source,served,'Editable app source and served runtime must remain i
 const match=source.match(/function uniqueLatestStories\(trendingRows,latestRows\)\s*\{[\s\S]*?\}/);
 assert.ok(match,'Homepage shelf de-duplication helper must exist');
 const uniqueLatestStories=vm.runInNewContext(match[0]+'; uniqueLatestStories');
+const shelfRowsMatch=source.match(/function homepageShelfRows\(result,key\)\s*\{[\s\S]*?\}/);
+assert.ok(shelfRowsMatch,'Homepage discovery response helper must exist');
+const homepageShelfRows=vm.runInNewContext(shelfRowsMatch[0]+'; homepageShelfRows');
+assert.deepEqual(Array.from(homepageShelfRows({status:'fulfilled',value:{results:[{id:7}]}},'results'),row=>row.id),[7],'A successful shelf response must retain its own rows');
+assert.equal(homepageShelfRows({status:'rejected',reason:new Error('catalog unavailable')},'results'),null,'A failed shelf response must be isolated as unavailable');
+assert.equal(homepageShelfRows({status:'fulfilled',value:{authors:[]}},'results'),null,'An invalid response shape must not be mistaken for an empty catalog');
+assert.ok(source.includes('Promise.allSettled(['),'Homepage discovery requests must settle independently instead of failing as one Promise.all group');
+assert.ok(source.includes("featuredRows===null?unavailable"),'A featured-shelf failure must render its own fallback');
+assert.ok(source.includes("newRows===null?unavailable"),'A new-releases failure must render its own fallback');
+assert.ok(source.includes("authorRows===null?unavailable"),'A leaderboard failure must render a local author fallback');
+assert.ok(source.includes("rankedRows===null?unavailable"),'A leaderboard failure must render a local rankings fallback');
 const trending=[{id:1,title:'Trending story'},{id:'2',title:'Second trending'}];
 const latest=[{id:1,title:'Duplicate'},{id:3,title:'Fresh update'},{id:'2',title:'Second duplicate'},{id:4,title:'Another update'}];
 assert.deepEqual(Array.from(uniqueLatestStories(trending,latest),x=>x.id),[3,4],'Latest shelf must exclude trending IDs while preserving order');
@@ -56,7 +67,7 @@ assert.ok(source.includes('encodeURIComponent(String(author.author||\'\'))'),'Au
 assert.ok(source.includes('id="homeNewTitle"'),'Homepage must include new arrivals');
 assert.ok(source.includes("apiWithTimeout('/api/novels?sort=newest&limit=6',{},10000)"),'New arrivals must use the published catalog newest sort');
 assert.ok(source.includes('id="homeRankingsTitle"'),'Homepage must include a top stories ranking preview');
-assert.ok(source.includes("Array.isArray(leaderData.novels)?leaderData.novels:[]"),'Ranking preview must use the real novel list from the public leaderboard response');
+assert.ok(source.includes("rankedRows=homepageShelfRows(leaderResult,'novels')"),'Ranking preview must use the real novel list from the independently settled public leaderboard response');
 assert.ok(source.includes("Number.isSafeInteger(Number(novel.id))&&Number(novel.id)>0"),'Ranking links must only use valid numeric novel identifiers');
 assert.ok(source.includes("Number(novel.views||0).toLocaleString()"),'Ranking metrics must come from real leaderboard views');
 assert.ok(source.includes("Number(novel.unlocks||0).toLocaleString()"),'Ranking preview must expose the actual unlock count used as its primary ranking signal');
