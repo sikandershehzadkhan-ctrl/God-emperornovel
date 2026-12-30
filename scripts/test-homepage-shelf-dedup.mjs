@@ -18,7 +18,7 @@ assert.ok(source.includes('Promise.allSettled(['),'Homepage discovery requests m
 assert.ok(source.includes("featuredRows===null?unavailable"),'A featured-shelf failure must render its own fallback');
 assert.ok(source.includes("newRows===null?unavailable"),'A new-releases failure must render its own fallback');
 assert.ok(source.includes("authorRows===null?unavailable"),'A leaderboard failure must render a local author fallback');
-assert.ok(source.includes("rankedRows===null?unavailable"),'A leaderboard failure must render a local rankings fallback');
+assert.ok(source.includes("rows===null?unavailable"),'A leaderboard failure must render a local rankings fallback');
 const trending=[{id:1,title:'Trending story'},{id:'2',title:'Second trending'}];
 const latest=[{id:1,title:'Duplicate'},{id:3,title:'Fresh update'},{id:'2',title:'Second duplicate'},{id:4,title:'Another update'}];
 assert.deepEqual(Array.from(uniqueLatestStories(trending,latest),x=>x.id),[3,4],'Latest shelf must exclude trending IDs while preserving order');
@@ -71,7 +71,7 @@ assert.ok(source.includes("rankedRows=homepageShelfRows(leaderResult,'novels')")
 assert.ok(source.includes("Number.isSafeInteger(Number(novel.id))&&Number(novel.id)>0"),'Ranking links must only use valid numeric novel identifiers');
 assert.ok(source.includes("Number(novel.views||0).toLocaleString()"),'Ranking metrics must come from real leaderboard views');
 assert.ok(source.includes("Number(novel.unlocks||0).toLocaleString()"),'Ranking preview must expose the actual unlock count used as its primary ranking signal');
-assert.ok(source.includes("Ordered by real chapter unlock activity, then views and ratings."),'Ranking explanation must disclose the actual ranking order');
+assert.ok(source.includes("Choose a period. Rankings use real chapter unlocks, then views and ratings."),'Ranking explanation must disclose the actual ranking order and selectable periods');
 assert.ok(source.includes("href=\"/leaderboard\""),'Ranking preview must link to the full leaderboard');
 assert.ok(genreStyles.includes(".homeRankingRow{display:grid;grid-template-columns:42px minmax(0,1fr) 78px 78px 18px"),'Ranking preview must use a structured desktop row');
 assert.ok(genreStyles.includes("@media(max-width:520px){.homeRankingRow{grid-template-columns:36px minmax(0,1fr) 58px 58px 12px;"),'Ranking preview must fit narrow phone screens');
@@ -103,5 +103,22 @@ assert.ok(backend.includes('return json(rows.map(x=>({...toPublicNovel(x),reason
 assert.ok(backend.includes("return json(fallback.map((x,i)=>({...toPublicNovel(x),reason:'Popular with Imperial readers',score:100-i})))"),'Personal recommendations must return normalized eligible fallback rows when curated picks are empty');
 assert.ok(backend.includes('AND n.id NOT IN(SELECT novel_id FROM follows WHERE user_id=?) AND n.id NOT IN(SELECT novel_id FROM history WHERE user_id=?)'),'Curated and fallback recommendations must exclude novels the reader already follows or has in reading history');
 assert.ok(backend.includes('.bind(u.id,u.id,u.id).all()).results'),'Curated recommendation exclusions must be scoped to the authenticated reader');
+
+
+assert.ok(source.includes('data-period="weekly"')&&source.includes('data-period="monthly"')&&source.includes('data-period="all"'),'Homepage ranking preview must offer weekly, monthly and all-time periods');
+assert.ok(source.includes('aria-pressed="true"'),'The default all-time ranking period must be exposed to assistive technology');
+assert.ok(source.includes("apiWithTimeout('/api/leaderboard?period='+period,{},10000)"),'Changing the ranking period must fetch fresh results from the existing leaderboard API');
+assert.ok(source.includes("control.setAttribute('aria-pressed',String(control===button))"),'Ranking period controls must expose the selected state accessibly');
+assert.ok(source.includes("rankings.setAttribute('aria-busy','true')"),'Ranking updates must expose their loading state');
+assert.ok(source.includes("renderHomeRankings({status:'rejected',reason:error})"),'A failed period refresh must render a local unavailable state');
+assert.ok(source.includes('All-time author activity across published, rights-cleared stories.'),'The author shelf must disclose that its aggregate remains all-time');
+const rankingApi=backend.slice(backend.indexOf('if(p==="/api/leaderboard"'),backend.indexOf('if(p==="/api/tier-list"'));
+assert.ok(rankingApi.includes("period==='weekly'?7:period==='monthly'?30:0"),'Leaderboard API must map controls to 7-day, 30-day and all-time windows');
+assert.ok(rankingApi.includes('unlocked_at>=datetime'),'Time-bounded novel rankings must use actual unlock timestamps');
+
+
+assert.ok(source.includes("Array.from(document.querySelectorAll('.homeRankPeriod'))"),'All ranking period controls must be selected for coordinated state updates');
+assert.ok(source.includes('control.disabled=true'),'Ranking period controls must prevent overlapping requests');
+assert.ok(source.includes('control.disabled=false'),'Ranking period controls must be re-enabled after a request');
 
 console.log('Homepage regression passed: shelf de-duplication, genre navigation, responsive breakpoints, and served bundle parity.');
