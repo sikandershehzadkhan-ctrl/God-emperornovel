@@ -52,6 +52,31 @@ assert.ok(workflow.includes('Sitemap: $base/sitemap.xml') && workflow.includes("
 assert.ok(workflow.includes('"$base/omniportal"') && workflow.includes('private_path in /admin /account /library /author /login /register'), "Production static sitemap verification must exclude OmniPortal and private account surfaces.");
 
 
+
+const provenanceGate = workflow.indexOf("Require reviewed production schema provenance before any D1 mutation");
+const firstMutation = workflow.indexOf("Apply and verify additive D1 migrations before Worker deployment");
+const workerPublish = workflow.indexOf("Deploy Worker and static assets");
+assert.ok(provenanceGate >= 0 && provenanceGate < firstMutation && provenanceGate < workerPublish,
+  "Reviewed production schema provenance gate must run before every D1 migration and Worker publication.");
+assert.ok(workflow.includes("IMPERIAL_PRODUCTION_SCHEMA_RELEASE_APPROVED") && workflow.includes('!= "true"'),
+  "Production release must require an explicit reviewed schema approval variable.");
+assert.ok(workflow.includes("IMPERIAL_PRODUCTION_SCHEMA_EVIDENCE_SHA256") && workflow.includes("^[a-fA-F0-9]{64}$"),
+  "Production release must require a valid SHA-256 digest for the reviewed evidence bundle.");
+assert.ok(workflow.includes('sha256sum "$evidence_file"') && workflow.includes('!= "$PRODUCTION_SCHEMA_EVIDENCE_SHA256"'),
+  "Production release must compare the configured digest to the exact committed evidence file.");
+assert.ok(workflow.includes('docs/operations/production-schema-release-attestation.json') && workflow.includes('evidence_status" != "approved"'),
+  "Production release must require a committed, explicitly approved schema evidence artifact.");
+assert.ok(workflow.includes("d.releaseApproval") && workflow.includes("approvedBy") && workflow.includes("approvedAt") && workflow.includes("reviewReference"),
+  "Production release must require a traceable approval record with approver, timestamp, and review reference.");
+assert.ok(workflow.includes('d.database==="god-emperornovel-db"') && workflow.includes("audit-production-d1.yml") && workflow.includes('a.mode==="read-only"') && workflow.includes("a.runId") && workflow.includes("a.jobId"),
+  "Production release must bind its attestation to the target D1 database and a traceable read-only audit run.");
+assert.ok(workflow.includes("d.blockers.length!==0") && workflow.includes("releaseChecks") &&
+  ["migrationProvenance","checksumReconciliation","mediaAssetsSchema","productionShapedMigrationRehearsal","backupRestoreRehearsal"].every(k=>workflow.includes(k)),
+  "Production release must fail closed until every provenance, checksum, schema, migration rehearsal and restore rehearsal check is verified and no blockers remain.");
+assert.ok(workflow.includes("name='d1_migrations'") && workflow.includes("migration_ledger_rows") && workflow.includes("name='media_assets'"),
+  "Production release must fail closed when the migration ledger or audited media_assets table is absent.");
+assert.ok(workflow.includes("Do not fabricate migration history."), "Missing migration provenance must never be repaired by fabricating history.");
+
 const auditWorkflow = fs.readFileSync(".github/workflows/audit-production-d1.yml", "utf8");
 assert.ok(auditWorkflow.includes("workflow_dispatch:"), "Production D1 audit must be manually dispatched.");
 assert.ok(!/^\s*push:/m.test(auditWorkflow) && !/^\s*pull_request:/m.test(auditWorkflow) && !/^\s*schedule:/m.test(auditWorkflow),
