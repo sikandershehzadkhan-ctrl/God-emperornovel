@@ -42,7 +42,8 @@
 - [ ] **Step 1: Write the failing test** asserting both selector IDs and labels, three font options, three paragraph-spacing options, both storage keys, default fallbacks, reader-scoped CSS variables, and inclusion in the build script.
 - [ ] **Step 2: Run `node scripts/test-reader-typography-settings.mjs`** and confirm it fails because the controls and preference logic do not exist.
 - [ ] **Step 3: Add the test to the `build` script** in `package.json`.
-- [ ] **Step 4: Run the test again** and confirm it still fails for the missing reader implementation.
+- [ ] **Step 4: Register `docs/superpowers/` in the ownership registry** and add ADR-0048 because the registry itself is a decision-required shared surface.
+- [ ] **Step 5: Run the test again** and confirm it still fails for the missing reader implementation.
 
 ### Task 2: Implement reader-scoped font and paragraph controls
 
@@ -50,6 +51,8 @@
 - Modify: `public/app.js`
 - Modify: `public/app-17.24.0.js`
 - Modify: `public/reader-comfort.css`
+- Modify: `docs/architecture/SHARED-SURFACE-OWNERSHIP.json`
+- Create: `docs/architecture/decisions/ADR-0048-reader-typography-preferences.md`
 - Test: `scripts/test-reader-typography-settings.mjs`
 
 **Interfaces:**
