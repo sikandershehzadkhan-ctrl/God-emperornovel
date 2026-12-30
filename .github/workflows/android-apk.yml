@@ -1,6 +1,13 @@
 name: Build Imperial Novel Android APK
 
 on:
+  push:
+    branches:
+      - 'build/**'
+    paths:
+      - '.github/workflows/android-apk.yml'
+      - 'capacitor.config.json'
+      - 'public/**'
   workflow_dispatch:
   workflow_call:
 
