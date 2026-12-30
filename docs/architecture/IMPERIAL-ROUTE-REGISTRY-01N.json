@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "name": "Imperial Novel route registry",
   "sourceBranch": "main",
-  "sourceCommit": "fc927689766803a8fb9753fb7d002171b1d84d95",
-  "auditDate": "2026-11-20",
+  "sourceCommit": "a265bd7c9708bb6d076c5cd71d95ee0590a4f6b0",
+  "auditDate": "2026-12-05",
   "scope": "Source-audited route inventory with one runtime registry driving Worker page-shell dispatch, canonical aliases, noindex policy, and static sitemap paths. The registry also records initial source-backed access, locale/RTL, and navigation policies. It does not certify every API method/object-ownership rule, mixed-language per-chapter locale behavior, live HTTP/browser behavior, or global rights-gated product switches.",
   "routes": [
     {
