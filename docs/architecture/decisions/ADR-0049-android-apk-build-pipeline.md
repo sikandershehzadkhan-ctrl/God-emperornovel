@@ -10,12 +10,15 @@ Imperial Novel is a Cloudflare-hosted web application. An Android package is use
 
 ## Decision
 
-Use Capacitor 7 to package the existing hosted web experience in an Android application with application ID `com.imperialnovel.app`. Build a debug APK in GitHub Actions using Node.js 22, Java 21, and explicitly selected Android SDK platform packages. Keep the initial build online-connected and retain the APK as a short-lived CI artifact.
+Use Capacitor 7 to package the existing hosted web experience in an Android application with application ID com.imperialnovel.app. Build a debug APK in GitHub Actions using Node.js 22, Java 21, and explicitly selected Android SDK platform packages. Keep the initial build online-connected and retain the APK as a short-lived CI artifact.
+
+Include the Capacitor Splash Screen plugin in the generated Android project. Configure an obsidian launch background, no spinner, and automatic dismissal after approximately one second. This provides native launch polish without changing the hosted website.
 
 ## Boundaries
 
 - This is a debug/testing APK, not a Play Store release.
 - The application depends on the live website and network connectivity.
+- The launch screen is native; the rest of the experience is the hosted website.
 - Native offline chapter storage, background downloads, push notifications, and native account integrations are not included in this initial wrapper.
 - Do not add production Worker, D1, secrets, or signing-key changes as part of this pipeline.
 - Release signing and store publication require a separate reviewed decision and explicit release credentials.
