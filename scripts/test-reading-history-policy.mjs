@@ -33,7 +33,7 @@ const routeStart = worker.indexOf('if(p==="/api/history"&&m==="POST")');
 assert.notEqual(routeStart, -1, "authenticated reading-history POST route must exist");
 const route = worker.slice(routeStart, routeStart + 1800);
 assert.ok(route.includes("need(u)"), "history writes must require an authenticated session");
-assert.ok(route.includes("validateReadingHistoryInput(b)"), "history writes must validate identifiers");
+assert.ok(route.includes("validateReadingProgressInput(b)"), "history writes must validate identifiers and optional progress");
 assert.ok(route.includes("novel_id=? AND chapter_number=? AND publication_status='published'"), "chapter must be published and belong to the supplied novel");
 assert.ok(route.includes("bind(u.id,input.novelId,input.chapterNumber)"), "history owner must come from the authenticated session");
 console.log("Reading-history input and ownership tests passed.");
