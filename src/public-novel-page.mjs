@@ -31,7 +31,6 @@ export function renderPublicNovelPage(novel, chapters = [], origin = '') {
   const status = escapeHtml(novel.status || 'ongoing');
   const kind = escapeHtml(novel.kind || 'novel');
   const language = escapeHtml(novel.language || '');
-  const base = String(origin || '').replace(/\/$/, '');
   return `<article class="publicNovelServerRendered" data-public-novel-id="${id}">
     <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/catalog">Discover novels</a> / <span>${title}</span></nav>
     <header class="publicNovelHeader">${coverMarkup}<div><p>${kind} · ${status}${language ? ` · ${language}` : ''}</p>
@@ -43,6 +42,5 @@ export function renderPublicNovelPage(novel, chapters = [], origin = '') {
       ${chapterLinks ? `<ol>${chapterLinks}</ol>` : '<p>No chapters have been published yet.</p>'}
     </section>
     <footer><a href="/catalog">Explore more stories</a></footer>
-    ${base ? `<link rel="canonical" href="${escapeHtml(base)}/novel/${id}">` : ''}
   </article>`;
 }
