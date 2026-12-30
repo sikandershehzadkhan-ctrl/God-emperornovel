@@ -55,7 +55,7 @@
 - Modify: `scripts/test-reading-progress-sync.mjs`
 
 **Interfaces:**
-- `POST /api/history/progress` with `{novel_id, chapter_number, progress_percent}`.
+- Extend `POST /api/history` with optional `progress_percent`; keep the existing endpoint and API authorization inventory unchanged.
 - `GET /api/history` returns `progress_percent` and `progress_chapter_id`.
 - Progress writes atomically upsert the history summary and the latest progress row.
 
