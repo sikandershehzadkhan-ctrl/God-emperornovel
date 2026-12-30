@@ -467,6 +467,28 @@
       "invokes": [],
       "runtimeContracts": [],
       "sharedSurfacePolicy": "Keep specifications and plans scoped to approved product work; implementation status must distinguish planned, committed, validated and deployed work."
+    },
+    {
+      "id": "android-app-packaging",
+      "paths": [
+        "capacitor.config.json"
+      ],
+      "requiresAdr": true,
+      "accountableRole": "Android application packaging owner",
+      "changeOwner": "Imperial Novel Android build maintainer",
+      "integrationOwner": "Platform release owner",
+      "pathClass": "android-app-configuration",
+      "allowedContents": [
+        "Capacitor application identity and secure production web origin configuration"
+      ],
+      "dependencyDirection": "The Android wrapper loads the published Imperial Novel web application over HTTPS; the Android package does not own or bypass backend services.",
+      "allowedDependencies": [],
+      "invokes": [],
+      "runtimeContracts": [
+        "frontend-runtime-and-assets",
+        "cloudflare-runtime"
+      ],
+      "sharedSurfacePolicy": "APK builds are separate from Worker deployment. Keep the production origin HTTPS-only, do not embed credentials, and verify Android artifacts before release."
     }
   ],
   "sharedSurfaceRule": "Every changed path must match exactly one owner. Paths whose owner requiresAdr=true require an ADR under docs/architecture/decisions/ or a feature contract under docs/architecture/feature-contracts/ in the same PR. Every tracked path is also checked for exactly one owner so unregistered baseline files cannot hide until changed.",
