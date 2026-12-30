@@ -174,7 +174,8 @@
       "id": "build-toolchain",
       "paths": [
         "package.json",
-        "package-lock.json"
+        "package-lock.json",
+        "capacitor.config.json"
       ],
       "requiresAdr": true,
       "accountableRole": "Build and release engineering owner",
@@ -286,7 +287,8 @@
         "docs/AUTHOR_STUDIO_EDITOR_PILOT.md",
         "docs/AUTHOR_STUDIO_EDITOR_SPIKE.md",
         "docs/RELEASE-17.24.0-AUTHOR-STUDIO-RICH-TEXT.md",
-        "docs/D1-BACKUP-AND-RECOVERY-RUNBOOK.md"
+        "docs/D1-BACKUP-AND-RECOVERY-RUNBOOK.md",
+        "docs/android/"
       ],
       "requiresAdr": false,
       "accountableRole": "Documentation owner",
@@ -373,7 +375,8 @@
     {
       "id": "frontend-runtime-and-assets",
       "paths": [
-        "public/"
+        "public/",
+        "www/"
       ],
       "requiresAdr": true,
       "accountableRole": "Frontend platform owner",

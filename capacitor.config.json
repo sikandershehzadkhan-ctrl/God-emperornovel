@@ -1,0 +1,19 @@
+{
+  "appId": "com.imperialnovel.app",
+  "appName": "Imperial Novel",
+  "webDir": "www",
+  "server": {
+    "url": "https://god-emperornovel.sikandershehzadkhan.workers.dev",
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1000,
+      "launchAutoHide": true,
+      "backgroundColor": "#080A12",
+      "showSpinner": false,
+      "splashFullScreen": true,
+      "splashImmersive": false
+    }
+  }
+}
