@@ -18,7 +18,7 @@ assert.ok(source.includes('Promise.allSettled(['),'Homepage discovery requests m
 assert.ok(source.includes("featuredRows===null?unavailable"),'A featured-shelf failure must render its own fallback');
 assert.ok(source.includes("newRows===null?unavailable"),'A new-releases failure must render its own fallback');
 assert.ok(source.includes("authorRows===null?unavailable"),'A leaderboard failure must render a local author fallback');
-assert.ok(source.includes("rankedRows===null?unavailable"),'A leaderboard failure must render a local rankings fallback');
+assert.ok(source.includes("rows===null?unavailable"),'A leaderboard failure must render a local rankings fallback');
 const trending=[{id:1,title:'Trending story'},{id:'2',title:'Second trending'}];
 const latest=[{id:1,title:'Duplicate'},{id:3,title:'Fresh update'},{id:'2',title:'Second duplicate'},{id:4,title:'Another update'}];
 assert.deepEqual(Array.from(uniqueLatestStories(trending,latest),x=>x.id),[3,4],'Latest shelf must exclude trending IDs while preserving order');
