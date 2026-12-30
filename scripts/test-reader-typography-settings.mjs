@@ -1,0 +1,36 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const [app, served, css, pkg] = await Promise.all([
+  readFile(new URL("../public/app.js", import.meta.url), "utf8"),
+  readFile(new URL("../public/app-17.24.0.js", import.meta.url), "utf8"),
+  readFile(new URL("../public/reader-comfort.css", import.meta.url), "utf8"),
+  readFile(new URL("../package.json", import.meta.url), "utf8").then(JSON.parse)
+]);
+
+assert.equal(app, served, "served reader bundle must match the canonical app source");
+const start = app.indexOf("async function reader(){");
+assert.notEqual(start, -1, "chapter reader renderer must exist");
+const end = app.indexOf("\nasync function authPage(", start);
+assert.notEqual(end, -1, "chapter reader renderer must have a clear boundary");
+const reader = app.slice(start, end);
+
+assert.ok(reader.includes('id="readerFontSelect"'), "reader settings must expose a font-family selector");
+assert.ok(reader.includes('id="readerParagraphSpacingSelect"'), "reader settings must expose paragraph spacing");
+for (const label of ["Literary Serif", "Classic Serif", "Clean Sans"]) {
+  assert.ok(reader.includes(label), "font selector must include " + label);
+}
+for (const label of ["Compact", "Comfortable", "Spacious"]) {
+  assert.ok(reader.includes(label), "paragraph spacing selector must include " + label);
+}
+assert.ok(reader.includes("imperial_reader_font_family"), "font preference must persist locally");
+assert.ok(reader.includes("imperial_reader_paragraph_spacing"), "paragraph spacing must persist locally");
+assert.ok(reader.includes("fontFamilyMap"), "font values must be selected from a fixed allowlist");
+assert.ok(reader.includes("paragraphSpacingMap"), "spacing values must be selected from a fixed allowlist");
+assert.ok(reader.includes("--reader-font-family"), "font choice must be applied through a reader content CSS variable");
+assert.ok(reader.includes("--reader-paragraph-gap"), "paragraph spacing must be applied through a reader content CSS variable");
+assert.ok(css.includes(".readerPage #readerContent"), "font styling must be scoped to the chapter reader");
+assert.ok(css.includes(".readerPage #readerContent p + p"), "paragraph spacing must be scoped to consecutive reader paragraphs");
+assert.ok(css.includes("Noto Naskh Arabic"), "font stacks must include an Arabic-script system fallback");
+assert.ok(pkg.scripts.build.includes("test-reader-typography-settings.mjs"), "typography regression test must run in the standard build");
+console.log("Reader typography settings contract tests passed.");
