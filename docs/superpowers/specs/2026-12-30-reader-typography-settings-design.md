@@ -12,6 +12,7 @@ Improve the chapter-reading experience by letting readers choose a comfortable t
 
 - Add a font-family selector to the existing chapter settings drawer.
 - Add a paragraph-spacing selector to the same drawer.
+- Render legacy plain-text chapter bodies as escaped paragraph elements, preserving single line breaks, so paragraph spacing works for both legacy and structured rich-text chapters.
 - Persist both preferences locally using stable, reader-specific keys.
 - Apply preferences only inside `.readerPage #readerContent`.
 - Support multilingual fallback stacks, including Arabic-script system fonts where installed.
@@ -57,6 +58,7 @@ Improve the chapter-reading experience by letting readers choose a comfortable t
 3. Selecting paragraph spacing changes spacing between chapter paragraphs.
 4. Preferences survive reloads on the same browser.
 5. Invalid or unknown stored values fall back safely to defaults.
-6. Website navigation, homepage, novel pages and author tools are unaffected.
-7. Source and served browser bundles remain byte-for-byte identical.
-8. The new regression test is included in `npm run build`.
+6. Legacy plain-text chapters and structured rich-text chapters both respond to paragraph-spacing preferences; untrusted plain text remains HTML-escaped.
+7. Website navigation, homepage, novel pages and author tools are unaffected.
+8. Source and served browser bundles remain byte-for-byte identical.
+9. The new regression test is included in `npm run build`.
