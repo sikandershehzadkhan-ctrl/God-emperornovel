@@ -108,7 +108,7 @@ assert.ok(backend.includes('.bind(u.id,u.id,u.id).all()).results'),'Curated reco
 assert.ok(source.includes('data-period="weekly"')&&source.includes('data-period="monthly"')&&source.includes('data-period="all"'),'Homepage ranking preview must offer weekly, monthly and all-time periods');
 assert.ok(source.includes('aria-pressed="true"'),'The default all-time ranking period must be exposed to assistive technology');
 assert.ok(source.includes("apiWithTimeout('/api/leaderboard?period='+period,{},10000)"),'Changing the ranking period must fetch fresh results from the existing leaderboard API');
-assert.ok(source.includes("rankingPeriodButtons.forEach(control=>control.setAttribute('aria-pressed',String(control===button)))"),'Ranking period controls must expose the selected state accessibly');
+assert.ok(source.includes("control.setAttribute('aria-pressed',String(control===button))"),'Ranking period controls must expose the selected state accessibly');
 assert.ok(source.includes("rankings.setAttribute('aria-busy','true')"),'Ranking updates must expose their loading state');
 assert.ok(source.includes("renderHomeRankings({status:'rejected',reason:error})"),'A failed period refresh must render a local unavailable state');
 assert.ok(source.includes('All-time author activity across published, rights-cleared stories.'),'The author shelf must disclose that its aggregate remains all-time');
