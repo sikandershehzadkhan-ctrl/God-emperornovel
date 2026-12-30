@@ -55,6 +55,7 @@ assert.ok(historyRoute.includes("reading_progress"), "history must expose saved 
 assert.ok(migration.includes("CREATE TABLE IF NOT EXISTS reading_progress"), "forward migration must create the progress table idempotently");
 assert.ok(migration.includes("progress_percent BETWEEN 0 AND 100"), "database must enforce percentage bounds");
 assert.ok(migration.includes("PRIMARY KEY (user_id, novel_id)"), "only the latest position per user and novel is retained");
+assert.ok(migration.includes("FOREIGN KEY (user_id)") && migration.includes("FOREIGN KEY (novel_id)") && migration.includes("FOREIGN KEY (chapter_id)"), "progress rows must be owned by a real user, novel and chapter");
 
 assert.equal(app, served, "canonical and served reader bundles must remain byte-identical");
 const readerStart = app.indexOf("async function reader(){");
@@ -64,6 +65,9 @@ assert.notEqual(readerEnd, -1);
 const reader = app.slice(readerStart, readerEnd);
 assert.ok(reader.includes("api('/api/history')"), "signed-in readers must load server progress");
 assert.ok(reader.includes("progress_percent"), "server percentage must restore the matching chapter");
+assert.ok(reader.includes("Number(row.progress_chapter_id)===Number(ch.id)"), "server position must be selected only for the exact saved chapter");
+assert.ok(reader.includes(":localChapterPct"), "guests and chapters without a matching server position must retain local progress");
+assert.ok(reader.includes("if(me.user){lastProgressPayload="), "only signed-in readers may queue server progress writes");
 assert.ok(reader.includes("setTimeout("), "server progress writes must be debounced");
 assert.ok(reader.includes("keepalive:true"), "page exit must attempt a final progress write");
 assert.ok(reader.includes("localStorage.setItem('readerProgress:'"), "local progress must remain immediate for guests and offline use");
