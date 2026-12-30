@@ -33,8 +33,8 @@ const [worker, app, served, migration, deploy] = await Promise.all([
   readFile(new URL("../.github/workflows/deploy.yml", import.meta.url), "utf8")
 ]);
 
-assert.ok(worker.includes('if(p==="/api/history/progress"&&m==="POST")'), "authenticated progress write route must exist");
-const progressStart = worker.indexOf('if(p==="/api/history/progress"&&m==="POST")');
+assert.ok(worker.includes('if(p==="/api/history"&&m==="POST")'), "authenticated history write route must exist");
+const progressStart = worker.indexOf('if(p==="/api/history"&&m==="POST")');
 const progressRoute = worker.slice(progressStart, progressStart + 2600);
 assert.ok(progressRoute.includes("need(u)"), "progress writes must require an authenticated session");
 assert.ok(progressRoute.includes("validateReadingProgressInput(b)"), "progress payload must be validated");
@@ -43,7 +43,7 @@ assert.ok(progressRoute.includes("publication_status='published'"), "progress mu
 assert.ok(progressRoute.includes("rights_status IN ('original','public_domain','licensed','authorized')"), "progress must reject ineligible novel rights");
 assert.ok(progressRoute.includes("chapter_number=? AND publication_status='published'"), "chapter must be published and belong to the supplied novel");
 assert.ok(progressRoute.includes("unlocks"), "locked chapters must require an unlock or administrator access");
-assert.ok(progressRoute.includes("batch("), "history and progress must be written atomically");
+assert.ok(progressRoute.includes("batch("), "history and progress must be written atomically when progress is supplied");
 assert.ok(!progressRoute.includes("content:"), "progress response must never include chapter content");
 
 const historyStart = worker.indexOf('if(p==="/api/history"&&m==="GET")');
