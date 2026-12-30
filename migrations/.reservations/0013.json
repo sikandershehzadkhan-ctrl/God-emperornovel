@@ -1,6 +1,0 @@
-{
-  "version": 1,
-  "number": 13,
-  "pullRequest": 452,
-  "migration": "migrations/0013_reader_progress_sync.sql"
-}
