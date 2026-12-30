@@ -12,7 +12,7 @@ Imperial Novel's chapter reader already supports reader-scoped colour themes, fo
 
 Add reader-only font-family and paragraph-spacing selectors using system font stacks and local preference persistence. The controls apply only to the chapter content element. No external font downloads, new dependencies, database changes or global typography changes are introduced.
 
-The initial font options are Literary Serif, Classic Serif and Clean Sans. The initial paragraph-spacing options are Compact, Comfortable and Spacious. Clean Sans remains the default to preserve the current reader's visual baseline; readers may select a serif stack explicitly.
+The initial font options are Literary Serif, Classic Serif and Clean Sans. Legacy plain-text chapters are rendered into escaped paragraph elements, with blank lines separating paragraphs and single newlines retained as line breaks, so the paragraph-spacing preference applies consistently. The initial paragraph-spacing options are Compact, Comfortable and Spacious. Clean Sans remains the default to preserve the current reader's visual baseline; readers may select a serif stack explicitly.
 
 ## Consequences
 
