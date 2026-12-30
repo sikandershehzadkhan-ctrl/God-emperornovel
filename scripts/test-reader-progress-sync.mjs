@@ -40,7 +40,7 @@ assert.ok(app.includes("setTimeout(persistProgress,1200)"), "scroll progress is 
 assert.ok(app.includes("keepalive:true"), "page exit sends a final best-effort progress update");
 const pkg = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
 assert.ok(pkg.scripts.build.includes("test-reader-progress-sync.mjs"), "sync regression test is part of the standard build");
-const migration = await readFile(new URL("../migrations/0013_reader_progress_sync.sql", import.meta.url), "utf8");
+const migration = await readFile(new URL("../migrations/0051_reader_progress_sync.sql", import.meta.url), "utf8");
 assert.match(migration, /progress_percent INTEGER NOT NULL DEFAULT 0/);
 assert.match(migration, /CHECK\(progress_percent BETWEEN 0 AND 100\)/);
 console.log("Cross-device reader progress sync tests passed.");
