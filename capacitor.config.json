@@ -1,0 +1,13 @@
+{
+  "appId": "com.imperialnovel.reader",
+  "appName": "Imperial Novel",
+  "webDir": "public",
+  "server": {
+    "url": "https://god-emperornovel.sikandershehzadkhan.workers.dev",
+    "cleartext": false,
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
