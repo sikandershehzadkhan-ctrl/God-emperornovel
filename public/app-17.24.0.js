@@ -75,8 +75,13 @@ function renderRichTextChapter(raw){
  const rendered=renderRichTextNode(payload.doc);
  return rendered===null?null:'<div class="richTextChapter">'+rendered+'</div>';
 }
+function renderPlainTextChapter(raw){
+ const source=String(raw||'');
+ if(!source.trim())return '<p>This chapter has no content yet.</p>';
+ return source.trim().split(/\r?\n[ \t]*\r?\n/).map(paragraph=>'<p>'+esc(paragraph).replace(/\r?\n/g,'<br>')+'</p>').join('');
+}
 function renderChapterContent(raw,kind){
- const fallback=esc(raw||'This chapter has no content yet.');
+ const fallback=renderPlainTextChapter(raw);
  if(!COMIC_FORMATS.has(String(kind||'').toLowerCase()))return renderRichTextChapter(raw)??fallback;
  let payload;try{payload=JSON.parse(String(raw||''))}catch{return fallback}
  if(payload?.type!=='imperial_comic_chapter'||payload.version!==1||!Array.isArray(payload.pages)||!payload.pages.length)return fallback;
