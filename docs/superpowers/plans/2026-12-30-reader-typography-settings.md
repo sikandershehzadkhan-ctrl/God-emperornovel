@@ -65,9 +65,10 @@
 - [ ] **Step 1: Add the two selectors** to the existing `readerPrefs` drawer with explicit labels and the specified option IDs.
 - [ ] **Step 2: Add allowlisted preference maps** in `reader()`; use Clean Sans and Comfortable as defaults and reject unknown stored values.
 - [ ] **Step 3: Apply and persist preferences** through `content.style.setProperty`, and update them on selector changes.
-- [ ] **Step 4: Add reader-scoped CSS** for the content font and paragraph spacing, including Arabic-script fallbacks; do not target global page elements.
-- [ ] **Step 5: Copy the canonical `public/app.js` content exactly** into `public/app-17.24.0.js`.
-- [ ] **Step 6: Run the focused test** and confirm it passes.
+- [ ] **Step 4: Convert legacy plain-text chapters into escaped paragraph elements**, splitting on blank lines and preserving single newlines as `<br>` so paragraph spacing works for both legacy and rich-text chapters.
+- [ ] **Step 5: Add reader-scoped CSS** for the content font and paragraph spacing, including Arabic-script fallbacks; do not target global page elements.
+- [ ] **Step 6: Copy the canonical `public/app.js` content exactly** into `public/app-17.24.0.js`.
+- [ ] **Step 7: Run the focused test** and confirm it passes.
 
 ### Task 3: Verify the complete repository contract
 
