@@ -203,7 +203,7 @@ jobs:
           printf '%s\n' "$output"
           readiness="$(printf '%s' "$output" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const m=s.match(/"readiness"\s*:\s*"([^"]+)"/);console.log(m?m[1]:"unknown")})')"
           if [ "$readiness" != "ready" ]; then
-            echo "::error::Required catalog indexes or author application schema are missing after deployment."
+            echo "::error::Required catalog indexes, author application schema or reader progress table are missing after deployment."
             exit 1
           fi
           echo "Verified catalog indexes, author application schema and reader progress table in production D1."
