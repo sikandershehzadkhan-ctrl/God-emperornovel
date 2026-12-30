@@ -5,15 +5,22 @@ website over HTTPS. The website remains the shared application, so reader accoun
 catalogue data and server-backed features continue to use the existing Cloudflare
 backend rather than a separate mobile database.
 
+## Current launch experience
+
+The native launch screen uses a restrained obsidian background (#080A12), hides
+the default spinner, and auto-hides after approximately one second. This is a
+native launch-screen polish pass, not a replacement for the website's own loading
+state. The splash-screen plugin is included in the reproducible CI build.
+
 ## Build a test APK
 
-1. Open **GitHub → Actions → Build Imperial Novel Android APK**.
-2. Select **Run workflow** on branch `main` (or this feature branch while testing).
-3. Wait for the `Build installable debug APK` job to finish.
+1. Open GitHub, then Actions, then Build Imperial Novel Android APK.
+2. Select Run workflow on the feature branch while testing.
+3. Wait for the Build installable debug APK job to finish.
 4. Open the workflow run's Artifacts section and download
-   `imperial-novel-android-debug`.
-5. Install `app-debug.apk` on an Android device. Android may ask you to allow
-   installation from the browser or file manager used to open it.
+   imperial-novel-android-debug.
+5. Extract the ZIP and install app-debug.apk on an Android device. Android may
+   ask you to allow installation from the browser or file manager used to open it.
 
 The debug APK is signed with Android's automatically generated debug key. It is
 for device testing only, not a Play Store release.
