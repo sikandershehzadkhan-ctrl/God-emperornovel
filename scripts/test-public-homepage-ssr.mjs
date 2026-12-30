@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { renderPublicHomepagePage } from '../src/public-novel-page.mjs';
 
 const html = renderPublicHomepagePage({
@@ -8,6 +9,7 @@ const html = renderPublicHomepagePage({
   popular: [{ id: 8, title: 'The Popular Tale', author: 'Reader One', chapter_count: 12, views: 900 }],
   topRated: []
 });
+assert.match(html, /data-public-home-server-rendered="true"/);
 assert.match(html, /Enter a world worth remembering/);
 assert.match(html, /Recently updated/);
 assert.match(html, /Popular stories/);
@@ -22,4 +24,9 @@ assert.match(html, /4 chapters/);
 assert.match(html, /Rating 8.5/);
 assert.match(html, /No eligible published stories in this shelf yet/);
 assert.match(html, /action="\/catalog"/);
-console.log('Public homepage server-rendering tests passed.');
+const app = await readFile(new URL('../public/app.js', import.meta.url), 'utf8');
+assert.match(app, /if\(!root\.querySelector\('\[data-public-home-server-rendered\]'\)\)root\.innerHTML=/,
+  'client boot must not replace server-rendered homepage with the loading fallback');
+assert.match(app, /if\(root\.querySelector\('\[data-public-home-server-rendered\]'\)\)return;/,
+  'homepage hydration must preserve server-rendered discovery markup');
+console.log('Public homepage server-rendering and hydration tests passed.');
