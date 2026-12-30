@@ -38,7 +38,7 @@ Improve the chapter-reading experience by letting readers choose a comfortable t
 - Add three choices: Literary Serif, Classic Serif, and Clean Sans.
 - Use system stacks only; include Arabic-script fallback families before generic fallback.
 - Add three paragraph-spacing choices: Compact, Comfortable, and Spacious.
-- Default to Literary Serif and Comfortable spacing while preserving the existing visual baseline.
+- Default to Clean Sans and Comfortable spacing to preserve the current reader's visual baseline; readers may select either serif stack.
 - Persist under `imperial_reader_font_family` and `imperial_reader_paragraph_spacing`.
 - Validate saved values against explicit allowlists before applying them.
 - Apply typography with CSS custom properties on the reader content element; never mutate global `body` or root typography.
