@@ -446,6 +446,27 @@
         "frontend-runtime-and-assets"
       ],
       "sharedSurfacePolicy": "All user-owned data requires session and object-level ownership checks; rights/publishing gates must be enforced server-side; secrets remain in environment bindings."
+    },
+    {
+      "id": "engineering-process-documents",
+      "paths": [
+        "docs/superpowers/"
+      ],
+      "requiresAdr": false,
+      "accountableRole": "Engineering process owner",
+      "changeOwner": "Repository owner or delegated implementation maintainer",
+      "integrationOwner": "Platform architecture and release owner",
+      "pathClass": "engineering-process-documents",
+      "allowedContents": [
+        "Feature design specifications",
+        "Task-by-task implementation plans",
+        "Execution progress records and review handoffs"
+      ],
+      "dependencyDirection": "Engineering process documents describe implementation work and are not imported by production runtime or build code.",
+      "allowedDependencies": [],
+      "invokes": [],
+      "runtimeContracts": [],
+      "sharedSurfacePolicy": "Keep specifications and plans scoped to approved product work; implementation status must distinguish planned, committed, validated and deployed work."
     }
   ],
   "sharedSurfaceRule": "Every changed path must match exactly one owner. Paths whose owner requiresAdr=true require an ADR under docs/architecture/decisions/ or a feature contract under docs/architecture/feature-contracts/ in the same PR. Every tracked path is also checked for exactly one owner so unregistered baseline files cannot hide until changed.",

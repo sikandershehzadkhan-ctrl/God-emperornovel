@@ -94,3 +94,9 @@ html body .readerPage[data-reader-theme] .readerChapterItem{color:var(--read-tex
 html body .readerPage[data-reader-theme] .readerChapterItem.current{background:color-mix(in srgb,var(--read-accent) 14%,var(--read-surface))!important;color:var(--read-heading)!important;border-color:var(--read-accent)!important}
 html body .readerPage[data-reader-theme] .readerProgress{background:var(--read-line)!important}
 html body .readerPage[data-reader-theme] .readerProgress span{background:var(--read-accent)!important}
+
+
+/* Reader typography preferences apply only to unlocked chapter content. */
+.readerPage #readerContent.readerTextContent{font-family:var(--reader-font-family,inherit)}
+.readerPage #readerContent.readerTextContent p{margin-block:0}
+.readerPage #readerContent.readerTextContent p+p{margin-block-start:var(--reader-paragraph-gap,0.85em)}
