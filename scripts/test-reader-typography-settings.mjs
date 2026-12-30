@@ -25,12 +25,14 @@ for (const label of ["Compact", "Comfortable", "Spacious"]) {
 }
 assert.ok(reader.includes("imperial_reader_font_family"), "font preference must persist locally");
 assert.ok(reader.includes("imperial_reader_paragraph_spacing"), "paragraph spacing must persist locally");
+assert.ok(reader.includes('if(d.unlocked)content.classList.add("readerTextContent")'), "typography styles must not affect locked-chapter UI");
+assert.ok(reader.includes('fontSelect.value=readReaderPreference("imperial_reader_font_family",fontFamilyMap,"clean-sans")'), "Clean Sans must preserve the current reader baseline by default");
 assert.ok(reader.includes("fontFamilyMap"), "font values must be selected from a fixed allowlist");
 assert.ok(reader.includes("paragraphSpacingMap"), "spacing values must be selected from a fixed allowlist");
 assert.ok(reader.includes("--reader-font-family"), "font choice must be applied through a reader content CSS variable");
 assert.ok(reader.includes("--reader-paragraph-gap"), "paragraph spacing must be applied through a reader content CSS variable");
-assert.ok(css.includes(".readerPage #readerContent"), "font styling must be scoped to the chapter reader");
-assert.ok(css.includes(".readerPage #readerContent p + p"), "paragraph spacing must be scoped to consecutive reader paragraphs");
+assert.ok(css.includes(".readerPage #readerContent.readerTextContent"), "font styling must be scoped to the chapter reader");
+assert.ok(css.includes(".readerPage #readerContent.readerTextContent p+p"), "paragraph spacing must be scoped to consecutive reader paragraphs");
 assert.ok(css.includes("Noto Naskh Arabic"), "font stacks must include an Arabic-script system fallback");
 assert.ok(pkg.scripts.build.includes("test-reader-typography-settings.mjs"), "typography regression test must run in the standard build");
 console.log("Reader typography settings contract tests passed.");
