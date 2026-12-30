@@ -4,7 +4,7 @@ import fs from 'node:fs';
 const worker=fs.readFileSync('public/sw.js','utf8');
 const pkg=JSON.parse(fs.readFileSync('package.json','utf8'));
 const offline=fs.readFileSync('public/offline.html','utf8');
-
+assert.ok(worker.includes(`const CACHE='imperial-novel-v${pkg.version}'`),'Service-worker cache key must remain aligned with the current release version');
 assert.match(worker,new RegExp(`const CACHE='imperial-novel-v${pkg.version.replaceAll('.','\\\\.')}'`),'Service-worker cache key must remain aligned with the current release version');
 assert.match(worker,/const CORE=\[[^\]]*'\/offline\.html'/s,'Offline fallback page must be precached during service-worker installation');
 assert.match(worker,/if\(event\.request\.mode==='navigate'\)return \(await caches\.match\('\/offline\.html'\)\)\|\|Response\.error\(\)/,'Failed document navigations must receive the offline page');
