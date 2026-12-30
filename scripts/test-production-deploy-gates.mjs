@@ -17,6 +17,7 @@ assert.ok(workflow.indexOf("Validate Cloudflare bundle without deploying") < wor
 assert.ok(workflow.indexOf("Apply and verify additive D1 migrations before Worker deployment") < workflow.indexOf("Deploy Worker and static assets"), "D1 schema must be ready before the Worker is deployed.");
 assert.ok(workflow.includes("author_applications exists with an incomplete or unrecognized schema"), "Partial author application schemas must fail closed.");
 assert.ok(workflow.includes("reading_progress exists with an incomplete or unrecognized schema"), "Partial reader progress schemas must fail closed before any D1 mutation.");
+assert.ok(workflow.includes("CHECK(progress_percent BETWEEN 0 AND 100)") && workflow.includes("pragma_foreign_key_list"), "Reader progress preflight must verify its percentage constraint and ownership foreign keys.");
 assert.ok(workflow.includes("PASS: migrations 0009-0011 and 0051 are present and verified before Worker deployment."), "Reader progress schema must be verified before Worker publication.");
 
 for (const index of [
