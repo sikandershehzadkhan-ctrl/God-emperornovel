@@ -1,6 +1,8 @@
+const digitString = value => typeof value === "string" && /^[0-9]+$/.test(value.trim());
+
 const positiveSafeInteger = value => {
   if (typeof value === "number") return Number.isSafeInteger(value) && value > 0;
-  if (typeof value !== "string" || !/^\\d+$/.test(value.trim())) return false;
+  if (!digitString(value)) return false;
   const parsed = Number(value);
   return Number.isSafeInteger(parsed) && parsed > 0;
 };
@@ -11,7 +13,7 @@ const optionalPercent = input => {
   if (typeof value === "number") return Number.isSafeInteger(value) && value >= 0 && value <= 100
     ? { ok: true, value }
     : { ok: false };
-  if (typeof value !== "string" || !/^\\d+$/.test(value.trim())) return { ok: false };
+  if (!digitString(value)) return { ok: false };
   const parsed = Number(value);
   return Number.isSafeInteger(parsed) && parsed >= 0 && parsed <= 100
     ? { ok: true, value: parsed }
