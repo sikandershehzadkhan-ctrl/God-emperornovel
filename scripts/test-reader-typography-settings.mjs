@@ -33,6 +33,6 @@ assert.ok(reader.includes("--reader-font-family"), "font choice must be applied 
 assert.ok(reader.includes("--reader-paragraph-gap"), "paragraph spacing must be applied through a reader content CSS variable");
 assert.ok(css.includes(".readerPage #readerContent.readerTextContent"), "font styling must be scoped to the chapter reader");
 assert.ok(css.includes(".readerPage #readerContent.readerTextContent p+p"), "paragraph spacing must be scoped to consecutive reader paragraphs");
-assert.ok(css.includes("Noto Naskh Arabic"), "font stacks must include an Arabic-script system fallback");
+assert.ok(reader.includes("Noto Naskh Arabic"), "font stacks must include an Arabic-script system fallback");
 assert.ok(pkg.scripts.build.includes("test-reader-typography-settings.mjs"), "typography regression test must run in the standard build");
 console.log("Reader typography settings contract tests passed.");
