@@ -153,7 +153,7 @@ jobs:
           echo "Preflight: determine whether reading_progress is absent, complete, or partially initialized."
           progress_output="$(d1_command "SELECT CASE WHEN NOT EXISTS(SELECT 1 FROM sqlite_master WHERE type='table' AND name='reading_progress') THEN 'absent' WHEN (SELECT COUNT(*) FROM pragma_table_info('reading_progress') WHERE name IN ('user_id','novel_id','chapter_id','chapter_number','progress_percent','updated_at'))=6 THEN 'complete' ELSE 'partial' END AS status;")"
           progress_status="$(printf '%s' "$progress_output" | read_status)"
-          printf '%s\\n' "$progress_output"
+          printf '%s\n' "$progress_output"
           if [ "$progress_status" = "partial" ] || [ "$progress_status" = "unknown" ]; then
             echo "::error::reading_progress exists with an incomplete or unrecognized schema. Stop for manual reconciliation; do not attempt an automatic table repair."
             exit 1
