@@ -5,7 +5,8 @@ import { validateReadingProgressInput } from "../src/reading-progress-policy.mjs
 const accepted = [
   [{ novel_id: 1, chapter_number: 1, progress_percent: 0 }, { novelId: 1, chapterNumber: 1, progressPercent: 0 }],
   [{ novel_id: "42", chapter_number: "7", progress_percent: "100" }, { novelId: 42, chapterNumber: 7, progressPercent: 100 }],
-  [{ novel_id: Number.MAX_SAFE_INTEGER, chapter_number: 9, progress_percent: 37 }, { novelId: Number.MAX_SAFE_INTEGER, chapterNumber: 9, progressPercent: 37 }]
+  [{ novel_id: Number.MAX_SAFE_INTEGER, chapter_number: 9, progress_percent: 37 }, { novelId: Number.MAX_SAFE_INTEGER, chapterNumber: 9, progressPercent: 37 }],
+  [{ novel_id: 8, chapter_number: 3 }, { novelId: 8, chapterNumber: 3, progressPercent: null }]
 ];
 for (const [input, expected] of accepted) assert.deepEqual(validateReadingProgressInput(input), { ok: true, ...expected });
 
