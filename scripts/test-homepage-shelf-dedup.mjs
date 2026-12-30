@@ -116,4 +116,9 @@ const rankingApi=backend.slice(backend.indexOf('if(p==="/api/leaderboard"'),back
 assert.ok(rankingApi.includes("period==='weekly'?7:period==='monthly'?30:0"),'Leaderboard API must map controls to 7-day, 30-day and all-time windows');
 assert.ok(rankingApi.includes('unlocked_at>=datetime'),'Time-bounded novel rankings must use actual unlock timestamps');
 
+
+assert.ok(source.includes("Array.from(document.querySelectorAll('.homeRankPeriod'))"),'All ranking period controls must be selected for coordinated state updates');
+assert.ok(source.includes('control.disabled=true'),'Ranking period controls must prevent overlapping requests');
+assert.ok(source.includes('control.disabled=false'),'Ranking period controls must be re-enabled after a request');
+
 console.log('Homepage regression passed: shelf de-duplication, genre navigation, responsive breakpoints, and served bundle parity.');
