@@ -12,7 +12,7 @@ The current reading-history row records the latest chapter per user and novel. T
 
 Create a separate `reading_progress` table with one latest position per authenticated user and novel. Store the chapter ID and number, normalized integer scroll percentage (0–100), and update timestamp. Keep `history` as the existing latest-chapter summary and expose progress as an optional left-joined projection.
 
-Add an authenticated `POST /api/history/progress` endpoint. Derive ownership from the session; validate novel eligibility, published chapter ownership, and chapter entitlement; update history and progress atomically. The endpoint returns no chapter body.
+Extend the existing authenticated `POST /api/history` endpoint with an optional progress percentage, preserving compatibility for callers that omit it. Derive ownership from the session; validate novel eligibility, published chapter ownership, and chapter entitlement; update history and progress atomically. The endpoint returns no chapter body. A legacy history request without a percentage does not erase a previously saved percentage.
 
 The reader continues updating localStorage immediately. Signed-in readers also debounce progress writes to the server and restore server progress only when the saved chapter matches the opened chapter. Guest progress remains local.
 
