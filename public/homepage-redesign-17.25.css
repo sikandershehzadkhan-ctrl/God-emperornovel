@@ -195,3 +195,14 @@ html[data-theme="dark"] .homeRankingRow{background:var(--in-panel,#101421);borde
 .novelChapterPreview .chapterList{display:grid;gap:7px}
 .novelArchiveFoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 @media(max-width:620px){.novelArchiveFoot{align-items:flex-start;flex-direction:column}.novelTaxonomyLink{min-height:36px}}
+
+/* Homepage ranking period switcher: clearly scoped, keyboard-friendly controls. */
+.homeRankingsControls{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 12px}
+.homeRankPeriod{min-height:40px;padding:8px 15px;border:1px solid var(--line,#e6e4ee);border-radius:999px;background:var(--panel,#fff);color:var(--muted,#727987);font:inherit;font-size:12px;font-weight:750;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.homeRankPeriod[aria-pressed="true"]{border-color:#8b5cf6;background:color-mix(in srgb,#8b5cf6 13%,var(--panel,#fff));color:var(--text,#171923)}
+.homeRankPeriod:hover{border-color:#8b5cf6}
+.homeRankPeriod:focus-visible{outline:2px solid var(--accent,#8b5cf6);outline-offset:3px}
+.homeRankingsList[aria-busy="true"]{opacity:.72;pointer-events:none}
+html[data-theme="dark"] .homeRankPeriod{background:var(--in-panel,#101421);border-color:var(--in-line,#303748);color:var(--in-muted,#a7adbb)}
+html[data-theme="dark"] .homeRankPeriod[aria-pressed="true"]{color:var(--in-white,#f4f3fb)}
+@media(prefers-reduced-motion:reduce){.homeRankPeriod{transition:none}}
