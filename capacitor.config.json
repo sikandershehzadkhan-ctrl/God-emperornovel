@@ -1,0 +1,9 @@
+{
+  "appId": "com.imperialnovel.app",
+  "appName": "Imperial Novel",
+  "webDir": "www",
+  "server": {
+    "url": "https://god-emperornovel.sikandershehzadkhan.workers.dev",
+    "androidScheme": "https"
+  }
+}
