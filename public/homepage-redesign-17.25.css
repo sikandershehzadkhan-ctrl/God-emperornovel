@@ -207,3 +207,10 @@ html[data-theme="dark"] .homeRankingRow{background:var(--in-panel,#101421);borde
 html[data-theme="dark"] .homeRankPeriod{background:var(--in-panel,#101421);border-color:var(--in-line,#303748);color:var(--in-muted,#a7adbb)}
 html[data-theme="dark"] .homeRankPeriod[aria-pressed="true"]{color:var(--in-white,#f4f3fb)}
 @media(prefers-reduced-motion:reduce){.homeRankPeriod{transition:none}}
+
+
+/* Small-screen ranking controls: equal-width, comfortable touch targets. */
+@media(max-width:520px){
+ .homeRankingsControls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .homeRankPeriod{min-width:0;min-height:44px;padding:9px 6px;font-size:11px;white-space:nowrap}
+}
