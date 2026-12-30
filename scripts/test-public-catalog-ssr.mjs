@@ -21,6 +21,6 @@ assert.match(html, /9 chapters/);
 assert.match(html, /Rating 8.5/);
 assert.match(html, /value="fantasy" selected/);
 assert.match(html, /href="\/catalog\?q=%3Cscript%3E&amp;genre=fantasy&amp;status=ongoing&amp;sort=rating"/);
-assert.match(html, /No published stories match these filters/);
+assert.match(renderPublicCatalogPage({ results: [], total: 0, page: 1, total_pages: 1 }), /No published stories match these filters/);
 assert.match(renderPublicCatalogPage({ results: [], total: 0, page: 1, total_pages: 1 }), /0 published stories/);
 console.log('Public catalogue server-rendering tests passed.');
