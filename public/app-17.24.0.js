@@ -279,17 +279,19 @@ async function home(){
   rankings.innerHTML=rows===null?unavailable:rows.filter(novel=>Number.isSafeInteger(Number(novel.id))&&Number(novel.id)>0).slice(0,5).map((novel,index)=>'<a class="homeRankingRow" href="/novel/'+Number(novel.id)+'"><span class="homeRankingPosition">'+String(index+1).padStart(2,'0')+'</span><span class="homeRankingStory"><b>'+esc(novel.title||'Untitled story')+'</b><small>'+esc(novel.author||'Unknown author')+'</small></span><span class="homeRankingMetrics"><b>'+Number(novel.unlocks||0).toLocaleString()+'</b><small>unlocks</small></span><span class="homeRankingMetrics"><b>'+Number(novel.views||0).toLocaleString()+'</b><small>views</small></span><span class="homeRankingArrow" aria-hidden="true">↗</span></a>').join('')||'<div class="homeDiscoveryEmpty">Story rankings will appear when published catalog activity is available.</div>';
  };
  renderHomeRankings(leaderResult);
- const rankingPeriodButtons=$('.homeRankPeriod');
+ const rankingPeriodButtons=Array.from(document.querySelectorAll('.homeRankPeriod'));
  rankingPeriodButtons.forEach(button=>button.addEventListener('click',async()=>{
   const period=button.dataset.period;
   if(!['weekly','monthly','all'].includes(period))return;
-  rankingPeriodButtons.forEach(control=>control.setAttribute('aria-pressed',String(control===button)));
+  rankingPeriodButtons.forEach(control=>{control.setAttribute('aria-pressed',String(control===button));control.disabled=true});
   if(rankings){rankings.setAttribute('aria-busy','true');rankings.innerHTML='<div class="homeRankingLoading" aria-hidden="true"></div><div class="homeRankingLoading" aria-hidden="true"></div>'}
   try{
    const payload=await apiWithTimeout('/api/leaderboard?period='+period,{},10000);
    renderHomeRankings({status:'fulfilled',value:payload});
   }catch(error){
    renderHomeRankings({status:'rejected',reason:error});
+  }finally{
+   rankingPeriodButtons.forEach(control=>{control.disabled=false});
   }
  }));
 
