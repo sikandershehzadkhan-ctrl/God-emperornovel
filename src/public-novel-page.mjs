@@ -91,8 +91,8 @@ export function renderPublicCatalogPage({ results = [], total = 0, page = 1, tot
   }).filter(Boolean).join('');
   const pageNumber = Number(page);
   const pages = Number(total_pages);
-  const previous = pageNumber > 1 ? `<a rel="prev" href="${catalogQuery(filters, pageNumber - 1)}">Previous</a>` : '';
-  const next = pageNumber < pages ? `<a rel="next" href="${catalogQuery(filters, pageNumber + 1)}">Next</a>` : '';
+  const previous = pageNumber > 1 ? `<a rel="prev" href="${escapeHtml(catalogQuery(filters, pageNumber - 1))}">Previous</a>` : '';
+  const next = pageNumber < pages ? `<a rel="next" href="${escapeHtml(catalogQuery(filters, pageNumber + 1))}">Next</a>` : '';
   const count = Number(total);
   const summary = Number.isFinite(count) ? `${count} published stories` : 'Published stories';
   return `<section class="publicCatalogServerRendered" aria-labelledby="publicCatalogHeading">
