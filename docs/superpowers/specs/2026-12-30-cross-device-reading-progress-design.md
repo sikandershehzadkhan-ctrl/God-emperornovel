@@ -49,10 +49,10 @@ Use approach 2. The existing history row remains the library/discovery summary; 
 - Primary key: `(user_id, novel_id)`; foreign keys reference users, novels and chapters with cascade deletion.
 - `progress_percent` is an integer constrained to 0–100.
 - `GET /api/history` adds `progress_percent` and `progress_chapter_id` using a left join; legacy history rows default to zero.
-- `POST /api/history/progress` accepts `novel_id`, `chapter_number`, `progress_percent`; it returns only `{ok:true}`.
-- The write requires a session. The novel must be published and rights-eligible. The chapter must be published and belong to that novel. A locked chapter requires an existing unlock, unless the user is an administrator.
+- `POST /api/history` accepts the existing `novel_id` and `chapter_number` fields plus an optional `progress_percent`; when supplied, it returns only `{ok:true}`. Older history clients that omit the percentage remain compatible.
+- A progress-bearing history write requires a session. The novel must be published and rights-eligible. The chapter must be published and belong to that novel. A locked chapter requires an existing unlock, unless the user is an administrator.
 - The owner ID always comes from the authenticated session.
-- The write updates history and reading_progress in one D1 batch. It never returns chapter content.
+- A progress-bearing write updates history and reading_progress in one D1 batch; a legacy history write without a percentage preserves its existing behavior. It never returns chapter content.
 
 ## Reader behavior
 
