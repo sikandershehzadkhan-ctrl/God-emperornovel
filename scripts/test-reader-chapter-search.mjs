@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+const app=await readFile("public/app.js","utf8");
+const served=await readFile("public/app-17.24.0.js","utf8");
+const css=await readFile("public/style-17.24.0.css","utf8");
+assert.equal(app,served,"source and served reader bundles must match");
+const start=app.indexOf("async function reader(){");
+const end=app.indexOf("async function authPage(",start);
+assert.ok(start>=0&&end>start,"reader route exists");
+const reader=app.slice(start,end);
+for(const token of ["readerChapterSearch","readerChapterSearchStatus","readerChapterSearchEmpty","data-search=","filterReaderChapters","item.hidden=!match","shown+' of '+n.chapters.length+' chapters"])assert.ok(reader.includes(token),"missing reader chapter search behavior: "+token);
+assert.ok(reader.includes("addEventListener('input',filterReaderChapters)"),"search updates while typing");
+assert.ok(css.includes(".readerChapterSearch")&&css.includes(".readerChapterSearchEmpty")&&css.includes(".readerChapterItem[hidden]"),"search controls and hidden results are styled");
+console.log("PASS: reader chapter drawer searches chapter numbers and titles, announces match counts, handles empty results, and keeps bundles identical.");

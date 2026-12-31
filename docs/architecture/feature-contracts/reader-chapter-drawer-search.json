@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "contractId": "reader-chapter-drawer-search",
+  "status": "proposed",
+  "owner": "reader-experience",
+  "decision": "The reader chapter drawer provides client-side search over the chapter records already returned for the current novel.",
+  "scope": ["public/app.js", "public/app-17.24.0.js", "public/style-17.24.0.css", "scripts/test-reader-chapter-search.mjs", "package.json"],
+  "invariants": [
+    "Search matches chapter number and title only, using existing chapter metadata.",
+    "Search does not fetch or expose additional chapter bodies.",
+    "Chapter destinations, lock indicators, and unlock behavior remain unchanged.",
+    "An empty search result is announced accessibly.",
+    "The editable and served browser bundles remain byte-identical.",
+    "No API, database, payment, rights, or production deployment changes are included."
+  ],
+  "acceptance": [
+    "The chapter drawer includes a labelled search field.",
+    "Results filter as the user types.",
+    "The number of matching chapters is announced.",
+    "A clear empty state appears when there are no matches.",
+    "Regression coverage runs as part of npm run build."
+  ],
+  "releaseBoundary": "Frontend and regression-test change only; production deployment is not included."
+}
