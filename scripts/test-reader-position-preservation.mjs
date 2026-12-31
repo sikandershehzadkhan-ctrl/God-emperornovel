@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const app=fs.readFileSync('public/app.js','utf8');
+const served=fs.readFileSync('public/app-17.24.0.js','utf8');
+assert.equal(app,served,'served app bundles must remain byte-identical');
+assert.match(app,/const preserveReaderPosition=change=>\{[\s\S]*?requestAnimationFrame\(\(\)=>requestAnimationFrame\(/);
+assert.match(app,/const applyReaderPrefs=\(\)=>preserveReaderPosition\(/);
+assert.match(app,/const applyTypographyPrefs=\(\)=>preserveReaderPosition\(/);
+assert.match(app,/\$\('#fontDown'\)\.onclick=\(\)=>preserveReaderPosition\(/);
+assert.match(app,/\$\('#fontUp'\)\.onclick=\(\)=>preserveReaderPosition\(/);
+console.log('Reader position preservation checks passed.');

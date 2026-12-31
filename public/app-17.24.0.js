@@ -414,9 +414,10 @@ async function reader(){
  const setReaderTheme=(theme,persist=true)=>{const normalized=theme==='light'?'soft-paper':theme==='dark'?'gentle-dark':theme;const chosen=themeNames.includes(normalized)?normalized:'gentle-dark';readerPage.dataset.readerTheme=chosen;if(persist)localStorage.setItem('imperial_reader_theme',chosen);$('#readerThemeSelect').value=chosen;$('#readerThemeBtn').title='Reader theme: '+chosen;$('#readerThemeBtn').setAttribute('aria-label','Reader theme: '+chosen)};
  setReaderTheme(localStorage.getItem('imperial_reader_theme')||'gentle-dark',false);
  $('#readerThemeBtn').onclick=()=>{const i=themeNames.indexOf(readerPage.dataset.readerTheme);setReaderTheme(themeNames[(i+1)%themeNames.length])};
+ const preserveReaderPosition=change=>{const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight),ratio=Math.min(1,Math.max(0,window.scrollY/max));change();requestAnimationFrame(()=>requestAnimationFrame(()=>{const nextMax=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);window.scrollTo({top:nextMax*ratio,behavior:'auto'});}));};
  const lineSelect=$('#readerLineSelect'),widthSelect=$('#readerWidthSelect');
  lineSelect.value=localStorage.getItem('imperial_reader_line_height')||'1.85';widthSelect.value=localStorage.getItem('imperial_reader_width')||'600';
- const applyReaderPrefs=()=>{content.style.lineHeight=lineSelect.value;content.style.maxWidth=widthSelect.value+'px';localStorage.setItem('imperial_reader_line_height',lineSelect.value);localStorage.setItem('imperial_reader_width',widthSelect.value)};
+ const applyReaderPrefs=()=>preserveReaderPosition(()=>{content.style.lineHeight=lineSelect.value;content.style.maxWidth=widthSelect.value+'px';localStorage.setItem('imperial_reader_line_height',lineSelect.value);localStorage.setItem('imperial_reader_width',widthSelect.value)});
  $('#readerThemeSelect').onchange=()=>setReaderTheme($('#readerThemeSelect').value);lineSelect.onchange=applyReaderPrefs;widthSelect.onchange=applyReaderPrefs;applyReaderPrefs();
  const fontFamilyMap={
   "literary-serif":'Georgia, "Noto Naskh Arabic", "Noto Serif", serif',
@@ -429,7 +430,7 @@ async function reader(){
  fontSelect.value=readReaderPreference("imperial_reader_font_family",fontFamilyMap,"clean-sans");
  paragraphSpacingSelect.value=readReaderPreference("imperial_reader_paragraph_spacing",paragraphSpacingMap,"comfortable");
  if(d.unlocked)content.classList.add("readerTextContent");
- const applyTypographyPrefs=()=>{
+ const applyTypographyPrefs=()=>preserveReaderPosition(()=>{
   const fontId=Object.prototype.hasOwnProperty.call(fontFamilyMap,fontSelect.value)?fontSelect.value:"clean-sans";
   const spacingId=Object.prototype.hasOwnProperty.call(paragraphSpacingMap,paragraphSpacingSelect.value)?paragraphSpacingSelect.value:"comfortable";
   content.style.setProperty("--reader-font-family",fontFamilyMap[fontId]);
@@ -437,10 +438,10 @@ async function reader(){
   fontSelect.value=fontId;paragraphSpacingSelect.value=spacingId;
   localStorage.setItem("imperial_reader_font_family",fontId);
   localStorage.setItem("imperial_reader_paragraph_spacing",spacingId);
- };
+ });
  fontSelect.onchange=applyTypographyPrefs;paragraphSpacingSelect.onchange=applyTypographyPrefs;applyTypographyPrefs();
- $('#fontDown').onclick=()=>{size=Math.max(15,size-1);localStorage.setItem('readerSize',size);content.style.fontSize=size+'px'};
- $('#fontUp').onclick=()=>{size=Math.min(30,size+1);localStorage.setItem('readerSize',size);content.style.fontSize=size+'px'};
+ $('#fontDown').onclick=()=>preserveReaderPosition(()=>{size=Math.max(15,size-1);localStorage.setItem('readerSize',size);content.style.fontSize=size+'px'});
+ $('#fontUp').onclick=()=>preserveReaderPosition(()=>{size=Math.min(30,size+1);localStorage.setItem('readerSize',size);content.style.fontSize=size+'px'});
  const chapterSearch=$('#readerChapterSearch'),chapterSearchStatus=$('#readerChapterSearchStatus'),chapterSearchEmpty=$('#readerChapterSearchEmpty');const filterReaderChapters=()=>{const term=chapterSearch.value.trim().toLowerCase();let shown=0;$('.readerChapterItem').forEach(item=>{const match=!term||item.dataset.search.toLowerCase().includes(term);item.hidden=!match;if(match)shown++});chapterSearchStatus.textContent=shown+' of '+n.chapters.length+' chapters';chapterSearchEmpty.hidden=shown!==0};chapterSearch.addEventListener('input',filterReaderChapters);const drawer=$('#chapterDrawer');$('#chapterMenu').onclick=()=>{drawer.hidden=!drawer.hidden;$('#chapterMenu').setAttribute('aria-expanded',String(!drawer.hidden))};$('#closeChapterMenu').onclick=()=>{drawer.hidden=true;$('#chapterMenu').setAttribute('aria-expanded','false')};
  $('#bookmarkBtn').onclick=async()=>{const wasSaved=$('#bookmarkBtn').classList.contains('saved'),nextChapter=wasSaved?0:num;try{if(me.user){await api('/api/bookmark',{method:'POST',body:JSON.stringify({novel_id:Number(id),chapter_number:nextChapter})})}else if(wasSaved){localStorage.removeItem('readerBookmark:'+id)}else{localStorage.setItem('readerBookmark:'+id,String(num))}const now=!wasSaved;$('#bookmarkBtn').classList.toggle('saved',now);$('#bookmarkBtn').textContent=now?'★':'☆';$('#bookmarkBtn').setAttribute('aria-label',now?'Remove chapter bookmark':'Bookmark chapter');$('#readerNotice').textContent=now?'Chapter bookmarked.':'Chapter bookmark removed.'}catch(e){$('#readerNotice').textContent=e.message||'Bookmark could not be updated.'}};
  if($('#unlock'))$('#unlock').onclick=async()=>{try{await api('/api/chapters/'+ch.id+'/unlock',{method:'POST'});location.reload()}catch(e){alert(e.message)}};
