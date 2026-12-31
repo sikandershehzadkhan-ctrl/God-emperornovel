@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
+      - main
       - feat/android-apk-mainline-integration
   workflow_call:
 
@@ -51,4 +52,4 @@ jobs:
           name: imperial-novel-android-debug
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
