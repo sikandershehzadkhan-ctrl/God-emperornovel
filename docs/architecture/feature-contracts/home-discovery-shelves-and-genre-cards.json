@@ -1,0 +1,17 @@
+{
+  "id": "home-discovery-shelves-and-genre-cards",
+  "title": "Give Imperial homepage discovery shelves a coherent editorial system",
+  "scope": [
+    "Style existing personal library and recommendation shelves with restrained dark editorial surfaces.",
+    "Establish consistent hierarchy for homepage discovery headings, cards, author and ranking rows.",
+    "Style existing format navigation and genre cards as responsive, keyboard-accessible discovery controls.",
+    "Provide responsive mobile layouts and reduced-motion behavior."
+  ],
+  "constraints": [
+    "Do not change story data, APIs, ranking logic, route destinations or content.",
+    "Do not introduce fabricated stories, author data, ratings, counters or claims.",
+    "Do not add third-party fonts, images, scripts or dependencies.",
+    "Keep reader-specific theme settings separate from site-wide theme behavior."
+  ],
+  "verification": "Cloudflare Source Validation, Graphify and migration governance checks must pass; inspect desktop and narrow mobile layouts, focus visibility and reduced-motion behavior."
+}
