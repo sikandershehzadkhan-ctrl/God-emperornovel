@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "contractId": "chapter-archive-pagination",
+  "status": "proposed",
+  "owner": "web-experience",
+  "decision": "The chapter archive presents long published chapter lists in client-side pages while retaining the existing server-provided chapter records and filtering behavior.",
+  "scope": [
+    "public/app.js",
+    "public/app-17.24.0.js",
+    "public/homepage-redesign-17.25.css",
+    "scripts/test-chapter-archive-pagination.mjs",
+    "package.json"
+  ],
+  "invariants": [
+    "Only chapter records already returned by the existing novel API are displayed.",
+    "Search, access filtering, and oldest/newest ordering apply across the complete returned chapter list.",
+    "Changing search, access, order, or page size resets the page to the first page.",
+    "Page navigation never changes chapter URLs or unlock behavior.",
+    "Editable and served browser bundles remain byte-identical.",
+    "No API, database, rights, payment, or production deployment changes are included."
+  ],
+  "acceptance": [
+    "Readers can select 25, 50, or 100 chapters per archive page.",
+    "Previous and next controls disable at the correct boundaries.",
+    "The live status reports the current page and visible chapter range.",
+    "Regression coverage runs as part of npm run build."
+  ],
+  "releaseBoundary": "Frontend and regression-test change only; production deployment is not included."
+}
