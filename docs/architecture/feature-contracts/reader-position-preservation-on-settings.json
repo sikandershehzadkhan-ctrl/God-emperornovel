@@ -1,0 +1,16 @@
+{
+  "id": "reader-position-preservation-on-settings",
+  "title": "Preserve reading position when reader typography changes",
+  "scope": [
+    "Capture the current proportional scroll position before changing reader font size, line height, text width, font family or paragraph spacing.",
+    "Restore the proportional position after two animation frames so the updated layout has been applied.",
+    "Keep existing per-chapter progress tracking and reader preferences unchanged."
+  ],
+  "constraints": [
+    "No database or API changes.",
+    "No change to reader theme scope.",
+    "No new tracking or analytics.",
+    "Served JavaScript bundles remain byte-identical."
+  ],
+  "verification": "scripts/test-reader-position-preservation.mjs is part of npm run build."
+}
