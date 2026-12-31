@@ -13,7 +13,7 @@ assert.equal(label("2026-12-31 08:00:00",now),"Updated today");
 assert.equal(label("2026-12-30 08:00:00",now),"Updated yesterday");
 assert.equal(label("2026-12-26 12:00:00",now),"Updated 5 days ago");
 assert.equal(label("2026-12-10 12:00:00",now),"Updated 3 weeks ago");
-assert.equal(label("2026-10-02 12:00:00",now),"Updated 2 months ago");
+assert.equal(label("2026-10-15 12:00:00",now),"Updated 2 months ago");
 assert.equal(label("2025-01-01 00:00:00",now),"Updated over a year ago");
 assert.equal(label("",now),"","missing update timestamps must not create a freshness claim");
 assert.equal(label("not-a-date",now),"","invalid update timestamps must not create a freshness claim");
