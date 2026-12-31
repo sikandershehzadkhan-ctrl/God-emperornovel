@@ -1148,3 +1148,12 @@ html[data-compact-cards="true"] .novelGrid{gap:10px}html[data-compact-cards="tru
 .tabs button.period.active,.tabs button.period[aria-pressed="true"]{color:var(--violet4);border-bottom-color:var(--violet)}
 .tabs button.period:focus-visible{outline:2px solid var(--violet);outline-offset:2px;border-radius:6px}
 .tabs button.period:disabled{opacity:.6;cursor:wait}
+
+/* Catalog pagination: direct, filter-preserving page navigation */
+#pager{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;margin:26px 0 42px}
+.catalogPageNumber,.catalogPageArrow{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);font-size:13px;font-weight:750;transition:background .16s ease,border-color .16s ease,color .16s ease}
+.catalogPageNumber:hover,.catalogPageArrow:hover{border-color:var(--violet2);background:var(--panel2);color:var(--violet4)}
+.catalogPageNumber.is-current{border-color:var(--violet);background:var(--violet);color:#fff;cursor:default}
+.catalogPageNumber:focus-visible,.catalogPageArrow:focus-visible{outline:3px solid var(--violet2);outline-offset:3px}
+.catalogPageGap{min-width:22px;text-align:center;color:var(--muted)}
+@media(max-width:520px){#pager{gap:5px}.catalogPageNumber{min-width:38px;min-height:40px;padding:0 9px}.catalogPageArrow{min-height:40px;padding:0 10px;font-size:11px}}
