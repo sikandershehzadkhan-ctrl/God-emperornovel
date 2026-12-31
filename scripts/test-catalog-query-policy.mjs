@@ -40,6 +40,11 @@ assert.match(browser, /d\.has_next/);
 assert.match(browser, /setAttribute\('aria-label','Catalog pagination'\)/);
 assert.match(browser, /type="search" name="q" aria-label="Search titles, authors, and tropes"/, "Catalog search must expose a programmatic accessible name.");
 assert.match(browser, /name="author" aria-label="Filter by author name"/, "Catalog author filter must expose an explicit accessible name.");
+assert.match(browser, /<select name="genre" aria-label="Filter by genre"><option value="">All genres<\/option><\/select>/, "Genre filters must use the live taxonomy rather than requiring users to know slugs.");
+assert.match(browser, /<select name="tag" aria-label="Filter by tag"><option value="">All tags<\/option><\/select>/, "Tag filters must use the live taxonomy rather than requiring users to know slugs.");
+assert.match(browser, /\['genre','\/api\/genres','All genres'\],\['tag','\/api\/tags','All tags'\]/, "Genre and tag options must load from the D1-backed taxonomy APIs.");
+assert.match(browser, /options\.map\(x=>'<option value="/, "Taxonomy labels and slugs must be rendered as selectable options.");
+assert.match(browser, /await Promise\.all\(\[formatsPromise,taxonomyPromise,load\(/, "The catalog must finish loading its filter taxonomy before it is considered ready.");
 for (const [name, label] of [
   ["sort", "Sort catalog results"],
   ["status", "Filter by publication status"],
