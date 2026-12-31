@@ -1289,3 +1289,240 @@ html[data-compact-cards="true"] .novelGrid{gap:10px}html[data-compact-cards="tru
 @media(prefers-reduced-motion:reduce){
   .homePage .homeHeroBook{transform:none}
 }
+
+
+/* 18.2.0 | Imperial homepage discovery shelves, genre doors and editorial cards */
+.homePage .homeLibraryShelf,
+.homePage .homeRecommendationShelf,
+.homePage .homeFeaturedShelf,
+.homePage .homeAuthorsShelf,
+.homePage .homeRankingsShelf,
+.homePage .homeNewShelf,
+.homePage .homeQuickFilters,
+.homePage .homeFormatShelf,
+.homePage .homeGenreShelf{
+  position:relative;isolation:isolate;margin-top:clamp(34px,5vw,66px);
+}
+.homePage .homeLibraryHeading,
+.homePage .homeRecommendationHeading,
+.homePage .homeFeaturedShelf .homeDiscoveryHeading,
+.homePage .homeAuthorsShelf .homeDiscoveryHeading,
+.homePage .homeRankingsShelf .homeDiscoveryHeading,
+.homePage .homeNewShelf .homeDiscoveryHeading,
+.homePage .homeFormatHeading,
+.homePage .homeGenreHeading{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:19px;
+}
+.homePage .homeLibraryHeading h2,
+.homePage .homeRecommendationHeading h2,
+.homePage .homeDiscoveryHeading h2,
+.homePage .homeFormatHeading h2,
+.homePage .homeGenreHeading h2,
+.homePage .homeQuickFilters h2{
+  margin:10px 0 8px;color:var(--text,#f1effa);
+  font:600 clamp(26px,3.25vw,39px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.045em;
+}
+.homePage .homeLibraryHeading h2 span,
+.homePage .homeRecommendationHeading h2 span,
+.homePage .homeDiscoveryHeading h2 span,
+.homePage .homeFormatHeading h2 span,
+.homePage .homeGenreHeading h2 span,
+.homePage .homeQuickFilters h2 span{
+  color:#b99aff;
+}
+.homePage .homeLibraryHeading p,
+.homePage .homeRecommendationHeading p,
+.homePage .homeDiscoveryHeading p,
+.homePage .homeFormatHeading p,
+.homePage .homeGenreHeading p,
+.homePage .homeQuickFilters>div>p{
+  max-width:590px;margin:0;color:var(--muted,#a8a5ba);font-size:13px;line-height:1.7;
+}
+.homePage .homeLibraryHeading>.ghost,
+.homePage .homeRecommendationHeading>.ghost,
+.homePage .homeDiscoveryHeading>.ghost,
+.homePage .homeFormatHeading>.ghost,
+.homePage .homeGenreHeading>.ghost{
+  flex:0 0 auto;min-height:42px;display:inline-flex;align-items:center;gap:9px;
+  border:1px solid rgba(184,166,232,.23);border-radius:11px;
+  background:rgba(255,255,255,.035);color:#d6c9f5;padding:10px 13px;
+  font-size:11px;font-weight:750;
+}
+.homePage .homeLibraryHeading>.ghost:hover,
+.homePage .homeRecommendationHeading>.ghost:hover,
+.homePage .homeDiscoveryHeading>.ghost:hover,
+.homePage .homeFormatHeading>.ghost:hover,
+.homePage .homeGenreHeading>.ghost:hover{
+  border-color:rgba(190,165,255,.58);background:rgba(147,112,219,.12);color:#fff;
+}
+.homePage .homeLibraryContent,
+.homePage .homeRecommendationContent{
+  min-width:0;padding:17px;border:1px solid rgba(173,157,218,.17);
+  border-radius:19px;background:linear-gradient(135deg,rgba(23,20,42,.84),rgba(10,15,28,.9));
+  box-shadow:0 18px 48px rgba(0,0,0,.13);
+}
+.homePage .homeLibraryLoading,
+.homePage .homeRecommendationLoading{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+}
+.homePage .homeDiscoveryCards,
+.homePage .homeAuthorsGrid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch;
+}
+.homePage .homeDiscoveryCards>.catalogCard,
+.homePage .homeDiscoveryCards>.card,
+.homePage .homeLibraryContent .catalogCard,
+.homePage .homeRecommendationContent .catalogCard{
+  min-width:0;border:1px solid rgba(177,160,222,.19);border-radius:16px;
+  overflow:hidden;background:linear-gradient(155deg,#17172b,#101522);
+  box-shadow:0 12px 30px rgba(0,0,0,.16);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.homePage .homeDiscoveryCards>.catalogCard:hover,
+.homePage .homeDiscoveryCards>.card:hover,
+.homePage .homeLibraryContent .catalogCard:hover,
+.homePage .homeRecommendationContent .catalogCard:hover{
+  transform:translateY(-3px);border-color:rgba(185,154,255,.52);box-shadow:0 18px 38px rgba(0,0,0,.24);
+}
+.homePage .homeDiscoveryCards .catalogBody,
+.homePage .homeLibraryContent .catalogBody,
+.homePage .homeRecommendationContent .catalogBody{padding:13px 14px 15px}
+.homePage .homeDiscoveryCards .catalogTitle,
+.homePage .homeLibraryContent .catalogTitle,
+.homePage .homeRecommendationContent .catalogTitle{color:#f0ecfb}
+.homePage .homeDiscoveryCards .muted,
+.homePage .homeLibraryContent .muted,
+.homePage .homeRecommendationContent .muted{color:#a6a2b8}
+.homePage .homeDiscoveryCards .catalogStats,
+.homePage .homeLibraryContent .catalogStats,
+.homePage .homeRecommendationContent .catalogStats{color:#a9a5ba}
+.homePage .homeDiscoveryCards .catalogSynopsis,
+.homePage .homeLibraryContent .catalogSynopsis,
+.homePage .homeRecommendationContent .catalogSynopsis{color:#aaa7bc}
+.homePage .homeDiscoveryCards .pill,
+.homePage .homeLibraryContent .pill,
+.homePage .homeRecommendationContent .pill{border-color:rgba(183,164,230,.22);background:rgba(157,127,221,.1);color:#cfc0f3}
+.homePage .homeDiscoveryCards .readMini,
+.homePage .homeLibraryContent .readMini,
+.homePage .homeRecommendationContent .readMini{background:rgba(164,132,235,.15);color:#d9c9ff}
+.homePage .homeAuthorsGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.homePage .homeAuthorsGrid>*{
+  min-width:0;border:1px solid rgba(177,160,222,.18);border-radius:15px;
+  background:linear-gradient(145deg,rgba(27,25,47,.92),rgba(13,19,32,.96));
+}
+.homePage .homeRankingsControls{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px}
+.homePage .homeRankPeriod{
+  min-height:40px;padding:0 14px;border:1px solid rgba(177,160,222,.2);border-radius:999px;
+  background:rgba(255,255,255,.035);color:#b7b2c9;font-size:11px;font-weight:800;
+}
+.homePage .homeRankPeriod[aria-pressed="true"]{
+  border-color:rgba(185,154,255,.65);background:rgba(143,107,218,.2);color:#e4d8ff;
+}
+.homePage .homeRankingsList{display:grid;gap:8px}
+.homePage .homeRankingsList>*{
+  min-width:0;border:1px solid rgba(177,160,222,.16);border-radius:13px;
+  background:rgba(19,22,38,.86);color:#e9e5f5;
+}
+.homePage .homeQuickFilters{
+  display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);align-items:center;gap:24px;
+  padding:23px;border:1px solid rgba(177,160,222,.19);border-radius:19px;
+  background:radial-gradient(ellipse at 10% 0,rgba(115,82,190,.14),transparent 48%),linear-gradient(135deg,#17172a,#0d1724);
+}
+.homePage .homeQuickFilters h2{font-size:clamp(25px,3vw,34px)}
+.homePage .homeQuickFilterLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.homePage .homeQuickFilterLinks a{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:43px;
+  padding:9px 12px;border:1px solid rgba(177,160,222,.17);border-radius:10px;
+  background:rgba(255,255,255,.035);color:#d6d0e7;font-size:11px;font-weight:750;
+}
+.homePage .homeQuickFilterLinks a span{color:#a98aff}
+.homePage .homeQuickFilterLinks a:hover{border-color:rgba(185,154,255,.5);background:rgba(147,112,219,.11)}
+.homePage .homeFormatGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.homePage .homeFormatCard{
+  display:flex;align-items:center;gap:13px;min-width:0;min-height:82px;padding:14px;
+  border:1px solid rgba(177,160,222,.17);border-radius:14px;
+  background:linear-gradient(135deg,rgba(24,24,44,.94),rgba(13,20,33,.96));
+  color:#e9e5f5;transition:transform .18s ease,border-color .18s ease,background .18s ease;
+}
+.homePage .homeFormatCard:hover{transform:translateY(-2px);border-color:rgba(185,154,255,.5);background:linear-gradient(135deg,#24203d,#111d31)}
+.homePage .homeFormatGlyph{
+  display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border:1px solid rgba(185,154,255,.25);
+  border-radius:12px;background:rgba(149,113,222,.13);color:#d3c1ff;font-size:20px;
+}
+.homePage .homeFormatCopy{display:block;min-width:0;flex:1}
+.homePage .homeFormatCopy b{display:block;color:#f0ebfc;font-size:13px}
+.homePage .homeFormatCopy small{display:block;margin-top:4px;color:#aaa6bd;font-size:10px;line-height:1.45}
+.homePage .homeFormatArrow{color:#a98aff;font-size:16px}
+.homePage .homeGenreGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.homePage .homeGenreCard{
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
+  min-height:148px;overflow:hidden;padding:17px;border:1px solid rgba(177,160,222,.2);
+  border-radius:15px;background:linear-gradient(145deg,#1b1b35,#101a2b);color:#f0ecfb;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.homePage .homeGenreCard:before{
+  content:"";position:absolute;width:145px;height:145px;right:-48px;top:-58px;border-radius:50%;
+  border:1px solid rgba(190,170,255,.18);box-shadow:0 0 0 17px rgba(167,139,250,.035),0 0 0 36px rgba(167,139,250,.025);
+}
+.homePage .homeGenreCard:hover{transform:translateY(-3px);border-color:rgba(190,165,255,.58);box-shadow:0 15px 32px rgba(0,0,0,.2)}
+.homePage .homeGenreCard>span{display:grid;place-items:center;width:37px;height:37px;margin-bottom:auto;border:1px solid rgba(201,183,255,.23);border-radius:11px;background:rgba(160,129,229,.13);color:#d7c6ff;font-size:19px}
+.homePage .homeGenreCard>b{position:relative;font:600 20px/1.1 Georgia,serif;letter-spacing:-.02em}
+.homePage .homeGenreCard>small{position:relative;margin-top:6px;color:#aaa8c0;font-size:10px}
+.homePage .homeGenreCard>i{position:absolute;right:16px;bottom:18px;color:#bda6f7;font-style:normal}
+.homePage .genreRomance{background:linear-gradient(145deg,#2a1c36,#151a2d)}
+.homePage .genreAction{background:linear-gradient(145deg,#20243a,#101b2c)}
+.homePage .genreMystery{background:linear-gradient(145deg,#211f39,#111a2b)}
+.homePage .genreSciFi{background:linear-gradient(145deg,#172b3a,#111a2c)}
+.homePage .genreAdventure{background:linear-gradient(145deg,#1d2b37,#111a2c)}
+.homePage .homeGenreFooter{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:13px;border-top:1px solid rgba(177,160,222,.14);color:#aaa6bd;font-size:11px}
+.homePage .homeGenreFooter a{color:#c9b5ff;font-weight:750}
+.homePage .homeCatalogEmpty{background:rgba(16,20,34,.55);border-color:rgba(177,160,222,.23);color:#aaa6bd}
+.homePage .skeletonCard,
+.homePage .homeRankingLoading,
+.homePage .homeAuthorsLoading{
+  min-height:150px;border:1px solid rgba(177,160,222,.13);border-radius:13px;
+  background:linear-gradient(105deg,rgba(255,255,255,.025) 20%,rgba(173,151,222,.09) 42%,rgba(255,255,255,.025) 64%);
+  background-size:220% 100%;animation:imperialShelfShimmer 1.8s ease-in-out infinite;
+}
+@keyframes imperialShelfShimmer{to{background-position:-220% 0}}
+.homePage :is(a,button):focus-visible{outline:3px solid #b99aff;outline-offset:3px}
+@media(max-width:760px){
+  .homePage .homeLibraryShelf,.homePage .homeRecommendationShelf,.homePage .homeFeaturedShelf,
+  .homePage .homeAuthorsShelf,.homePage .homeRankingsShelf,.homePage .homeNewShelf,
+  .homePage .homeQuickFilters,.homePage .homeFormatShelf,.homePage .homeGenreShelf{margin-top:35px}
+  .homePage .homeLibraryHeading,.homePage .homeRecommendationHeading,.homePage .homeFeaturedShelf .homeDiscoveryHeading,
+  .homePage .homeAuthorsShelf .homeDiscoveryHeading,.homePage .homeRankingsShelf .homeDiscoveryHeading,
+  .homePage .homeNewShelf .homeDiscoveryHeading,.homePage .homeFormatHeading,.homePage .homeGenreHeading{
+    align-items:flex-start;gap:10px;flex-direction:column;margin-bottom:14px;
+  }
+  .homePage .homeLibraryHeading h2,.homePage .homeRecommendationHeading h2,.homePage .homeDiscoveryHeading h2,
+  .homePage .homeFormatHeading h2,.homePage .homeGenreHeading h2,.homePage .homeQuickFilters h2{font-size:27px}
+  .homePage .homeLibraryHeading p,.homePage .homeRecommendationHeading p,.homePage .homeDiscoveryHeading p,
+  .homePage .homeFormatHeading p,.homePage .homeGenreHeading p,.homePage .homeQuickFilters>div>p{font-size:12px}
+  .homePage .homeLibraryContent,.homePage .homeRecommendationContent{padding:10px;border-radius:15px}
+  .homePage .homeLibraryLoading,.homePage .homeRecommendationLoading{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .homePage .homeDiscoveryCards,.homePage .homeAuthorsGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .homePage .homeQuickFilters{grid-template-columns:1fr;gap:15px;padding:17px;border-radius:16px}
+  .homePage .homeFormatGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .homePage .homeFormatCard{min-height:74px;padding:10px;gap:9px}
+  .homePage .homeFormatGlyph{width:36px;height:36px;flex-basis:36px;font-size:17px}
+  .homePage .homeFormatCopy b{font-size:11px}
+  .homePage .homeFormatCopy small{font-size:9px}
+  .homePage .homeGenreGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .homePage .homeGenreCard{min-height:130px;padding:13px}
+  .homePage .homeGenreCard>b{font-size:18px}
+  .homePage .homeGenreCard>small{font-size:9px}
+}
+@media(max-width:390px){
+  .homePage .homeDiscoveryCards,.homePage .homeAuthorsGrid{gap:7px}
+  .homePage .homeQuickFilterLinks{gap:6px}
+  .homePage .homeQuickFilterLinks a{padding:8px;font-size:10px}
+  .homePage .homeFormatCard{gap:7px;padding:9px}
+  .homePage .homeGenreCard{min-height:122px}
+}
+@media(prefers-reduced-motion:reduce){
+  .homePage .homeDiscoveryCards>*,
+  .homePage .homeFormatCard,
+  .homePage .homeGenreCard,
+  .homePage .homeQuickFilterLinks a{transition:none!important}
+  .homePage .skeletonCard,.homePage .homeRankingLoading,.homePage .homeAuthorsLoading{animation:none!important}
+}
