@@ -1172,3 +1172,12 @@ html[data-compact-cards="true"] .novelGrid{gap:10px}html[data-compact-cards="tru
 
 /* Novel detail publication freshness */
 .novelUpdatedMeta{display:inline-block;color:var(--muted);font-size:.9em;font-weight:600;white-space:normal}
+
+
+/* Searchable chapter drawer for long reading sessions. */
+.readerChapterSearchLabel{display:block;font-size:12px;font-weight:750;color:var(--muted);margin:12px 0 5px}
+.readerChapterSearch{display:block;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text)}
+.readerChapterSearch:focus-visible{outline:2px solid var(--violet2,#9b7bea);outline-offset:2px}
+.readerChapterSearchStatus{font-size:12px;color:var(--muted);margin:8px 0}
+.readerChapterSearchEmpty{padding:18px 12px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);text-align:center}
+.readerChapterItem[hidden]{display:none}
