@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "contractId": "catalog-live-taxonomy-selects",
+  "status": "proposed",
+  "owner": "catalog-discovery",
+  "decision": "Catalog genre and tag filters use accessible, data-backed select controls so readers can discover valid taxonomy values without knowing internal slugs.",
+  "scope": [
+    "public/app.js",
+    "public/app-17.24.0.js",
+    "scripts/test-catalog-query-policy.mjs"
+  ],
+  "invariants": [
+    "Use the existing D1-backed /api/genres and /api/tags endpoints; do not create a parallel taxonomy source.",
+    "Preserve existing URL query parameter names, selected values, pagination, and filter submission behavior.",
+    "Preserve a selected URL value when its taxonomy record is no longer returned, and do not silently discard the filter.",
+    "Keep public/app.js and public/app-17.24.0.js byte-identical.",
+    "Do not alter catalog rights eligibility, publication visibility, stored taxonomy data, ratings, or ranking semantics.",
+    "Do not add fabricated novels, genres, tags, ratings, or engagement metrics."
+  ],
+  "acceptance": [
+    "Genre and tag filters render accessible select controls with explicit accessible names.",
+    "Both option lists are populated from the existing taxonomy APIs.",
+    "Previously selected values remain represented when absent from the latest taxonomy response.",
+    "Catalog regression tests cover taxonomy loading, accessible names, and source/served bundle parity.",
+    "Cloudflare source validation and migration governance pass on the exact pull request head."
+  ],
+  "releaseBoundary": "Catalog discovery UX change only. No production database mutation or Worker deployment is authorized by this contract; production release remains subject to the normal manual deployment gate."
+}
