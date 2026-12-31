@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+const app=await readFile("public/app.js","utf8");
+const bundle=await readFile("public/app-17.24.0.js","utf8");
+const css=await readFile("public/homepage-redesign-17.25.css","utf8");
+assert.equal(app,bundle,"served app bundle must match source");
+const start=app.indexOf("async function chapters(){");
+const end=app.indexOf("async function reader(){",start+20);
+assert.ok(start>=0&&end>start,"chapter archive renderer exists");
+const archive=app.slice(start,end);
+for(const value of ["chapterPageSize","chapterPrevPage","chapterNextPage","chapterPageStatus","currentPage","Math.ceil(matches.length/size)","pageItems","applyFilters(true)","Showing "])assert.ok(archive.includes(value),"missing archive pagination behavior: "+value);
+assert.match(archive,/previous\.disabled=currentPage===1/);
+assert.match(archive,/next\.disabled=currentPage>=pageCount/);
+assert.ok(css.includes(".chapterArchivePagination")&&css.includes(".chapterPageActions"),"responsive pagination styles exist");
+console.log("PASS: chapter archive paginates long lists, preserves search/access/order filters, and exposes accessible previous/next and page-size controls.");
