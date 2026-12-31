@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "contractId": "catalog-discovery-sort-rail",
+  "status": "proposed",
+  "owner": "web-experience",
+  "decision": "The catalogue offers a compact quick-sort navigation rail backed by the existing server-side sort modes.",
+  "scope": [
+    "public/app.js",
+    "public/app-17.24.0.js",
+    "public/style-17.24.0.css",
+    "scripts/test-catalog-discovery-sort-rail.mjs",
+    "package.json"
+  ],
+  "invariants": [
+    "Quick-sort links use only the existing /api/novels sort modes and never calculate or invent popularity, ratings, views, or ranking values in the browser.",
+    "Every quick-sort link preserves all active catalogue filters except the previous sort value.",
+    "Changing sort omits page state so the reader starts at the first page of the new result order.",
+    "The selected sort is programmatically exposed using aria-current=true.",
+    "The quick-sort rail remains keyboard accessible and usable on narrow viewports.",
+    "Editable and served browser bundles remain byte-identical.",
+    "No production D1 mutation or Worker deployment is part of this change."
+  ],
+  "acceptance": [
+    "Recently updated, Trending, Top rated, Most viewed, Most chapters, and Newest links are available.",
+    "The current sort is visually and programmatically distinguished.",
+    "Search, author, status, genre, tag, format, language, and rating filters survive sort changes.",
+    "Regression coverage runs as part of npm run build."
+  ],
+  "releaseBoundary": "Application and test change only. Production deployment and D1 mutation remain outside this change and require normal release authorization."
+}
