@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "contractId": "leaderboard-period-unlock-signals",
+  "status": "proposed",
+  "owner": "catalog-discovery",
+  "decision": "The public leaderboard must expose the actual chapter-unlock counts used for weekly, monthly and all-time story ranking, validate period inputs, and distinguish all-time author activity from period-scoped novel activity.",
+  "scope": [
+    "src/index.js",
+    "public/app.js",
+    "public/app-17.24.0.js",
+    "public/style-17.24.0.css",
+    "scripts/test-leaderboard-periods.mjs"
+  ],
+  "invariants": [
+    "Novel ranking counts use recorded unlocks in the selected 7-day, 30-day or all-time period.",
+    "Published and rights-eligible novel filtering remains unchanged.",
+    "Views and ratings are contextual tie-breakers, not substitutes for period unlock counts.",
+    "Author rankings remain all-time and are labelled as such.",
+    "Unknown period values safely resolve to all-time.",
+    "Editable and served browser bundles remain byte-identical.",
+    "Do not fabricate novels, unlocks, views, ratings or author activity.",
+    "No production D1 mutation or Worker deployment is part of this change."
+  ],
+  "acceptance": [
+    "Leaderboard API returns normalized period, ranking_metric and period_days.",
+    "Novel cards show actual unlock counts alongside total views, rating and chapter count.",
+    "Weekly, monthly and all-time controls are keyboard accessible and announce selection.",
+    "API failures show an actionable retry without a blank page.",
+    "Regression test runs as part of npm run build."
+  ],
+  "releaseBoundary": "Application and test change only. Production deployment and D1 mutation remain outside this change and require the normal release authorization."
+}

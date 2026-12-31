@@ -2,8 +2,8 @@
   "version": 1,
   "registryName": "Imperial Novel API authorization and object-ownership registry",
   "sourceFile": "src/index.js",
-  "sourceCommit": "205abe2c53dfbe0c81a060afef0e046ec8eb21fa",
-  "sourceBlob": "src/index.js@74d71e5b83ea8a33e63f3137198fc0155c94446a",
+  "sourceCommit": "828e3983a69b5d2f60377e5f07bb01b481530eff",
+  "sourceBlob": "src/index.js@53091db98cc1d1468672aba0a7eeba9fa6819e2e",
   "coverage": "All exact API path/method declarations plus dynamic API patterns are inventoried; critical admin, user-owned, author-owned, public-rights and payment paths have explicit source guards and scope assertions.",
   "exactInventory": [
     {

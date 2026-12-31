@@ -1142,3 +1142,9 @@ html[data-compact-cards="true"] .novelGrid{gap:10px}html[data-compact-cards="tru
 
 /* Imperial Discover: concise, scan-friendly synopsis preview on catalogue cards. */
 .catalogSynopsis{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:9px 0 0;color:var(--muted,#8b879b);font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+
+/* Accessible leaderboard period controls. */
+.tabs button.period{appearance:none;border:0;border-bottom:2px solid transparent;background:transparent;color:#8a879a;padding:11px 14px;min-height:44px;font:inherit;font-weight:700;white-space:nowrap}
+.tabs button.period.active,.tabs button.period[aria-pressed="true"]{color:var(--violet4);border-bottom-color:var(--violet)}
+.tabs button.period:focus-visible{outline:2px solid var(--violet);outline-offset:2px;border-radius:6px}
+.tabs button.period:disabled{opacity:.6;cursor:wait}
