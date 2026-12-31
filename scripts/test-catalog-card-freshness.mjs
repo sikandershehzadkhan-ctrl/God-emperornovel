@@ -21,7 +21,8 @@ assert.equal(label("2027-01-01 12:00:00",now),"","future timestamps must not cre
 const cardStart=app.indexOf("function catalogCard(n){");
 const cardEnd=app.indexOf("\n",cardStart);
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const card=new Function("esc","img","ratingText","formatKindLabel",app.slice(cardStart,cardEnd)+"; return catalogCard;")(esc,()=>"/cover.webp",()=>"Not rated",()=>"Original novel");
+const freshnessSource=app.slice(start,end);
+const card=new Function("esc","img","ratingText","formatKindLabel",freshnessSource+"\n"+app.slice(cardStart,cardEnd)+"; return catalogCard;")(esc,()=>"/cover.webp",()=>"Not rated",()=>"Original novel");
 const fresh=card({id:1,title:"Fresh Story",author:"Writer",updated_at:"2026-12-31 08:00:00",genres:[],tags:[]});
 assert.match(fresh,/catalogFreshness/);
 assert.match(fresh,/Updated today/);
