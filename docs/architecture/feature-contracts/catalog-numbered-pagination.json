@@ -27,5 +27,6 @@
     "Keyboard focus is visible and page controls have descriptive accessible labels.",
     "Regression coverage runs as part of npm run build."
   ],
-  "releaseBoundary": "Application and test change only. Production deployment and D1 mutation remain outside this change and require normal release authorization."
+  "releaseBoundary": "Application and test change only. Production deployment and D1 mutation remain outside this change and require normal release authorization.",
+  "validation": "All catalogue pagination behavior is regression-tested in the standard application build; CI must pass before merge."
 }
