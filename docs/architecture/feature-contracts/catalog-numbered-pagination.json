@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "contractId": "catalog-numbered-pagination",
+  "status": "proposed",
+  "owner": "web-experience",
+  "decision": "The public catalogue provides direct numbered navigation over the existing server-paginated result set while preserving the active discovery query.",
+  "scope": [
+    "public/app.js",
+    "public/app-17.24.0.js",
+    "public/style-17.24.0.css",
+    "scripts/test-catalog-numbered-pagination.mjs",
+    "package.json"
+  ],
+  "invariants": [
+    "Page numbers are derived only from the existing /api/novels pagination response; no client-generated result totals or synthetic records.",
+    "Every page link preserves all active catalogue filters and sort values.",
+    "The current page is represented with aria-current=page and is not an actionable link.",
+    "Long result sets use a bounded page window with first and last page access and visual ellipses.",
+    "Editable and served browser bundles remain byte-identical.",
+    "No production D1 mutation or Worker deployment is part of this change."
+  ],
+  "acceptance": [
+    "Small catalogues show every page number.",
+    "Large catalogues show first, last and nearby page numbers with ellipses.",
+    "Previous and next navigation remain available when the API reports those directions.",
+    "Page links preserve search, author, sort, status, genre, tag, format, language, rating and page-size query state.",
+    "Keyboard focus is visible and page controls have descriptive accessible labels.",
+    "Regression coverage runs as part of npm run build."
+  ],
+  "releaseBoundary": "Application and test change only. Production deployment and D1 mutation remain outside this change and require normal release authorization."
+}
