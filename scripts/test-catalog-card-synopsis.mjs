@@ -11,12 +11,16 @@ assert.ok(start >= 0, "catalog card renderer must exist");
 const end = app.indexOf("\n", start);
 assert.ok(end > start, "catalog card renderer must remain a single function declaration line");
 const source = app.slice(start, end);
+const freshnessStart = app.indexOf("function catalogUpdatedLabel(value,now=Date.now()){");
+const freshnessEnd = app.indexOf("\\n", freshnessStart);
+assert.ok(freshnessStart >= 0 && freshnessEnd > freshnessStart, "catalogue freshness formatter must exist");
+const freshnessSource = app.slice(freshnessStart, freshnessEnd);
 const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 }[char]));
 const render = new Function(
   "esc", "img", "ratingText", "formatKindLabel",
-  source + "; return catalogCard;"
+  freshnessSource + "\\n" + source + "; return catalogCard;"
 )(esc, () => "/cover.webp", () => "Not rated", () => "Original novel");
 
 const descriptionCard = render({
