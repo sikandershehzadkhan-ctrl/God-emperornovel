@@ -11,7 +11,7 @@ assert.ok(start >= 0 && end > start, "catalog page-window helper must exist");
 const pages = new Function(app.slice(start, end) + "; return catalogPaginationItems;")();
 assert.deepEqual(pages(1, 0), []);
 assert.deepEqual(pages(1, 5), [1, 2, 3, 4, 5]);
-assert.deepEqual(pages(1, 20), [1, 2, 3, "…", 20]);
+assert.deepEqual(pages(1, 20), [1, 2, "…", 20]);
 assert.deepEqual(pages(10, 20), [1, "…", 9, 10, 11, "…", 20]);
 assert.deepEqual(pages(20, 20), [1, "…", 19, 20]);
 assert.deepEqual(pages(999, 20), [1, "…", 19, 20], "out-of-range current pages clamp to the last page");
