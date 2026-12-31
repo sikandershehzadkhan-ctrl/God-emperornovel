@@ -16,7 +16,7 @@ assert.deepEqual(pages(10, 20), [1, "…", 9, 10, 11, "…", 20]);
 assert.deepEqual(pages(20, 20), [1, "…", 19, 20]);
 assert.deepEqual(pages(999, 20), [1, "…", 19, 20], "out-of-range current pages clamp to the last page");
 assert.match(app, /const pageHref=target=>\{const linkParams=new URLSearchParams\(\);for\(const \[key,value\] of Object\.entries\(vals\)\)if\(value\)linkParams\.set\(key,value\)/, "page links must preserve active discovery filters");
-assert.match(app, /aria-label="Catalog pagination"/);
+assert.match(app, /setAttribute\\('aria-label','Catalog pagination'\\)/);
 assert.match(app, /aria-current="page" aria-label="Page \$\{item\}, current page"/);
 assert.match(app, /catalogPageGap/);
 assert.match(css, /\.catalogPageNumber:focus-visible/);
