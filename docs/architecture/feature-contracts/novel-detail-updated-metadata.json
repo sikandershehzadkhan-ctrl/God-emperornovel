@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "contractId": "novel-detail-updated-metadata",
+  "status": "proposed",
+  "owner": "web-experience",
+  "decision": "Novel detail pages may show a compact relative publication freshness label sourced from the existing public novel updated_at field.",
+  "scope": [
+    "public/app.js",
+    "public/app-17.24.0.js",
+    "public/style-17.24.0.css",
+    "scripts/test-novel-detail-freshness.mjs",
+    "package.json"
+  ],
+  "invariants": [
+    "Freshness is derived only from the existing novel updated_at timestamp.",
+    "Missing, invalid, or materially future timestamps produce no label.",
+    "The detail page reuses the catalogue timestamp formatter to keep labels consistent.",
+    "No new claims about chapter activity, popularity, or reader engagement are introduced.",
+    "Editable and served browser bundles remain byte-identical.",
+    "No API, database, rights, or production deployment changes are included."
+  ],
+  "acceptance": [
+    "Valid updated_at values render a compact, accessible freshness label on the novel detail page.",
+    "Missing updated_at values omit the label.",
+    "Regression coverage runs as part of npm run build."
+  ],
+  "releaseBoundary": "Frontend and test change only; production deployment is not included."
+}
