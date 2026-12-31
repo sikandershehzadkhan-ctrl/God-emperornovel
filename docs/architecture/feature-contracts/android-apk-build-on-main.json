@@ -1,0 +1,16 @@
+{
+  "id": "android-apk-build-on-main",
+  "title": "Build Android debug APK artifacts from the main branch",
+  "scope": [
+    "Run the existing Capacitor Android debug build workflow on pushes to main as well as the historical integration branch.",
+    "Keep manual workflow dispatch available for maintainers.",
+    "Retain uploaded debug APK artifacts for 30 days to allow installation and device verification."
+  ],
+  "constraints": [
+    "Do not deploy the production website or Cloudflare Worker from this workflow.",
+    "Do not modify production D1 data or schema.",
+    "The generated APK is a debug build and is not a Play Store-signed release.",
+    "Preserve the existing Android application ID and HTTPS-only hosted origin configuration."
+  ],
+  "verification": "The Android workflow must complete its Capacitor sync, Gradle assembleDebug and artifact upload steps on a main-branch push. Migration Governance and Cloudflare Source Validation must pass."
+}
