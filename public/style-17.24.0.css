@@ -1181,3 +1181,111 @@ html[data-compact-cards="true"] .novelGrid{gap:10px}html[data-compact-cards="tru
 .readerChapterSearchStatus{font-size:12px;color:var(--muted);margin:8px 0}
 .readerChapterSearchEmpty{padding:18px 12px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);text-align:center}
 .readerChapterItem[hidden]{display:none}
+
+
+/* 18.1.0 | Imperial homepage hero crest and editorial depth */
+.homePage .nextHero{
+  grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr);
+  background:
+    radial-gradient(ellipse at 82% 44%,rgba(91,76,190,.22),transparent 36%),
+    radial-gradient(ellipse at 95% 8%,rgba(56,117,190,.14),transparent 34%),
+    linear-gradient(132deg,#090b17 0%,#101329 54%,#0a1420 100%);
+  border-color:rgba(167,139,250,.27);
+}
+.homePage .nextHero:before{
+  background-image:linear-gradient(rgba(167,139,250,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.045) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:radial-gradient(ellipse at 75% 45%,#000 0%,transparent 66%);
+}
+.homePage .homeHeroEyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:7px 10px;border:1px solid rgba(192,168,255,.24);
+  border-radius:999px;background:rgba(113,83,190,.1);
+  color:#c8b8ff;font-size:10px;font-weight:850;letter-spacing:.16em;
+}
+.homePage .nextHero h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.055em}
+.homePage .nextHero h1 span{background:linear-gradient(105deg,#d5c6ff 0%,#a98aff 48%,#78b9f5 100%);background-clip:text;-webkit-background-clip:text}
+.homePage .nextHeroLead{color:#b2bad0}
+.homePage .heroSearch{border-color:rgba(186,173,230,.25);background:rgba(7,10,23,.84)}
+.homePage .heroSearch input{color:#f5f2ff}
+.homePage .heroSearch input::placeholder{color:#818aa5}
+.homePage .heroSearch button{background:linear-gradient(135deg,#c3a8ff,#8c72dc);color:#100d20;font-weight:850}
+.homePage .heroTags a{border-color:rgba(186,173,230,.2);color:#b5b4cc;background:rgba(255,255,255,.025)}
+.homePage .heroPromise{color:#e9e5f7}
+.homePage .heroPromise .promiseText{color:#929db8}
+.homePage .homeHeroArt{
+  position:relative;z-index:1;display:grid;place-items:center;align-self:stretch;
+  min-height:390px;isolation:isolate;perspective:1000px;
+}
+.homePage .homeHeroHalo{
+  position:absolute;width:min(82%,390px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(126,94,225,.23) 0%,rgba(56,99,173,.12) 38%,transparent 69%);
+  filter:blur(9px);
+}
+.homePage .homeHeroOrbit{
+  position:absolute;width:min(88%,420px);aspect-ratio:1;border:1px solid rgba(171,154,237,.25);
+  border-radius:50%;transform:rotateX(67deg) rotateZ(-24deg);
+  box-shadow:0 0 42px rgba(126,94,225,.1),inset 0 0 32px rgba(126,94,225,.08);
+}
+.homePage .homeHeroOrbit:before,.homePage .homeHeroOrbit:after{
+  content:"";position:absolute;border:1px solid rgba(112,168,221,.18);border-radius:50%;
+}
+.homePage .homeHeroOrbit:before{inset:12% -5%;transform:rotate(48deg)}
+.homePage .homeHeroOrbit:after{inset:-5% 12%;transform:rotate(-48deg)}
+.homePage .homeHeroCrest{
+  position:absolute;z-index:3;top:8%;right:10%;display:grid;place-items:center;
+  width:74px;aspect-ratio:1;border:1px solid rgba(204,187,255,.55);border-radius:50%;
+  background:radial-gradient(circle at 50% 44%,#1c1830 0 28%,#090b17 30% 63%,#c5a8ff 64% 66%,#11152a 68%);
+  box-shadow:0 0 0 7px rgba(167,139,250,.055),0 0 38px rgba(145,113,230,.25);
+  color:#eee6ff;text-align:center;
+}
+.homePage .homeHeroCrest b{font:600 15px Georgia,serif;letter-spacing:.1em}
+.homePage .homeHeroCrest small{position:absolute;top:78px;color:#a9a7c3;font-size:7px;line-height:1.5;letter-spacing:.16em;text-align:center}
+.homePage .homeHeroBook{
+  position:absolute;display:flex;flex-direction:column;justify-content:space-between;
+  width:clamp(132px,15vw,184px);height:clamp(205px,23vw,270px);padding:18px 15px;
+  border:1px solid rgba(214,199,255,.42);border-radius:5px 12px 12px 5px;
+  color:#f2ecff;box-shadow:16px 24px 50px rgba(0,0,0,.42),inset 5px 0 9px rgba(255,255,255,.07);
+  overflow:hidden;transform-style:preserve-3d;
+}
+.homePage .homeHeroBook:before{
+  content:"";position:absolute;inset:8px;border:1px solid rgba(222,207,255,.2);pointer-events:none;
+}
+.homePage .homeHeroBook:after{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:9px;
+  background:linear-gradient(90deg,rgba(0,0,0,.48),rgba(255,255,255,.12),transparent);
+}
+.homePage .homeHeroBook span,.homePage .homeHeroBook i{font-size:7px;font-style:normal;letter-spacing:.18em;color:#c2b8df}
+.homePage .homeHeroBook b{position:relative;z-index:1;font:600 clamp(18px,2.1vw,27px)/1.05 Georgia,serif;letter-spacing:.015em}
+.homePage .homeHeroBookBack{
+  z-index:1;left:13%;top:19%;transform:rotate(-12deg) rotateY(14deg);
+  background:radial-gradient(circle at 80% 20%,rgba(92,129,198,.34),transparent 36%),linear-gradient(145deg,#242544,#11162b 62%,#0c1727);
+}
+.homePage .homeHeroBookFront{
+  z-index:2;right:13%;bottom:10%;transform:rotate(9deg) rotateY(-12deg);
+  background:radial-gradient(circle at 78% 22%,rgba(169,132,255,.25),transparent 36%),linear-gradient(145deg,#30254d,#15152e 62%,#0b1222);
+}
+.homePage .homeHeroBookFront b{color:#f4eaff}
+.homePage .homeHeroCaption{
+  position:absolute;bottom:2%;left:50%;transform:translateX(-50%);
+  color:#a9a8c4;font-size:8px;font-weight:800;letter-spacing:.2em;white-space:nowrap;
+}
+@media(max-width:760px){
+  .homePage .nextHero{grid-template-columns:1fr;gap:0;min-height:0;padding:25px 20px 16px}
+  .homePage .homeHeroArt{min-height:265px;margin-top:5px}
+  .homePage .homeHeroCrest{top:0;right:4%;width:58px}
+  .homePage .homeHeroCrest small{top:62px;font-size:6px}
+  .homePage .homeHeroBook{width:128px;height:190px;padding:15px 12px}
+  .homePage .homeHeroBook b{font-size:19px}
+  .homePage .homeHeroBookBack{left:15%;top:15%}
+  .homePage .homeHeroBookFront{right:14%;bottom:8%}
+  .homePage .homeHeroCaption{bottom:0;font-size:7px}
+}
+@media(max-width:390px){
+  .homePage .homeHeroArt{min-height:235px}
+  .homePage .homeHeroBook{width:116px;height:170px;padding:13px 10px}
+  .homePage .homeHeroBook b{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+  .homePage .homeHeroBook{transform:none}
+}

@@ -1,0 +1,16 @@
+{
+  "id": "home-hero-crest-and-editorial-depth",
+  "title": "Give the Imperial homepage hero a distinctive visual identity",
+  "scope": [
+    "Style the existing homepage hero illustration using its existing crest, orbital and book elements.",
+    "Use an original dark imperial palette with restrained violet and sapphire light, editorial book-cover depth and a clear search focal point.",
+    "Keep the hero responsive on narrow mobile screens and respect reduced-motion preferences."
+  ],
+  "constraints": [
+    "Do not add third-party image, font or animation dependencies.",
+    "Do not change homepage content, story data, API behavior or route destinations.",
+    "Do not introduce fake story covers, ratings, counts or promotional claims.",
+    "Preserve reader-specific theme settings and existing site theme behavior."
+  ],
+  "verification": "Cloudflare Source Validation and Graphify checks must pass; verify the hero layout at desktop and mobile widths and confirm reduced-motion styles."
+}
