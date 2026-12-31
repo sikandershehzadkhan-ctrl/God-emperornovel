@@ -526,12 +526,12 @@ async function api(req,env){
   return json(rows);
  }
  if(p==="/api/leaderboard"&&m==="GET"){
-  const period=String(url.searchParams.get('period')||'all');
+  const requestedPeriod=String(url.searchParams.get('period')||'all');
+  const period=['weekly','monthly','all'].includes(requestedPeriod)?requestedPeriod:'all';
   const days=period==='weekly'?7:period==='monthly'?30:0;
-  const timeFilter=days?` AND h.updated_at>=datetime('now','-${days} days')`:'';
   const novels=await env.DB.prepare(`SELECT n.id,n.title,n.author,n.cover_url,n.rating,n.views,COUNT(DISTINCT c.id) chapter_count,COALESCE((SELECT COUNT(*) FROM unlocks u JOIN chapters uc ON uc.id=u.chapter_id WHERE uc.novel_id=n.id${days?` AND u.unlocked_at>=datetime('now','-${days} days')`:''}),0) unlocks FROM novels n LEFT JOIN chapters c ON c.novel_id=n.id AND c.publication_status='published' WHERE n.publication_status='published' AND n.rights_status IN ('original','public_domain','licensed','authorized') GROUP BY n.id ORDER BY unlocks DESC,n.views DESC,n.rating DESC LIMIT 20`).all();
   const authors=await env.DB.prepare(`SELECT author,COUNT(*) novels,SUM(views) views,ROUND(AVG(rating),2) rating FROM novels WHERE publication_status='published' AND rights_status IN ('original','public_domain','licensed','authorized') GROUP BY author ORDER BY views DESC,rating DESC LIMIT 20`).all();
-  return json({period,novels:novels.results||[],authors:authors.results||[]});
+  return json({period,ranking_metric:'chapter_unlocks',period_days:days,novels:novels.results||[],authors:authors.results||[]});
  }
  if(p==="/api/tier-list"&&m==="GET"){
   const rows=(await env.DB.prepare(`SELECT n.id,n.title,n.author,n.cover_url,n.rating,n.views,COUNT(c.id) chapter_count FROM novels n LEFT JOIN chapters c ON c.novel_id=n.id AND c.publication_status='published' WHERE n.publication_status='published' AND n.rights_status IN ('original','public_domain','licensed','authorized') GROUP BY n.id ORDER BY n.rating DESC,n.views DESC LIMIT 60`).all()).results||[];
