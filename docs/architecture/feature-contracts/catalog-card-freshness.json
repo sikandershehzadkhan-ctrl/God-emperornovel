@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "contractId": "catalog-card-freshness",
+  "status": "proposed",
+  "owner": "web-experience",
+  "decision": "Public catalogue cards may display a compact relative update label derived from the published novel record's updated_at timestamp.",
+  "scope": [
+    "public/app.js",
+    "public/app-17.24.0.js",
+    "public/style-17.24.0.css",
+    "scripts/test-catalog-card-freshness.mjs",
+    "package.json"
+  ],
+  "invariants": [
+    "Freshness labels are derived exclusively from the existing public /api/novels updated_at field.",
+    "Missing, invalid, or materially future timestamps produce no freshness label.",
+    "SQL-style UTC timestamps are parsed consistently; valid ISO timestamps remain supported.",
+    "The UI does not claim that a story is trending, recently updated, or active without the underlying timestamp.",
+    "Editable and served browser bundles remain byte-identical.",
+    "No API, database schema, production data, or Worker deployment changes are included."
+  ],
+  "acceptance": [
+    "Valid timestamps are rendered as concise relative update labels.",
+    "Missing, invalid and future timestamps are omitted.",
+    "Freshness text is accessible and visually subordinate to title and chapter metrics.",
+    "Regression coverage runs as part of npm run build."
+  ],
+  "releaseBoundary": "Frontend and test change only. Production deployment remains outside this change and requires normal release authorization."
+}
