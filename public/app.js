@@ -486,9 +486,36 @@ async function discoveryPage(kind){
   root.innerHTML=pageStart('Trending Now','Popular stories and fresh activity across the Imperial catalog.')+`<section class="section"><div class="sectionHead"><div><h2>Trending Stories</h2><p>Discover what readers are exploring now.</p></div><a class="ghost" href="/catalog?sort=trending">Catalog →</a></div><div id="trendingGrid" class="grid"></div></section></div></div>`;const d=await api('/api/novels?sort=trending&limit=24');$('#trendingGrid').innerHTML=(d.results||[]).map(card).join('')||'<div class="empty" style="grid-column:1/-1">No published novels yet.</div>';return;
  }
  if(kind==='leaderboard'){
-  root.innerHTML=pageStart('Leaderboard','Story and author activity, with weekly, monthly and all-time views.')+`<div class="tabs"><a class="period active" data-period="weekly">Weekly</a><a class="period" data-period="monthly">Monthly</a><a class="period" data-period="all">All Time</a></div><section class="section"><div class="sectionHead"><div><h2>Top Novels</h2><p>Based on published catalog activity.</p></div></div><div id="lbNovels" class="grid"></div></section><section class="section"><div class="sectionHead"><div><h2>Top Authors</h2><p>Authors with published stories.</p></div></div><div id="lbAuthors" class="grid"></div></section></div></div>`;
-  async function load(period){const d=await api('/api/leaderboard?period='+period);$('#lbNovels').innerHTML=(d.novels||[]).map((n,i)=>`<article class="panel"><div class="rankBadge">#${i+1}</div><div class="cardTitle">${esc(n.title)}</div><div class="muted">${esc(n.author||'Unknown')}</div><div class="meta"><span>★ ${ratingText(n.rating)}</span><span>◉ ${Number(n.views||0).toLocaleString()} views</span><span>◷ ${Number(n.chapter_count||0)} ch.</span></div><a class="ghost" href="/novel/${n.id}">Open Novel →</a></article>`).join('')||'<div class="empty">No ranked novels yet.</div>';$('#lbAuthors').innerHTML=(d.authors||[]).map((x,i)=>`<article class="panel"><div class="rankBadge">#${i+1}</div><h3>${esc(x.author)}</h3><div class="meta"><span>${Number(x.novels||0)} novels</span><span>★ ${Number(x.rating||0).toFixed(1)}</span><span>◉ ${Number(x.views||0).toLocaleString()} views</span></div><a class="ghost" href="/catalog?author=${encodeURIComponent(x.author)}">View stories →</a></article>`).join('')||'<div class="empty">No ranked authors yet.</div>'}
-  $$('.period').forEach(b=>b.onclick=()=>{$$('.period').forEach(x=>x.classList.remove('active'));b.classList.add('active');load(b.dataset.period)});load('weekly');return;
+  root.innerHTML=pageStart('Leaderboard','Real reader activity across weekly, monthly and all-time story rankings.')+`<div class="tabs" role="group" aria-label="Leaderboard time period"><button class="period active" type="button" data-period="weekly" aria-pressed="true">7 days</button><button class="period" type="button" data-period="monthly" aria-pressed="false">30 days</button><button class="period" type="button" data-period="all" aria-pressed="false">All time</button></div><p id="lbPeriodSummary" class="muted" role="status" aria-live="polite">Loading real chapter-unlock activity…</p><section class="section"><div class="sectionHead"><div><h2>Top Novels</h2><p>Ranked by chapter unlocks in the selected period. Views and ratings provide context.</p></div></div><div id="lbNovels" class="grid" aria-busy="true"></div></section><section class="section"><div class="sectionHead"><div><h2>Top Authors</h2><p>All-time published-story activity, independent of the novel period above.</p></div></div><div id="lbAuthors" class="grid" aria-busy="true"></div></section></div></div>`;
+  const periodLabels={weekly:'the last 7 days',monthly:'the last 30 days',all:'all recorded time'};
+  const buttons=Array.from(root.querySelectorAll('.period[data-period]'));
+  async function load(period){
+   if(!['weekly','monthly','all'].includes(period))return;
+   buttons.forEach(button=>{const active=button.dataset.period===period;button.setAttribute('aria-pressed',String(active));button.classList.toggle('active',active);button.disabled=true});
+   const novels=$('#lbNovels'),authors=$('#lbAuthors'),summary=$('#lbPeriodSummary');
+   novels.setAttribute('aria-busy','true');authors.setAttribute('aria-busy','true');
+   novels.innerHTML='<div class="panel" role="status">Loading story rankings…</div>';
+   authors.innerHTML='<div class="panel" role="status">Loading author rankings…</div>';
+   summary.textContent='Ranking by recorded chapter unlocks from '+periodLabels[period]+'.';
+   try{
+    const d=await apiWithTimeout('/api/leaderboard?period='+encodeURIComponent(period),{},12000);
+    const rows=Array.isArray(d.novels)?d.novels:[];
+    novels.innerHTML=rows.map((n,i)=>`<article class="panel"><div class="rankBadge">#${i+1}</div><div class="cardTitle">${esc(n.title||'Untitled story')}</div><div class="muted">${esc(n.author||'Unknown author')}</div><div class="meta"><span>♛ ${Number(n.unlocks||0).toLocaleString()} unlocks</span><span>◉ ${Number(n.views||0).toLocaleString()} total views</span><span>★ ${ratingText(n.rating)}</span><span>◷ ${Number(n.chapter_count||0)} ch.</span></div><a class="ghost" href="/novel/${Number(n.id)}">Open Novel →</a></article>`).join('')||'<div class="empty">No chapter-unlock activity is available for this period yet.</div>';
+    const authorRows=Array.isArray(d.authors)?d.authors:[];
+    authors.innerHTML=authorRows.map((x,i)=>`<article class="panel"><div class="rankBadge">#${i+1}</div><h3>${esc(x.author||'Unknown author')}</h3><div class="meta"><span>${Number(x.novels||0)} published novels</span><span>★ ${Number(x.rating||0).toFixed(1)} average</span><span>◉ ${Number(x.views||0).toLocaleString()} total views</span></div><a class="ghost" href="/catalog?author=${encodeURIComponent(String(x.author||''))}">View stories →</a></article>`).join('')||'<div class="empty">No published author activity is available yet.</div>';
+    summary.textContent='Story rankings use chapter unlocks from '+periodLabels[period]+'. Author rankings show all-time published-story activity.';
+   }catch(error){
+    summary.textContent='Leaderboard data could not be loaded.';
+    novels.innerHTML='<div class="notice" role="alert">Story rankings are temporarily unavailable. <button class="secondary" id="lbRetry" type="button">Try again</button></div>';
+    authors.innerHTML='<div class="empty">Author rankings are temporarily unavailable.</div>';
+    $('#lbRetry')?.addEventListener('click',()=>load(period),{once:true});
+   }finally{
+    novels.setAttribute('aria-busy','false');authors.setAttribute('aria-busy','false');
+    buttons.forEach(button=>{button.disabled=false});
+   }
+  }
+  buttons.forEach(button=>button.addEventListener('click',()=>load(button.dataset.period)));
+  load('weekly');return;
  }
  if(kind==='tier-list'){
   root.innerHTML=pageStart('Tier List','A simple discovery view based on published ratings and activity. It is not an official quality judgment.')+`<div id="tiers" class="tierGrid"></div></div></div>`;const d=await api('/api/tier-list');const names={S:'S Tier',A:'A Tier',B:'B Tier',C:'C Tier'};$('#tiers').innerHTML=Object.entries(d.tiers||{}).map(([k,items])=>`<section class="tierPanel"><h2>${names[k]}</h2><div class="miniGrid">${items.map(n=>`<a class="miniCard" href="/novel/${n.id}"><img src="${img(n.cover_url,n.title)}" alt=""><b>${esc(n.title)}</b><span>${esc(n.author||'Unknown')} · ★ ${ratingText(n.rating)}</span></a>`).join('')||'<div class="empty">No novels here yet.</div>'}</div></section>`).join('');return;
