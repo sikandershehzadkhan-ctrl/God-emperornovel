@@ -1,0 +1,24 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const app = await readFile("public/app.js", "utf8");
+const served = await readFile("public/app-17.24.0.js", "utf8");
+const css = await readFile("public/style-17.24.0.css", "utf8");
+assert.equal(app, served, "editable and served catalog bundles must match");
+const start = app.indexOf("function catalogPaginationItems(");
+const end = app.indexOf("\n", start);
+assert.ok(start >= 0 && end > start, "catalog page-window helper must exist");
+const pages = new Function(app.slice(start, end) + "; return catalogPaginationItems;")();
+assert.deepEqual(pages(1, 0), []);
+assert.deepEqual(pages(1, 5), [1, 2, 3, 4, 5]);
+assert.deepEqual(pages(1, 20), [1, 2, 3, "…", 20]);
+assert.deepEqual(pages(10, 20), [1, "…", 9, 10, 11, "…", 20]);
+assert.deepEqual(pages(20, 20), [1, "…", 19, 20]);
+assert.deepEqual(pages(999, 20), [1, "…", 19, 20], "out-of-range current pages clamp to the last page");
+assert.match(app, /const pageHref=target=>\{const linkParams=new URLSearchParams\(\);for\(const \[key,value\] of Object\.entries\(vals\)\)if\(value\)linkParams\.set\(key,value\)/, "page links must preserve active discovery filters");
+assert.match(app, /aria-label="Catalog pages"/);
+assert.match(app, /aria-current="page" aria-label="Page \$\{item\}, current page"/);
+assert.match(app, /catalogPageGap/);
+assert.match(css, /\.catalogPageNumber:focus-visible/);
+assert.match(css, /\.catalogPageNumber\.is-current/);
+console.log("PASS: catalog pagination exposes a compact numbered page window, preserves filters, clamps edge cases, and provides accessible current-page and keyboard-focus states.");
