@@ -32,7 +32,7 @@ assert.equal((catalogLoad.match(/requestId!==latestCatalogRequest/g)||[]).length
 assert.ok(app.includes("const searchInput=form.elements.q;let searchTimer=null;"), "Catalogue search should react to typed input.");
 assert.ok(app.includes("searchTimer=setTimeout(syncCatalogState,350)"), "Catalogue search should debounce requests.");
 assert.ok(app.includes("history.replaceState(null,'','/catalog'"), "Live search should keep the URL in sync without a page reload.");
-assert.ok(app.includes("load(1)},350)}));"), "A changed search should reset to the first result page.");
+assert.ok(app.includes("renderFilterChips();const rail=$('.catalogSortRail');if(rail)rail.outerHTML=catalogSortRail(vals);load(1)};searchInput.addEventListener"), "A changed search should refresh filter UI and reset to the first result page.");
 assert.ok(app.includes("form.querySelectorAll('select').forEach(select=>select.addEventListener('change',syncCatalogState));"), "Catalogue filters should apply immediately when a select changes.");
 assert.ok(app.includes("renderFilterChips();const rail=$('.catalogSortRail');if(rail)rail.outerHTML=catalogSortRail(vals);load(1)"), "Immediate filters should refresh active chips, sort state, and first-page results.");
 assert.ok(app.includes("for(const key of ['q','author','language'])vals[key]=String(form.elements[key]?.value||'').trim();"), "Immediate filters should preserve text filters already entered by the reader.");
