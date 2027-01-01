@@ -61,7 +61,7 @@ const start = worker.indexOf('if(p==="/api/novels"){');
 const end = worker.indexOf("let nm=p.match", start);
 assert.ok(start >= 0 && end > start, "Catalog API handler must exist");
 const handler = worker.slice(start, end);
-assert.match(handler, /searchTerm=\(q\.get\("q"\)\|\|""\)\.trim\(\)\.slice\(0,120\),term=searchTerm\.toLowerCase\(\)/, "Catalogue API must define the raw and normalized search terms before returning filter metadata.");
+assert.match(handler, /searchTerm=readFilter\("q",120\),term=searchTerm\.toLowerCase\(\)/, "Catalogue API must define the bounded raw and normalized search terms before returning filter metadata.");
 assert.match(handler, /readFilter=\(name,max=80\)=>\(q\.get\(name\)\|\|""\)\.trim\(\)\.slice\(0,max\)/, "All free-text catalogue filters must be trimmed and length-bounded before SQL binding.");
 assert.match(handler, /genre=readFilter\("genre"\),tag=readFilter\("tag"\),status=readFilter\("status"\),kind=readFilter\("kind"\),language=readFilter\("language"\),author=readFilter\("author"\)/, "Every catalogue filter must use the bounded query reader.");
 assert.match(handler, /sort=readFilter\("sort",24\)\|\|"updated"/, "Catalogue sort input must be bounded before selecting an order.");
