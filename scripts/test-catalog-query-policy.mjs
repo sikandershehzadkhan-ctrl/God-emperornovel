@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { normalizeCatalogMinRating, normalizeCatalogPagination } from "../src/catalog-query-policy.mjs";
+import { normalizeCatalogFilter, normalizeCatalogMinRating, normalizeCatalogPagination } from "../src/catalog-query-policy.mjs";
+
+assert.equal(normalizeCatalogFilter("  fantasy  "), "fantasy");
+assert.equal(normalizeCatalogFilter("x".repeat(130), 120).length, 120);
+assert.equal(normalizeCatalogFilter(null), "");
+assert.equal(normalizeCatalogFilter("  "), "");
+assert.equal(normalizeCatalogFilter("x".repeat(100), 0).length, 80);
 
 assert.equal(normalizeCatalogMinRating("8"), 8);
 assert.equal(normalizeCatalogMinRating(10), 10);
@@ -62,7 +68,7 @@ const end = worker.indexOf("let nm=p.match", start);
 assert.ok(start >= 0 && end > start, "Catalog API handler must exist");
 const handler = worker.slice(start, end);
 assert.match(handler, /searchTerm=readFilter\("q",120\),term=searchTerm\.toLowerCase\(\)/, "Catalogue API must define the bounded raw and normalized search terms before returning filter metadata.");
-assert.match(handler, /readFilter=\(name,max=80\)=>\(q\.get\(name\)\|\|""\)\.trim\(\)\.slice\(0,max\)/, "All free-text catalogue filters must be trimmed and length-bounded before SQL binding.");
+assert.match(handler, /readFilter=\(name,max=80\)=>normalizeCatalogFilter\(q\.get\(name\),max\)/, "All free-text catalogue filters must use the tested bounded query normalizer.");
 assert.match(handler, /genre=readFilter\("genre"\),tag=readFilter\("tag"\),status=readFilter\("status"\),kind=readFilter\("kind"\),language=readFilter\("language"\),author=readFilter\("author"\)/, "Every catalogue filter must use the bounded query reader.");
 assert.match(handler, /sort=readFilter\("sort",24\)\|\|"updated"/, "Catalogue sort input must be bounded before selecting an order.");
 assert.match(handler, /filters:\{q:searchTerm,/, "Catalogue filter metadata must use the locally defined search term.");
