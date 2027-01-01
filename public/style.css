@@ -1304,3 +1304,16 @@ html[data-compact-cards="true"] .novelGrid{gap:10px}html[data-compact-cards="tru
   .catalogCard,.catalogCover img{transition:none}
   .catalogCard:hover,.catalogCard:focus-visible{transform:none}
 }
+
+/* 17.25.16: catalogue touch targets and keyboard focus */
+.catalogTop .filterGroup select,.catalogTop .filterGroup input{min-height:44px}
+.catalogTop .actions .primary,.catalogTop .actions .ghost{min-height:44px}
+.catalogTop .actions a:focus-visible,.catalogTop .filterGroup select:focus-visible,.catalogTop .filterGroup input:focus-visible,.catalogSearch .search:focus-within{outline:2px solid #b69ae8;outline-offset:3px}
+@media(max-width:620px){
+  .catalogTop .filterGroup select,.catalogTop .filterGroup input{min-height:44px}
+  .catalogTop .actions .primary,.catalogTop .actions .ghost{min-height:44px}
+  .catalogTop .actions{gap:10px}
+}
+@media(hover:none){
+  .catalogCard:hover{transform:none;box-shadow:none}
+}
