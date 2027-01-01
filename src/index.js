@@ -13,7 +13,7 @@ import { createRuntimeFeatureSchemaEnsurer } from "./runtime-feature-schema.mjs"
 import { createDonationReferenceIndexEnsurer } from "./donation-reference-index.mjs";
 import { validateAuthorApplication, validateAuthorApplicationDecision } from "./author-application-policy.mjs";
 import { validateReadingHistoryInput } from "./reading-history-policy.mjs";
-import { normalizeCatalogMinRating, normalizeCatalogPagination } from "./catalog-query-policy.mjs";
+import { normalizeCatalogFilter, normalizeCatalogMinRating, normalizeCatalogPagination } from "./catalog-query-policy.mjs";
 import { CONTENT_FORMATS, CONTENT_FORMAT_IDS } from "./content-formats.mjs";
 const json=(d,s=200,h={})=>new Response(JSON.stringify(d),{status:s,headers:{"content-type":"application/json;charset=UTF-8","cache-control":"no-store",...h}});
 const now=()=>Math.floor(Date.now()/1000);
@@ -452,7 +452,7 @@ async function api(req,env){
  if(p==="/api/formats"&&m==="GET")return json({formats:CONTENT_FORMATS,groups:["text","comics","screen","audio","interactive"],version:1});
 
  if(p==="/api/novels"){
-  const q=url.searchParams,readFilter=(name,max=80)=>(q.get(name)||"").trim().slice(0,max),searchTerm=readFilter("q",120),term=searchTerm.toLowerCase(),genre=readFilter("genre"),tag=readFilter("tag"),status=readFilter("status"),kind=readFilter("kind"),language=readFilter("language"),author=readFilter("author"),minRating=normalizeCatalogMinRating(q.get("min_rating")),sort=readFilter("sort",24)||"updated";
+  const q=url.searchParams,readFilter=(name,max=80)=>normalizeCatalogFilter(q.get(name),max),searchTerm=readFilter("q",120),term=searchTerm.toLowerCase(),genre=readFilter("genre"),tag=readFilter("tag"),status=readFilter("status"),kind=readFilter("kind"),language=readFilter("language"),author=readFilter("author"),minRating=normalizeCatalogMinRating(q.get("min_rating")),sort=readFilter("sort",24)||"updated";
   let where=" FROM novels n WHERE n.publication_status='published' AND n.rights_status IN ('original','public_domain','licensed','authorized')",a=[];
   if(term){where+=" AND (LOWER(n.title) LIKE ? OR LOWER(n.author) LIKE ? OR LOWER(n.description) LIKE ? OR LOWER(n.alt_titles) LIKE ?)";const z="%"+term+"%";a.push(z,z,z,z)}
   if(genre){where+=" AND n.id IN(SELECT ng.novel_id FROM novel_genres ng JOIN genres g ON g.id=ng.genre_id WHERE g.slug=?)";a.push(genre)}
