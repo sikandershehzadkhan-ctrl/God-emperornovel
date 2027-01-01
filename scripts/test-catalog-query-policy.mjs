@@ -61,6 +61,8 @@ const start = worker.indexOf('if(p==="/api/novels"){');
 const end = worker.indexOf("let nm=p.match", start);
 assert.ok(start >= 0 && end > start, "Catalog API handler must exist");
 const handler = worker.slice(start, end);
+assert.match(handler, /searchTerm=\(q\.get\("q"\)\|\|""\)\.trim\(\)\.slice\(0,120\),term=searchTerm\.toLowerCase\(\)/, "Catalogue API must define the raw and normalized search terms before returning filter metadata.");
+assert.match(handler, /filters:\{q:searchTerm,/, "Catalogue filter metadata must use the locally defined search term.");
 assert.match(handler, /normalizeCatalogMinRating\(q\.get\("min_rating"\)\)/);
 assert.match(handler, /SELECT COUNT\(\*\) AS total"\+where/);
 assert.match(handler, /normalizeCatalogPagination\(q\.get\("page"\),q\.get\("limit"\),total\)/);
