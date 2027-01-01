@@ -27,7 +27,7 @@ assert.match(catalogLoad, /skeletonCard/);
 assert.match(catalogLoad, /catalogRetry/);
 assert.match(catalogLoad, /catch\(error\)/);
 assert.match(catalogLoad, /let latestCatalogRequest=0/);
-assert.match(catalogLoad, /const requestId=\\+\\+latestCatalogRequest/);
+assert.ok(catalogLoad.includes("const requestId=++latestCatalogRequest"));
 assert.equal((catalogLoad.match(/requestId!==latestCatalogRequest/g)||[]).length, 2, "Stale catalogue successes and failures must both be ignored.");
 
 assert.match(app, /else if\(p==='\/discover'\|\|p==='\/catalog'\)await catalog\(\)/);
