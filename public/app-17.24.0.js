@@ -331,9 +331,12 @@ async function catalog(){const root=$('#app');const qs=new URLSearchParams(locat
    if(!d||!Array.isArray(d.results))throw new Error('The catalog returned an unexpected response. Please retry.');
    const items=d.results.filter(item=>item&&typeof item==='object'&&!Array.isArray(item)&&item.id!==null&&item.id!==undefined&&String(item.id).trim()!=='');
    const positiveInt=(value,fallback)=>Number.isSafeInteger(Number(value))&&Number(value)>0?Number(value):fallback;
-   const currentPage=positiveInt(d.page,page),pageSize=positiveInt(d.limit,24);
+   const pageSize=positiveInt(d.limit,24);
    const rawTotal=Number(d.total),total=Number.isSafeInteger(rawTotal)&&rawTotal>=0?rawTotal:items.length;
-   const rawPages=Number(d.total_pages),totalPages=Number.isSafeInteger(rawPages)&&rawPages>=0?rawPages:Math.ceil(total/pageSize);
+   const rawPages=Number(d.total_pages),calculatedPages=Math.ceil(total/pageSize);
+   const totalPages=Number.isSafeInteger(rawPages)&&rawPages>=0&&(rawPages>0||total===0)?rawPages:calculatedPages;
+   const requestedCurrentPage=positiveInt(d.page,page);
+   const currentPage=totalPages>0?Math.min(requestedCurrentPage,totalPages):1;
    const first=items.length?((currentPage-1)*pageSize)+1:0,last=items.length?first+items.length-1:0;
    count.textContent=items.length?`Showing ${first}–${last} of ${total} stories · Page ${currentPage} of ${totalPages}`:'No stories found';
    grid.innerHTML=items.length?items.map(catalogCard).join():`<div class="catalogEmpty" style="grid-column:1/-1"><div class="catalogEmptyIcon">♛</div><h2>No works matched this selection.</h2><p>Try another title, genre, tag, status, format, language or rating.</p><div class="catalogEmptyActions"><a class="primary" href="/catalog">Reset Catalog</a><a class="secondary" href="/genres">Browse Genres</a><a class="ghost" href="/tags">Browse Tags</a></div></div>`;
