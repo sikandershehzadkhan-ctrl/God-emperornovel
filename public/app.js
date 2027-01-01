@@ -321,18 +321,26 @@ async function catalog(){const root=$('#app');const qs=new URLSearchParams(locat
  const renderFilterChips=()=>{const active=Object.entries(vals).filter(([k,v])=>v&&!(k==='sort'&&v==='updated'));const el=$('#activeFilters');if(!active.length){el.innerHTML='';el.hidden=true;return}el.hidden=false;el.innerHTML='<span class="activeFiltersLabel">Active filters</span>'+active.map(([k,v])=>{const label=friendly[k]?.[v]||v;return '<a class="activeFilter" href="'+esc(filterHref(k))+'" aria-label="Remove '+esc(filterNames[k]||k)+' filter"><span>'+esc(filterNames[k]||k)+': '+esc(label)+'</span><b aria-hidden="true">×</b></a>'}).join('')+'<a class="clearFilters" href="/catalog">Clear all</a>'};
  renderFilterChips();
  async function load(page=1){
+  page=Number.isSafeInteger(Number(page))&&Number(page)>0?Number(page):1;
   const p=new URLSearchParams();for(const [k,v] of Object.entries(vals))if(v)p.set(k,v);p.set('limit','24');p.set('page',page);
   const count=$('#resultCount'),grid=$('#cat');
   count.textContent='Loading catalog...';grid.setAttribute('aria-busy','true');
   grid.innerHTML='<div class="skeletonCard" aria-hidden="true"></div><div class="skeletonCard" aria-hidden="true"></div><div class="skeletonCard" aria-hidden="true"></div><div class="skeletonCard" aria-hidden="true"></div>';
   try{
-   const d=await apiWithTimeout('/api/novels?'+p,{},12000),items=d.results||[];
-   const currentPage=Number(d.page||page),pageSize=Number(d.limit||24),total=Number(d.total||items.length),totalPages=Number(d.total_pages||0),first=items.length?((currentPage-1)*pageSize)+1:0,last=items.length?first+items.length-1:0;count.textContent=items.length?`Showing ${first}–${last} of ${total} stories · Page ${currentPage} of ${totalPages}`:'No stories found';
+   const d=await apiWithTimeout('/api/novels?'+p,{},12000);
+   if(!d||!Array.isArray(d.results))throw new Error('The catalog returned an unexpected response. Please retry.');
+   const items=d.results;
+   const positiveInt=(value,fallback)=>Number.isSafeInteger(Number(value))&&Number(value)>0?Number(value):fallback;
+   const currentPage=positiveInt(d.page,page),pageSize=positiveInt(d.limit,24);
+   const rawTotal=Number(d.total),total=Number.isSafeInteger(rawTotal)&&rawTotal>=0?rawTotal:items.length;
+   const rawPages=Number(d.total_pages),totalPages=Number.isSafeInteger(rawPages)&&rawPages>=0?rawPages:Math.ceil(total/pageSize);
+   const first=items.length?((currentPage-1)*pageSize)+1:0,last=items.length?first+items.length-1:0;
+   count.textContent=items.length?`Showing ${first}–${last} of ${total} stories · Page ${currentPage} of ${totalPages}`:'No stories found';
    grid.innerHTML=items.length?items.map(catalogCard).join():`<div class="catalogEmpty" style="grid-column:1/-1"><div class="catalogEmptyIcon">♛</div><h2>No works matched this selection.</h2><p>Try another title, genre, tag, status, format, language or rating.</p><div class="catalogEmptyActions"><a class="primary" href="/catalog">Reset Catalog</a><a class="secondary" href="/genres">Browse Genres</a><a class="ghost" href="/tags">Browse Tags</a></div></div>`;
    grid.removeAttribute('aria-busy');
    const pager=$('#pager');pager.innerHTML='';pager.setAttribute('role','navigation');pager.setAttribute('aria-label','Catalog pagination');
    const pageHref=target=>{const linkParams=new URLSearchParams();for(const [key,value] of Object.entries(vals))if(value)linkParams.set(key,value);linkParams.set('limit',String(pageSize));linkParams.set('page',String(target));return '/catalog?'+linkParams.toString()};
-   if(totalPages>0){if(d.has_previous)pager.insertAdjacentHTML('beforeend',`<a class="catalogPageArrow" rel="prev" href="${esc(pageHref(currentPage-1))}" aria-label="Go to previous page">← Previous</a>`);for(const item of catalogPaginationItems(currentPage,totalPages)){if(item==='…')pager.insertAdjacentHTML('beforeend','<span class="catalogPageGap" aria-hidden="true">…</span>');else if(item===currentPage)pager.insertAdjacentHTML('beforeend',`<span class="catalogPageNumber is-current" aria-current="page" aria-label="Page ${item}, current page">${item}</span>`);else pager.insertAdjacentHTML('beforeend',`<a class="catalogPageNumber" href="${esc(pageHref(item))}" aria-label="Go to page ${item}">${item}</a>`)}if(d.has_next)pager.insertAdjacentHTML('beforeend',`<a class="catalogPageArrow" rel="next" href="${esc(pageHref(currentPage+1))}" aria-label="Go to next page">Next →</a>`)}
+   if(totalPages>0){if(d.has_previous===true||(d.has_previous===undefined&&currentPage>1))pager.insertAdjacentHTML('beforeend',`<a class="catalogPageArrow" rel="prev" href="${esc(pageHref(currentPage-1))}" aria-label="Go to previous page">← Previous</a>`);for(const item of catalogPaginationItems(currentPage,totalPages)){if(item==='…')pager.insertAdjacentHTML('beforeend','<span class="catalogPageGap" aria-hidden="true">…</span>');else if(item===currentPage)pager.insertAdjacentHTML('beforeend',`<span class="catalogPageNumber is-current" aria-current="page" aria-label="Page ${item}, current page">${item}</span>`);else pager.insertAdjacentHTML('beforeend',`<a class="catalogPageNumber" href="${esc(pageHref(item))}" aria-label="Go to page ${item}">${item}</a>`)}if(d.has_next===true||(d.has_next===undefined&&currentPage<totalPages))pager.insertAdjacentHTML('beforeend',`<a class="catalogPageArrow" rel="next" href="${esc(pageHref(currentPage+1))}" aria-label="Go to next page">Next →</a`)}
   }catch(error){
    count.textContent='Catalog temporarily unavailable';grid.removeAttribute('aria-busy');$('#pager').innerHTML='';
    grid.innerHTML=`<div class="notice" role="alert" style="grid-column:1/-1"><h2>We could not load the catalog.</h2><p>${esc(error.message||'Please try again in a moment.')}</p><button class="primary" id="catalogRetry" type="button">Try again</button></div>`;
