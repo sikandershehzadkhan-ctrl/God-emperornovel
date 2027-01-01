@@ -33,6 +33,9 @@ assert.ok(app.includes("const searchInput=form.elements.q;let searchTimer=null;"
 assert.ok(app.includes("searchTimer=setTimeout(()=>{vals.q=String(searchInput.value||'').trim();"), "Catalogue search should debounce requests.");
 assert.ok(app.includes("history.replaceState(null,'','/catalog'"), "Live search should keep the URL in sync without a page reload.");
 assert.ok(app.includes("load(1)},350)}));"), "A changed search should reset to the first result page.");
+assert.ok(app.includes("form.querySelectorAll('select').forEach(select=>select.addEventListener('change',syncCatalogState));"), "Catalogue filters should apply immediately when a select changes.");
+assert.ok(app.includes("renderFilterChips();const rail=$('.catalogSortRail');if(rail)rail.outerHTML=catalogSortRail(vals);load(1)"), "Immediate filters should refresh active chips, sort state, and first-page results.");
+assert.ok(app.includes("for(const key of ['q','author','language'])vals[key]=String(form.elements[key]?.value||'').trim();"), "Immediate filters should preserve text filters already entered by the reader.");
 
 assert.match(app, /else if\(p==='\/discover'\|\|p==='\/catalog'\)await catalog\(\)/);
 assert.match(app, /x==='\/catalog'&&path==='\/discover'/);
