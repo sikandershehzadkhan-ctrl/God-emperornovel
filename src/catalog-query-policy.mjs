@@ -28,3 +28,8 @@ export function normalizeCatalogPagination(pageValue, limitValue, totalValue) {
     offset: (page - 1) * limit
   };
 }
+
+export function normalizeCatalogFilter(value, maxLength = 80) {
+  const limit = Number.isSafeInteger(maxLength) && maxLength > 0 ? maxLength : 80;
+  return String(value ?? "").trim().slice(0, limit);
+}
