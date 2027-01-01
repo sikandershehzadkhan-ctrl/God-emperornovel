@@ -452,7 +452,7 @@ async function api(req,env){
  if(p==="/api/formats"&&m==="GET")return json({formats:CONTENT_FORMATS,groups:["text","comics","screen","audio","interactive"],version:1});
 
  if(p==="/api/novels"){
-  const q=url.searchParams,searchTerm=(q.get("q")||"").trim().slice(0,120),term=searchTerm.toLowerCase(),genre=q.get("genre"),tag=q.get("tag"),status=q.get("status"),kind=q.get("kind"),language=q.get("language"),author=(q.get("author")||"").trim(),minRating=normalizeCatalogMinRating(q.get("min_rating")),sort=q.get("sort")||"updated";
+  const q=url.searchParams,readFilter=(name,max=80)=>(q.get(name)||"").trim().slice(0,max),searchTerm=readFilter("q",120),term=searchTerm.toLowerCase(),genre=readFilter("genre"),tag=readFilter("tag"),status=readFilter("status"),kind=readFilter("kind"),language=readFilter("language"),author=readFilter("author"),minRating=normalizeCatalogMinRating(q.get("min_rating")),sort=readFilter("sort",24)||"updated";
   let where=" FROM novels n WHERE n.publication_status='published' AND n.rights_status IN ('original','public_domain','licensed','authorized')",a=[];
   if(term){where+=" AND (LOWER(n.title) LIKE ? OR LOWER(n.author) LIKE ? OR LOWER(n.description) LIKE ? OR LOWER(n.alt_titles) LIKE ?)";const z="%"+term+"%";a.push(z,z,z,z)}
   if(genre){where+=" AND n.id IN(SELECT ng.novel_id FROM novel_genres ng JOIN genres g ON g.id=ng.genre_id WHERE g.slug=?)";a.push(genre)}
