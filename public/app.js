@@ -291,14 +291,18 @@ async function home(){
  const rankingPeriodButtons=Array.from(document.querySelectorAll('.homeRankPeriod'));
  rankingPeriodButtons.forEach(button=>button.addEventListener('click',async()=>{
   const period=button.dataset.period;
-  if(!['weekly','monthly','all'].includes(period))return;
-  rankingPeriodButtons.forEach(control=>{control.setAttribute('aria-pressed',String(control===button));control.disabled=true});
+  if(!['weekly','monthly','all'].includes(period)||button.getAttribute('aria-pressed')==='true')return;
+  const previous=rankingPeriodButtons.find(control=>control.getAttribute('aria-pressed')==='true');
+  rankingPeriodButtons.forEach(control=>{control.disabled=true});
   if(rankings){rankings.setAttribute('aria-busy','true');rankings.innerHTML='<div class="homeRankingLoading" aria-hidden="true"></div><div class="homeRankingLoading" aria-hidden="true"></div>'}
   try{
    const payload=await apiWithTimeout('/api/leaderboard?period='+period,{},10000);
+   rankingPeriodButtons.forEach(control=>control.setAttribute('aria-pressed',String(control===button)));
    renderHomeRankings({status:'fulfilled',value:payload});
   }catch(error){
-   renderHomeRankings({status:'rejected',reason:error});
+   if(previous)previous.setAttribute('aria-pressed','true');
+   if(rankings){rankings.setAttribute('aria-busy','false');rankings.innerHTML='<div class="homeDiscoveryEmpty" role="status">Could not load the '+esc(period)+' rankings. Your previous ranking period is still selected. <button type="button" class="secondary" data-retry-ranking="'+esc(period)+'">Try again</button></div>'}
+   rankings?.querySelector('[data-retry-ranking]')?.addEventListener('click',()=>button.click(),{once:true});
   }finally{
    rankingPeriodButtons.forEach(control=>{control.disabled=false});
   }
