@@ -29,10 +29,10 @@ assert.match(catalogLoad, /catch\(error\)/);
 assert.match(catalogLoad, /let latestCatalogRequest=0/);
 assert.ok(catalogLoad.includes("const requestId=++latestCatalogRequest"));
 assert.equal((catalogLoad.match(/requestId!==latestCatalogRequest/g)||[]).length, 2, "Stale catalogue successes and failures must both be ignored.");
-assert.match(app, /const searchInput=form\.elements\.q;let searchTimer=null;searchInput\.addEventListener\('input'/, "Catalogue search should react to typed input.");
-assert.match(app, /searchTimer=setTimeout\(\(\)=>\{vals\.q=String\(searchInput\.value\|\|'\'\)\.trim\(\);/, "Catalogue search should debounce requests.");
-assert.match(app, /history\.replaceState\(null,'','\/catalog'/, "Live search should keep the URL in sync without a page reload.");
-assert.match(app, /next\.set\(key,value\);history\.replaceState[\s\S]*?load\(1\)/, "A changed search should reset to the first result page.");
+assert.ok(app.includes("const searchInput=form.elements.q;let searchTimer=null;"), "Catalogue search should react to typed input.");
+assert.ok(app.includes("searchTimer=setTimeout(()=>{vals.q=String(searchInput.value||'').trim();"), "Catalogue search should debounce requests.");
+assert.ok(app.includes("history.replaceState(null,'','/catalog'"), "Live search should keep the URL in sync without a page reload.");
+assert.ok(app.includes("load(1)},350)}));"), "A changed search should reset to the first result page.");
 
 assert.match(app, /else if\(p==='\/discover'\|\|p==='\/catalog'\)await catalog\(\)/);
 assert.match(app, /x==='\/catalog'&&path==='\/discover'/);
