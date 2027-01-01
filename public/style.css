@@ -1102,3 +1102,110 @@ html[data-theme="light"][data-high-contrast="true"]{--text:#080616;--muted:#3935
 html[data-reduced-motion="true"] *,html[data-reduced-motion="true"] *::before,html[data-reduced-motion="true"] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 html[data-compact-cards="true"] .novelGrid{gap:10px}html[data-compact-cards="true"] .novelCard{padding:10px}
 @media(max-width:620px){.settingsGridPro{grid-template-columns:minmax(0,1fr)}.settingsPanel .settingRow{align-items:flex-start;flex-wrap:wrap}.settingsPanel .settingRow select{width:100%;max-width:none}.settingsPanel .settingRow input[type=range]{width:calc(100% - 58px)}.settingsActions>*{flex:1 1 100%;text-align:center;justify-content:center}}
+
+
+/* 17.25.3: discovery catalogue filter workspace */
+.catalogTop.panel{
+  position:relative;overflow:hidden;
+  padding:clamp(18px,2.4vw,28px);
+  border:1px solid #2b2e40;border-radius:20px;
+  background:linear-gradient(145deg,#121624 0%,#10131f 58%,#151326 100%);
+  box-shadow:0 18px 48px rgba(0,0,0,.16)
+}
+.catalogTop.panel:before{
+  content:"";position:absolute;inset:0 auto 0 0;width:2px;
+  background:linear-gradient(180deg,#b69ae8,rgba(99,146,220,.18),transparent)
+}
+.catalogTop #cf{position:relative;z-index:1}
+.catalogSearch{margin-bottom:18px}
+.catalogSearch .search{
+  display:flex;align-items:center;gap:12px;min-height:54px;
+  padding:0 16px;border:1px solid #39334f;border-radius:13px;
+  background:#0c101b;color:#c7b5e8;
+  transition:border-color .18s ease,box-shadow .18s ease
+}
+.catalogSearch .search:focus-within{
+  border-color:#9879c9;box-shadow:0 0 0 3px rgba(152,121,201,.13)
+}
+.catalogSearch .search>span{font-size:24px;color:#b69ae8;line-height:1}
+.catalogSearch .search input{
+  width:100%;min-width:0;min-height:50px;border:0!important;
+  outline:0!important;background:transparent!important;
+  color:#f0edf7!important;font-size:14px;box-shadow:none!important
+}
+.catalogSearch .search input::placeholder{color:#85889a}
+.catalogTop .filterRow{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;margin-top:12px
+}
+.catalogTop .filterGroup{display:flex;flex-direction:column;gap:7px;min-width:0}
+.catalogTop .filterLabel{
+  color:#a9a6b8;font-size:10px;font-weight:750;
+  letter-spacing:.12em;text-transform:uppercase
+}
+.catalogTop .filterGroup select,.catalogTop .filterGroup input{
+  width:100%;min-width:0;min-height:43px;padding:0 12px;
+  border:1px solid #303449;border-radius:10px;
+  background:#0d111c;color:#e7e4ef;font-size:12px;
+  outline:none;transition:border-color .18s ease,background .18s ease
+}
+.catalogTop .filterGroup select:focus,.catalogTop .filterGroup input:focus{
+  border-color:#9879c9;background:#111426;
+  box-shadow:0 0 0 3px rgba(152,121,201,.12)
+}
+.catalogTop .actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.catalogTop .actions .primary,.catalogTop .actions .ghost{
+  min-height:40px;padding:0 15px;border-radius:10px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;text-decoration:none
+}
+.catalogTop .actions .primary{
+  border:1px solid #8c70b9;background:#6e529c;color:#fff;
+  box-shadow:0 5px 16px rgba(110,82,156,.18)
+}
+.catalogTop .actions .primary:hover{background:#8062b0}
+.catalogTop .actions .ghost{
+  border:1px solid #34364a;background:#151927;color:#c9c5d5
+}
+.catalogTop .actions .ghost:hover{border-color:#8065ad;color:#f1ebfb;background:#1b1b2d}
+.catalogMeta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 2px 12px}
+#resultCount{color:#c9c6d4;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.activeFilters{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 2px 16px}
+.activeFilters[hidden]{display:none}
+.activeFiltersLabel{color:#9698a9;font-size:10px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;margin-right:3px}
+.activeFilter,.clearFilters{
+  display:inline-flex;align-items:center;gap:8px;min-height:30px;
+  padding:0 10px;border:1px solid #39334f;border-radius:8px;
+  background:#19172a;color:#d4c5ed;font-size:11px;text-decoration:none
+}
+.activeFilter b{font-size:15px;color:#a98add;font-weight:500}
+.activeFilter:hover,.clearFilters:hover{border-color:#9879c9;background:#211c34}
+.clearFilters{background:transparent;color:#aaa5b8;border-color:#303244}
+.catalogEmpty{
+  padding:clamp(30px,5vw,58px) 20px;border:1px dashed #39354b;
+  border-radius:18px;background:#111522;text-align:center;color:#eeeaf7
+}
+.catalogEmptyIcon{font-size:32px;color:#b69ae8}
+.catalogEmpty h2{margin:12px 0 8px;font-size:clamp(19px,3vw,25px);letter-spacing:-.025em}
+.catalogEmpty p{max-width:480px;margin:0 auto;color:#a8a9b7;font-size:13px;line-height:1.7}
+.catalogEmptyActions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:20px}
+.catalogEmptyActions a{min-height:39px;padding:0 13px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;text-decoration:none}
+.catalogEmptyActions .primary{background:#6e529c;color:#fff}
+.catalogEmptyActions .secondary{background:#211b35;border:1px solid #44365f;color:#d5c1f4}
+.catalogEmptyActions .ghost{border:1px solid #34364a;color:#c9c5d5}
+@media(max-width:900px){.catalogTop .filterRow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+  .catalogTop.panel{padding:16px 13px;border-radius:15px}
+  .catalogSearch{margin-bottom:14px}
+  .catalogSearch .search{min-height:49px;padding:0 12px}
+  .catalogTop .filterRow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .catalogTop .filterGroup select,.catalogTop .filterGroup input{min-height:42px;padding:0 9px;font-size:11px}
+  .catalogTop .actions{display:grid;grid-template-columns:1fr 1fr}
+  .catalogTop .actions .primary{grid-column:1/-1}
+  .catalogTop .actions .ghost{padding:0 8px;font-size:11px}
+  .catalogMeta{margin-top:18px}
+}
+@media(max-width:360px){.catalogTop .filterRow{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  .catalogSearch .search,.catalogTop .filterGroup select,.catalogTop .filterGroup input{transition:none}
+}
