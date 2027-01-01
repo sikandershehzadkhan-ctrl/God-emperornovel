@@ -224,3 +224,101 @@ html[data-theme="dark"] .homeRankPeriod[aria-pressed="true"]{color:var(--in-whit
 .chapterPageActions button:disabled{opacity:.48;cursor:not-allowed}
 .chapterPageActions button:focus-visible,.chapterArchivePagination select:focus-visible{outline:2px solid var(--accent,#8b5cf6);outline-offset:3px}
 @media(max-width:520px){.chapterArchivePagination{align-items:stretch;flex-direction:column}.chapterArchivePagination label{width:100%}.chapterPageActions{justify-content:space-between}.chapterPageActions button{flex:1}}
+
+
+/* 17.25.1 visual refinement: editorial calm, stronger hierarchy, cleaner surfaces. */
+.homePage{padding-top:26px}
+.homeHeroUpgrade{
+  min-height:500px;
+  border-color:rgba(153,133,205,.24);
+  border-radius:26px;
+  background:#0b0d16;
+  box-shadow:none;
+  isolation:isolate;
+}
+.homeHeroUpgrade:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,#0b0d16 0%,#0b0d16 43%,rgba(11,13,22,.78) 68%,rgba(11,13,22,.22) 100%);
+}
+.homeHeroUpgrade .nextHeroGlow{display:none}
+.homeHeroUpgrade .nextHeroCopy{max-width:690px}
+.homeHeroEyebrow{color:#c2a9f3;letter-spacing:.22em}
+.homeHeroUpgrade h1{font-size:clamp(48px,6.4vw,78px);line-height:.98;letter-spacing:-.052em}
+.homeHeroUpgrade h1 span{background:none;color:#bba0f1}
+.homeHeroUpgrade .nextHeroLead{max-width:520px;color:#c1c3d0;font-size:15px;line-height:1.8}
+.homeHeroUpgrade .heroSearch{
+  border-radius:12px;background:#151824;border-color:#343347;backdrop-filter:none;
+  box-shadow:none
+}
+.homeHeroUpgrade .heroSearch button{background:#7047b5;box-shadow:none}
+.homeHeroUpgrade .heroSearch button:hover{background:#8059c5}
+.homeHeroUpgrade .heroTags a{border-color:#353348;background:#121522;color:#d7d2e5}
+.homeHeroUpgrade .heroTags a:hover{border-color:#9271ce;background:#1a1930}
+.homeHeroUpgrade .heroPromise{color:#e4dcf4}
+.homeHeroUpgrade .promiseText{color:#9da1b1}
+.homeHeroHalo{background:radial-gradient(circle,rgba(105,78,160,.17),rgba(48,70,122,.08) 48%,transparent 70%)}
+.homeHeroOrbit{border-color:rgba(167,139,250,.16);box-shadow:none}
+.homeHeroBook{box-shadow:10px 16px 30px rgba(0,0,0,.28),inset 5px 0 rgba(255,255,255,.08)}
+.homeHeroCrest{box-shadow:none;background:#17172a}
+.homeHeroCaption{color:#aeb3c5}
+.homeLibraryShelf,.homeGenreShelf,.homeRecommendationShelf,.homeFeaturedShelf,.homeAuthorsShelf,.homeNewShelf,.homeQuickFilters,.nextFeatureDeck{margin-top:64px}
+.homeLibraryHeading h2,.homeGenreHeading h2,.homeRecommendationHeading h2,.homeDiscoveryHeading h2,.homeQuickFilters h2{
+  letter-spacing:-.045em
+}
+.homeLibraryHeading h2 span,.homeGenreHeading h2 span,.homeRecommendationHeading h2 span,.homeDiscoveryHeading h2 span,.homeQuickFilters h2 span{color:#a98add}
+.homeGenreCard,.homeLibraryPanel,.homeLibraryGuest,.homeRecommendationGuest,.homeRecommendationEmpty,.homeAuthorCard,.homeQuickFilters{
+  box-shadow:none
+}
+.homeGenreCard{border-radius:14px;background:#111522;border-color:#2a2e3e}
+.homeGenreCard:hover{box-shadow:none;border-color:#8b6ac5;transform:translateY(-2px)}
+.homeGenreCard>span{background:#211b35;color:#c0a4f1}
+.homeGenreCard>small{color:#a5a9b8}
+.homeGenreCard>i{color:#b69ae8}
+.homeGenreFooter{border-radius:12px;background:#10131e;border-color:#292d3c}
+.homeGenreFooter a{color:#b69ae8}
+.homeFormatCard,.nextFeatureTile{
+  box-shadow:none!important;border-radius:14px
+}
+.homeFormatCard:hover,.nextFeatureTile:hover{box-shadow:none!important}
+.homeDiscoveryCards{align-items:stretch}
+.homeDiscoveryCards>.catalogCard,.homeRecommendationGrid>.catalogCard{
+  border-radius:14px;box-shadow:none;background:#111522;border-color:#292d3c
+}
+.homeDiscoveryCards>.catalogCard:hover,.homeRecommendationGrid>.catalogCard:hover{
+  transform:translateY(-2px);box-shadow:none;border-color:#7860a8
+}
+.homeDiscoveryCards .catalogBody,.homeRecommendationGrid .catalogBody{padding:14px}
+.homeDiscoveryCards .catalogTitle,.homeRecommendationGrid .catalogTitle{color:#f0edf7}
+.homeDiscoveryCards .catalogStats,.homeRecommendationGrid .catalogStats{color:#a4a8b7}
+.homeAuthorsGrid{gap:14px}
+.homeAuthorCard{background:#111522;border-color:#292d3c;border-radius:14px}
+.homeAuthorCard:hover{box-shadow:none;border-color:#7860a8}
+.homeAuthorIdentity b{color:#f0edf7}
+.homeAuthorOrdinal{background:#211b35;color:#c0a4f1}
+.homeQuickFilters{background:#111522;border-color:#292d3c;border-radius:18px}
+.homeQuickFilterLinks a{border-color:#303447;border-radius:10px;color:#e7e4ef}
+.homeQuickFilterLinks a:hover{border-color:#8b6ac5;background:#19172a}
+.homeLibraryPanel,.homeLibraryGuest{background:#111522;border-color:#292d3c}
+.homeLibraryPanelHead{border-color:#2a2e3e}
+.homeLibraryPanelHead b,.homeLibraryItemCopy b,.homeLibrarySaved b{color:#f0edf7}
+.homeLibraryItem:hover,.homeLibrarySaved:hover{background:#1a1e2c}
+.homeLibraryGuest p,.homeLibraryPanelHead small,.homeLibrarySaved small,.homeLibraryItemCopy small{color:#a4a8b7}
+.homeLibraryPanelHead>a,.homeLibraryItemAction{color:#b69ae8}
+.homeRecommendationGuest,.homeRecommendationEmpty{background:#111522;border-color:#292d3c;color:#f0edf7}
+.homeRecommendationGuest p{color:#a4a8b7}
+@media(max-width:850px){
+  .homePage{padding-top:16px}
+  .homeHeroUpgrade{min-height:470px}
+  .homeLibraryShelf,.homeGenreShelf,.homeRecommendationShelf,.homeFeaturedShelf,.homeAuthorsShelf,.homeNewShelf,.homeQuickFilters,.nextFeatureDeck{margin-top:48px}
+}
+@media(max-width:620px){
+  .homeHeroUpgrade{border-radius:19px;padding:25px 18px 14px}
+  .homeHeroUpgrade:before{background:linear-gradient(180deg,#0b0d16 0%,#0b0d16 52%,rgba(11,13,22,.72) 100%)}
+  .homeHeroUpgrade h1{font-size:clamp(42px,11.5vw,58px)}
+  .homeHeroUpgrade .nextHeroLead{font-size:13px;line-height:1.7}
+  .homeHeroArt{min-height:248px}
+  .homeLibraryShelf,.homeGenreShelf,.homeRecommendationShelf,.homeFeaturedShelf,.homeAuthorsShelf,.homeNewShelf,.homeQuickFilters,.nextFeatureDeck{margin-top:42px}
+}
+@media(prefers-reduced-motion:reduce){
+  .homeGenreCard:hover,.homeDiscoveryCards>.catalogCard:hover,.homeRecommendationGrid>.catalogCard:hover,.homeAuthorCard:hover{transform:none}
+}
