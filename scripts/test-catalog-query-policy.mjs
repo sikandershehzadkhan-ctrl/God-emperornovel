@@ -49,6 +49,8 @@ assert.match(browser, /name="author" aria-label="Filter by author name"/, "Catal
 assert.match(browser, /<select name="genre" aria-label="Filter by genre"><option value="">All genres<\/option><\/select>/, "Genre filters must use the live taxonomy rather than requiring users to know slugs.");
 assert.match(browser, /<select name="tag" aria-label="Filter by tag"><option value="">All tags<\/option><\/select>/, "Tag filters must use the live taxonomy rather than requiring users to know slugs.");
 assert.match(browser, /\['genre','\/api\/genres','All genres'\],\['tag','\/api\/tags','All tags'\]/, "Genre and tag options must load from the D1-backed taxonomy APIs.");
+assert.match(browser, /selectedLabel=\(k===\'genre\'\|\|k===\'tag\'\)\?form\.elements\[k\]\?\.selectedOptions\?\.\[0\]\?\.textContent:\'\'/, "Active genre and tag chips must use the human-readable taxonomy label.");
+assert.match(browser, /taxonomyPromise\.then\(renderFilterChips\)/, "Initial active filter chips must refresh after taxonomy labels load.");
 assert.match(browser, /options\.map\(x=>'<option value="/, "Taxonomy labels and slugs must be rendered as selectable options.");
 assert.match(browser, /await Promise\.all\(\[formatsPromise,taxonomyPromise,load\(/, "The catalog must finish loading its filter taxonomy before it is considered ready.");
 for (const [name, label] of [
