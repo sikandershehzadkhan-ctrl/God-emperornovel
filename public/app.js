@@ -320,14 +320,17 @@ async function catalog(){const root=$('#app');const qs=new URLSearchParams(locat
  const filterHref=except=>{const p=new URLSearchParams();for(const [k,v] of Object.entries(vals))if(v&&k!==except&&!(k==='sort'&&v==='updated'))p.set(k,v);return '/catalog'+(p.toString()?'?'+p.toString():'')};
  const renderFilterChips=()=>{const active=Object.entries(vals).filter(([k,v])=>v&&!(k==='sort'&&v==='updated'));const el=$('#activeFilters');if(!active.length){el.innerHTML='';el.hidden=true;return}el.hidden=false;el.innerHTML='<span class="activeFiltersLabel">Active filters</span>'+active.map(([k,v])=>{const label=friendly[k]?.[v]||v;return '<a class="activeFilter" href="'+esc(filterHref(k))+'" aria-label="Remove '+esc(filterNames[k]||k)+' filter"><span>'+esc(filterNames[k]||k)+': '+esc(label)+'</span><b aria-hidden="true">×</b></a>'}).join('')+'<a class="clearFilters" href="/catalog">Clear all</a>'};
  renderFilterChips();
+ let latestCatalogRequest=0;
  async function load(page=1){
   page=Number.isSafeInteger(Number(page))&&Number(page)>0?Number(page):1;
+  const requestId=++latestCatalogRequest;
   const p=new URLSearchParams();for(const [k,v] of Object.entries(vals))if(v)p.set(k,v);p.set('limit','24');p.set('page',page);
   const count=$('#resultCount'),grid=$('#cat');
   count.textContent='Loading catalog...';grid.setAttribute('aria-busy','true');
   grid.innerHTML='<div class="skeletonCard" aria-hidden="true"></div><div class="skeletonCard" aria-hidden="true"></div><div class="skeletonCard" aria-hidden="true"></div><div class="skeletonCard" aria-hidden="true"></div>';
   try{
    const d=await apiWithTimeout('/api/novels?'+p,{},12000);
+   if(requestId!==latestCatalogRequest)return;
    if(!d||!Array.isArray(d.results))throw new Error('The catalog returned an unexpected response. Please retry.');
    const items=d.results.filter(item=>item&&typeof item==='object'&&!Array.isArray(item)&&item.id!==null&&item.id!==undefined&&String(item.id).trim()!=='');
    const positiveInt=(value,fallback)=>Number.isSafeInteger(Number(value))&&Number(value)>0?Number(value):fallback;
@@ -345,6 +348,7 @@ async function catalog(){const root=$('#app');const qs=new URLSearchParams(locat
    const pageHref=target=>{const linkParams=new URLSearchParams();for(const [key,value] of Object.entries(vals))if(value)linkParams.set(key,value);linkParams.set('limit',String(pageSize));linkParams.set('page',String(target));return '/catalog?'+linkParams.toString()};
    if(totalPages>0){if(d.has_previous===true||(d.has_previous===undefined&&currentPage>1))pager.insertAdjacentHTML('beforeend',`<a class="catalogPageArrow" rel="prev" href="${esc(pageHref(currentPage-1))}" aria-label="Go to previous page">← Previous</a>`);for(const item of catalogPaginationItems(currentPage,totalPages)){if(item==='…')pager.insertAdjacentHTML('beforeend','<span class="catalogPageGap" aria-hidden="true">…</span>');else if(item===currentPage)pager.insertAdjacentHTML('beforeend',`<span class="catalogPageNumber is-current" aria-current="page" aria-label="Page ${item}, current page">${item}</span>`);else pager.insertAdjacentHTML('beforeend',`<a class="catalogPageNumber" href="${esc(pageHref(item))}" aria-label="Go to page ${item}">${item}</a>`)}if(d.has_next===true||(d.has_next===undefined&&currentPage<totalPages))pager.insertAdjacentHTML('beforeend',`<a class="catalogPageArrow" rel="next" href="${esc(pageHref(currentPage+1))}" aria-label="Go to next page">Next →</a>`)}
   }catch(error){
+   if(requestId!==latestCatalogRequest)return;
    count.textContent='Catalog temporarily unavailable';grid.removeAttribute('aria-busy');$('#pager').innerHTML='';
    grid.innerHTML=`<div class="notice" role="alert" style="grid-column:1/-1"><h2>We could not load the catalog.</h2><p>${esc(error.message||'Please try again in a moment.')}</p><button class="primary" id="catalogRetry" type="button">Try again</button></div>`;
    $('#catalogRetry')?.addEventListener('click',()=>load(page));
