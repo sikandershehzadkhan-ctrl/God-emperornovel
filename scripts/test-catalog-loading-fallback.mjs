@@ -30,7 +30,7 @@ assert.match(catalogLoad, /let latestCatalogRequest=0/);
 assert.ok(catalogLoad.includes("const requestId=++latestCatalogRequest"));
 assert.equal((catalogLoad.match(/requestId!==latestCatalogRequest/g)||[]).length, 2, "Stale catalogue successes and failures must both be ignored.");
 assert.ok(app.includes("const searchInput=form.elements.q;let searchTimer=null;"), "Catalogue search should react to typed input.");
-assert.ok(app.includes("searchTimer=setTimeout(()=>{vals.q=String(searchInput.value||'').trim();"), "Catalogue search should debounce requests.");
+assert.ok(app.includes("searchTimer=setTimeout(syncCatalogState,350)"), "Catalogue search should debounce requests.");
 assert.ok(app.includes("history.replaceState(null,'','/catalog'"), "Live search should keep the URL in sync without a page reload.");
 assert.ok(app.includes("load(1)},350)}));"), "A changed search should reset to the first result page.");
 assert.ok(app.includes("form.querySelectorAll('select').forEach(select=>select.addEventListener('change',syncCatalogState));"), "Catalogue filters should apply immediately when a select changes.");
