@@ -329,7 +329,7 @@ async function catalog(){const root=$('#app');const qs=new URLSearchParams(locat
   try{
    const d=await apiWithTimeout('/api/novels?'+p,{},12000);
    if(!d||!Array.isArray(d.results))throw new Error('The catalog returned an unexpected response. Please retry.');
-   const items=d.results;
+   const items=d.results.filter(item=>item&&typeof item==='object'&&!Array.isArray(item)&&item.id!==null&&item.id!==undefined&&String(item.id).trim()!=='');
    const positiveInt=(value,fallback)=>Number.isSafeInteger(Number(value))&&Number(value)>0?Number(value):fallback;
    const currentPage=positiveInt(d.page,page),pageSize=positiveInt(d.limit,24);
    const rawTotal=Number(d.total),total=Number.isSafeInteger(rawTotal)&&rawTotal>=0?rawTotal:items.length;
