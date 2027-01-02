@@ -28,3 +28,11 @@ export function normalizeCatalogPagination(pageValue, limitValue, totalValue) {
     offset: (page - 1) * limit
   };
 }
+
+
+const CATALOG_SORTS = new Set(["updated", "trending", "rating", "views", "chapters", "newest"]);
+
+export function normalizeCatalogSort(value) {
+  const sort = String(value ?? "").trim().toLowerCase();
+  return CATALOG_SORTS.has(sort) ? sort : "updated";
+}
