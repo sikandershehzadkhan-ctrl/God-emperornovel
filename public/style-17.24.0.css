@@ -1568,3 +1568,11 @@ html[data-compact-cards="true"] .novelGrid{gap:10px}html[data-compact-cards="tru
 .chapterArchivePrimaryActions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 .chapterArchivePrimaryActions a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 @media(max-width:640px){.chapterArchivePrimaryActions{width:100%;justify-content:stretch}.chapterArchivePrimaryActions a{flex:1 1 140px}.chapterArchiveHead{align-items:flex-start;flex-direction:column}}
+
+
+/* Reader navigation keyboard guidance */
+.readerChapterJump{display:flex;flex-direction:column;align-items:center;gap:3px}
+.readerKeyboardHint{font-size:.68rem;color:var(--muted,#9296a5);white-space:nowrap}
+.readerActions>div{min-width:0}
+.readerActions a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:560px){.readerKeyboardHint{display:none}.readerActions{gap:8px}.readerActions>div{flex:1}.readerActions>div:last-child{text-align:right}.readerActions>div:first-child{text-align:left}.readerActions>div:nth-child(2){text-align:center}.readerActions a{padding-inline:10px}}
