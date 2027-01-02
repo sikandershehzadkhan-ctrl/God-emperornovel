@@ -1550,3 +1550,15 @@ html[data-compact-cards="true"] .novelGrid{gap:10px}html[data-compact-cards="tru
 .authorWorksFilters button,.authorWorksFilters a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 @media(max-width:760px){.authorWorksFilters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.authorWorksFilters{grid-template-columns:1fr;padding:12px}}
+
+
+/* Novel detail information hierarchy */
+.novelAuthorLink{color:inherit;text-decoration-color:var(--accent,#9b82e8);text-underline-offset:3px}
+.novelAuthorLink:hover{color:var(--accent,#b9a2ff)}
+.novelDescription{max-width:72ch;line-height:1.75}
+.novelDetails{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 20px}
+.novelDetails>div{min-width:112px;padding:9px 12px;border:1px solid var(--border,rgba(150,150,170,.2));border-radius:12px;background:var(--surface,rgba(255,255,255,.025))}
+.novelDetails dt{margin:0 0 4px;color:var(--muted,#9296a5);font-size:.72rem;letter-spacing:.045em;text-transform:uppercase}
+.novelDetails dd{margin:0;color:var(--text,inherit);font-size:.9rem;font-weight:600;text-transform:capitalize}
+.novelTaxonomyLink{display:inline-flex;align-items:center;min-height:32px;text-decoration:none}
+@media(max-width:520px){.novelDetails{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.novelDetails>div{min-width:0}.novelDescription{line-height:1.7}}
