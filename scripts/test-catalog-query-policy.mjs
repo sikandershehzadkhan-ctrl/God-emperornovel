@@ -67,3 +67,7 @@ assert.match(handler, /normalizeCatalogPagination\(q\.get\("page"\),q\.get\("lim
 assert.match(handler, /total_pages,has_previous,has_next/);
 assert.match(handler, /\+where\+.*GROUP BY n\.id ORDER BY/s);
 console.log("PASS: catalog rating thresholds use the full 1–10 scale and pagination reports exact filtered totals and valid page bounds.");
+
+assert.ok(worker.includes("idx_unlocks_time_chapter ON unlocks(unlocked_at,chapter_id)"), "Trending unlock aggregation must have a composite time/chapter index.");
+assert.ok(worker.includes("core_schema_version','16.65.0"), "The new trend index must be applied to databases on the previous core schema.");
+assert.ok(worker.includes("unlocked_at>=datetime('now','-7 days')) DESC,n.updated_at DESC"), "Trending ties must prefer recently updated stories after real unlock counts.");
