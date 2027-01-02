@@ -47,7 +47,7 @@ assert.match(browser, /setAttribute\('aria-label','Catalog pagination'\)/);
 assert.match(browser, /type="search" name="q" aria-label="Search titles, authors, and tropes"/, "Catalog search must expose a programmatic accessible name.");
 assert.match(browser, /name="author" aria-label="Filter by author name"/, "Catalog author filter must expose an explicit accessible name.");
 assert.ok(browser.includes("async function authorsDirectory()"), "A public author directory must be available as a first-class discovery page.");
-assert.ok(browser.includes("api('/api/public-authors')"), "The author directory must use live public-author data.");
+assert.ok(browser.includes("api('/api/public-authors'+(query?'?q='+encodeURIComponent(query):''))"), "The author directory must use live public-author data and pass search terms to the API.");
 assert.ok(browser.includes('href="/author/${encodeURIComponent(name)}"'), "Author directory entries must link to encoded public author profiles.");
 assert.ok(browser.includes("else if(p==='/authors')await authorsDirectory();"), "The public author directory route must be wired into application boot.");
 assert.ok(browser.includes("'/api/public-authors?q='+encodeURIComponent(slug)"), "Public author profiles must resolve aggregate data from the public-author API.");
