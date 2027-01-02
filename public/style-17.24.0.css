@@ -1576,3 +1576,10 @@ html[data-compact-cards="true"] .novelGrid{gap:10px}html[data-compact-cards="tru
 .readerActions>div{min-width:0}
 .readerActions a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 @media(max-width:560px){.readerKeyboardHint{display:none}.readerActions{gap:8px}.readerActions>div{flex:1}.readerActions>div:last-child{text-align:right}.readerActions>div:first-child{text-align:left}.readerActions>div:nth-child(2){text-align:center}.readerActions a{padding-inline:10px}}
+
+
+/* Account-synced reading progress in library and history */
+.readingResumeTrack{height:5px;width:100%;overflow:hidden;border-radius:999px;background:var(--line,rgba(127,127,127,.22));margin:10px 0 14px}
+.readingResumeTrack>span{display:block;height:100%;border-radius:inherit;background:var(--accent,var(--purple,#8b6bd6));transition:width .2s ease}
+.readingResumeCard .primary{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:560px){.readingResumeTrack{margin:8px 0 12px}}
