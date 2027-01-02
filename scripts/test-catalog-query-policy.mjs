@@ -1,12 +1,18 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { normalizeCatalogMinRating, normalizeCatalogPagination } from "../src/catalog-query-policy.mjs";
+import { normalizeCatalogMinRating, normalizeCatalogPagination, normalizeCatalogSort } from "../src/catalog-query-policy.mjs";
 
 assert.equal(normalizeCatalogMinRating("8"), 8);
 assert.equal(normalizeCatalogMinRating(10), 10);
 assert.equal(normalizeCatalogMinRating(99), 10);
 assert.equal(normalizeCatalogMinRating(-3), 0);
 assert.equal(normalizeCatalogMinRating("not-a-number"), 0);
+
+assert.equal(normalizeCatalogSort("trending"), "trending");
+assert.equal(normalizeCatalogSort("RATING"), "rating");
+assert.equal(normalizeCatalogSort("unknown"), "updated");
+assert.equal(normalizeCatalogSort(""), "updated");
+assert.equal(normalizeCatalogSort(null), "updated");
 
 assert.deepEqual(normalizeCatalogPagination("1", "24", 0), {
   page: 1, limit: 24, total: 0, total_pages: 0,
