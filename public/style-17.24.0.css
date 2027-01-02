@@ -1526,3 +1526,68 @@ html[data-compact-cards="true"] .novelGrid{gap:10px}html[data-compact-cards="tru
   .homePage .homeQuickFilterLinks a{transition:none!important}
   .homePage .skeletonCard,.homePage .homeRankingLoading,.homePage .homeAuthorsLoading{animation:none!important}
 }
+
+/* Public author story pagination */
+.authorPagination{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid var(--border,rgba(150,150,170,.2))}
+.authorPagination .paginationSummary{color:var(--muted,#9296a5);font-size:.9rem}
+.authorPagination .paginationControls{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.authorPagination .paginationCurrent{display:inline-flex;min-width:40px;min-height:40px;align-items:center;justify-content:center;border:1px solid var(--accent,#8b6bd6);border-radius:12px;background:rgba(139,107,214,.14);color:var(--text,#f3f0fa);font-weight:700}
+.authorPagination a.secondary{display:inline-flex;min-height:40px;align-items:center;justify-content:center;padding:8px 13px;text-decoration:none}
+.authorPagination a:focus-visible{outline:2px solid var(--accent,#a78bfa);outline-offset:3px}
+@media(max-width:520px){.authorPagination{align-items:stretch;flex-direction:column}.authorPagination .paginationControls{justify-content:space-between}.authorPagination .paginationControls a.secondary{flex:1}}
+/* Public author directory search and sorting */
+.authorDirectoryTools{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.42fr);gap:14px;align-items:end;margin-bottom:20px}
+.authorDirectorySearch,.authorDirectorySort{min-width:0;display:flex;flex-direction:column;gap:7px}
+.authorDirectoryTools input,.authorDirectoryTools select{width:100%;min-height:46px}
+.authorDirectorySearch small{line-height:1.45}
+.authorDirectoryTools #authorDirectoryStatus{grid-column:1/-1;margin:0}
+@media(max-width:620px){.authorDirectoryTools{grid-template-columns:1fr;gap:12px}.authorDirectoryTools #authorDirectoryStatus{grid-column:auto}}
+
+/* Author-specific works catalogue controls */
+.authorWorksFilters{display:grid;grid-template-columns:minmax(180px,1.5fr) repeat(3,minmax(125px,1fr));gap:12px;align-items:end;margin:18px 0 22px;padding:16px;border:1px solid var(--border,rgba(150,150,170,.2));border-radius:16px;background:var(--surface,rgba(255,255,255,.025))}
+.authorWorksFilters label{display:flex;flex-direction:column;gap:7px;min-width:0;color:var(--muted,#9296a5);font-size:.86rem}
+.authorWorksFilters input,.authorWorksFilters select{width:100%;min-width:0;min-height:44px}
+.authorWorksFilters button,.authorWorksFilters a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:760px){.authorWorksFilters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.authorWorksFilters{grid-template-columns:1fr;padding:12px}}
+
+
+/* Novel detail information hierarchy */
+.novelAuthorLink{color:inherit;text-decoration-color:var(--accent,#9b82e8);text-underline-offset:3px}
+.novelAuthorLink:hover{color:var(--accent,#b9a2ff)}
+.novelDescription{max-width:72ch;line-height:1.75}
+.novelDetails{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 20px}
+.novelDetails>div{min-width:112px;padding:9px 12px;border:1px solid var(--border,rgba(150,150,170,.2));border-radius:12px;background:var(--surface,rgba(255,255,255,.025))}
+.novelDetails dt{margin:0 0 4px;color:var(--muted,#9296a5);font-size:.72rem;letter-spacing:.045em;text-transform:uppercase}
+.novelDetails dd{margin:0;color:var(--text,inherit);font-size:.9rem;font-weight:600;text-transform:capitalize}
+.novelTaxonomyLink{display:inline-flex;align-items:center;min-height:32px;text-decoration:none}
+@media(max-width:520px){.novelDetails{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.novelDetails>div{min-width:0}.novelDescription{line-height:1.7}}
+
+
+/* Chapter archive resume and compact primary actions */
+.chapterArchivePrimaryActions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.chapterArchivePrimaryActions a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:640px){.chapterArchivePrimaryActions{width:100%;justify-content:stretch}.chapterArchivePrimaryActions a{flex:1 1 140px}.chapterArchiveHead{align-items:flex-start;flex-direction:column}}
+
+
+/* Reader navigation keyboard guidance */
+.readerChapterJump{display:flex;flex-direction:column;align-items:center;gap:3px}
+.readerKeyboardHint{font-size:.68rem;color:var(--muted,#9296a5);white-space:nowrap}
+.readerActions>div{min-width:0}
+.readerActions a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:560px){.readerKeyboardHint{display:none}.readerActions{gap:8px}.readerActions>div{flex:1}.readerActions>div:last-child{text-align:right}.readerActions>div:first-child{text-align:left}.readerActions>div:nth-child(2){text-align:center}.readerActions a{padding-inline:10px}}
+
+
+/* Account-synced reading progress in library and history */
+.readingResumeTrack{height:5px;width:100%;overflow:hidden;border-radius:999px;background:var(--line,rgba(127,127,127,.22));margin:10px 0 14px}
+.readingResumeTrack>span{display:block;height:100%;border-radius:inherit;background:var(--accent,var(--purple,#8b6bd6));transition:width .2s ease}
+.readingResumeCard .primary{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:560px){.readingResumeTrack{margin:8px 0 12px}}
+
+
+/* Unified account library shelves */
+.bookmarkShelfItem{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line,rgba(127,127,127,.18))}
+.bookmarkShelfItem:last-child{border-bottom:0}
+.bookmarkShelfActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bookmarkShelfActions a,.bookmarkShelfActions button{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:560px){.bookmarkShelfItem{align-items:flex-start;flex-direction:column}.bookmarkShelfActions{width:100%}}

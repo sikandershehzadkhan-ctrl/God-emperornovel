@@ -21,4 +21,14 @@ assert.match(app, /aria-current="page" aria-label="Page \$\{item\}, current page
 assert.match(app, /catalogPageGap/);
 assert.match(css, /\.catalogPageNumber:focus-visible/);
 assert.match(css, /\.catalogPageNumber\.is-current/);
-console.log("PASS: catalog pagination exposes a compact numbered page window, preserves filters, clamps edge cases, and provides accessible current-page and keyboard-focus states.");
+const authorStart = app.indexOf("async function authorPublic()");
+const authorEnd = app.indexOf("\nasync function authorsDirectory()", authorStart);
+assert.ok(authorStart >= 0 && authorEnd > authorStart, "public author profile implementation must exist");
+const authorProfile = app.slice(authorStart, authorEnd);
+assert.ok(authorProfile.includes("limit=12"), "author profiles must request twelve stories per page");
+assert.ok(authorProfile.includes("aria-label=\"Author story pages\""), "author pagination must have an accessible navigation label");
+assert.ok(authorProfile.includes("rel=\"prev\""), "author pagination must expose previous-page navigation");
+assert.ok(authorProfile.includes("rel=\"next\""), "author pagination must expose next-page navigation");
+assert.ok(authorProfile.includes("totalPages"), "author pagination must use the server total-page count");
+assert.ok(css.includes(".authorPagination"), "author pagination must have responsive visual styling");
+console.log("PASS: catalog pagination and public-author pagination expose bounded pages, navigation, accessible labels, and responsive styles.");
