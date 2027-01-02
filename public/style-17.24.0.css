@@ -1535,3 +1535,10 @@ html[data-compact-cards="true"] .novelGrid{gap:10px}html[data-compact-cards="tru
 .authorPagination a.secondary{display:inline-flex;min-height:40px;align-items:center;justify-content:center;padding:8px 13px;text-decoration:none}
 .authorPagination a:focus-visible{outline:2px solid var(--accent,#a78bfa);outline-offset:3px}
 @media(max-width:520px){.authorPagination{align-items:stretch;flex-direction:column}.authorPagination .paginationControls{justify-content:space-between}.authorPagination .paginationControls a.secondary{flex:1}}
+/* Public author directory search and sorting */
+.authorDirectoryTools{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.42fr);gap:14px;align-items:end;margin-bottom:20px}
+.authorDirectorySearch,.authorDirectorySort{min-width:0;display:flex;flex-direction:column;gap:7px}
+.authorDirectoryTools input,.authorDirectoryTools select{width:100%;min-height:46px}
+.authorDirectorySearch small{line-height:1.45}
+.authorDirectoryTools #authorDirectoryStatus{grid-column:1/-1;margin:0}
+@media(max-width:620px){.authorDirectoryTools{grid-template-columns:1fr;gap:12px}.authorDirectoryTools #authorDirectoryStatus{grid-column:auto}}
