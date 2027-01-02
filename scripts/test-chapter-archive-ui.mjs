@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 
 const app = await readFile("public/app.js", "utf8");
 const bundle = await readFile("public/app-17.24.0.js", "utf8");
-const css = await readFile("public/homepage-redesign-17.25.css", "utf8");
+const css = await readFile("public/style-17.24.0.css", "utf8");
 assert.equal(app, bundle, "The served browser bundle must match the editable source.");
 
 const start = app.indexOf("async function chapters(){");
@@ -31,7 +31,16 @@ for (const pattern of [
   /start_chapter:1/,
   /confirm\(/,
   /button\.disabled=true/,
-  /aria-live="polite"/
+  /aria-live="polite"/,
+  /new URLSearchParams\(location\.search\)/,
+  /syncArchiveUrl/,
+  /history\.replaceState/,
+  /params\.get\(\x27q\x27\)/,
+  /params\.get\(\x27access\x27\)/,
+  /params\.get\(\x27order\x27\)/,
+  /params\.get\(\x27page\x27\)/,
+  /resumeChapter/,
+  /Continue · Chapter/
 ]) assert.match(archive, pattern);
 
 assert.doesNotMatch(archive, /prompt\(/, "Batch size must be selected in the page, not through a browser prompt.");
@@ -43,7 +52,8 @@ for (const selector of [
   ".chapterArchiveControls",
   ".chapterArchiveResults",
   ".batchUnlockPanel",
-  ".batchUnlockControls"
+  ".batchUnlockControls",
+  ".chapterArchivePrimaryActions"
 ]) assert.ok(css.includes(selector), "Missing responsive chapter archive style: " + selector);
 
 console.log("PASS: chapter archive search, access filters, ordering, truthful empty states, and explicit server-validated batch unlock controls.");
