@@ -437,7 +437,7 @@ async function api(req,env){
  if(p==="/api/genres")return json((await env.DB.prepare("SELECT * FROM genres ORDER BY name").all()).results);
  if(p==="/api/tags")return json((await env.DB.prepare("SELECT * FROM tags ORDER BY name").all()).results);
  if(p==="/api/public-authors") {
-  const q=String(url.searchParams.get("q")||"").trim().toLowerCase();
+  const q=normalizeCatalogFilter(url.searchParams.get("q"),120).toLowerCase();
   const sql=q?`SELECT author,COUNT(*) novel_count,SUM(views) views,ROUND(AVG(rating),2) rating,MAX(updated_at) updated_at FROM novels WHERE publication_status='published' AND rights_status IN ('original','public_domain','licensed','authorized') AND LOWER(author) LIKE ? GROUP BY author ORDER BY novel_count DESC,author COLLATE NOCASE LIMIT 50`:`SELECT author,COUNT(*) novel_count,SUM(views) views,ROUND(AVG(rating),2) rating,MAX(updated_at) updated_at FROM novels WHERE publication_status='published' AND rights_status IN ('original','public_domain','licensed','authorized') GROUP BY author ORDER BY novel_count DESC,views DESC,author COLLATE NOCASE LIMIT 100`;
   return json((await env.DB.prepare(sql).bind(...(q?[`%${q}%`]:[])).all()).results||[]);
  }
