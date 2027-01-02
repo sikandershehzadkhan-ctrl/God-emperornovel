@@ -1102,3 +1102,25 @@ html[data-theme="light"][data-high-contrast="true"]{--text:#080616;--muted:#3935
 html[data-reduced-motion="true"] *,html[data-reduced-motion="true"] *::before,html[data-reduced-motion="true"] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 html[data-compact-cards="true"] .novelGrid{gap:10px}html[data-compact-cards="true"] .novelCard{padding:10px}
 @media(max-width:620px){.settingsGridPro{grid-template-columns:minmax(0,1fr)}.settingsPanel .settingRow{align-items:flex-start;flex-wrap:wrap}.settingsPanel .settingRow select{width:100%;max-width:none}.settingsPanel .settingRow input[type=range]{width:calc(100% - 58px)}.settingsActions>*{flex:1 1 100%;text-align:center;justify-content:center}}
+
+
+/* Imperial Novel catalogue: softer surfaces and clearer browsing controls. */
+.catalogTop.panel{background:linear-gradient(145deg,#fbf9ff 0%,#f5f2fa 100%);border-color:#e5dfed;box-shadow:0 12px 34px rgba(34,22,57,.055)}
+.catalogTop .search{background:#fff;border:1px solid #e4deeb;border-radius:12px;padding:3px 8px}
+.catalogTop .search:focus-within{border-color:#9b82c8;box-shadow:0 0 0 3px rgba(106,13,173,.09)}
+.catalogTop input:not([type=search]),.catalogTop select{min-height:40px;background:#fff;border:1px solid #e3deea;border-radius:10px;color:#332b43;padding:8px 10px}
+.catalogTop input:focus-visible,.catalogTop select:focus-visible,.catalogTop button:focus-visible,.catalogTop a:focus-visible{outline:3px solid rgba(91,125,207,.42);outline-offset:2px}
+.catalogSortRail{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 5px;scrollbar-width:thin}
+.catalogSortLink{flex:0 0 auto;padding:8px 13px;border:1px solid #e5dfeb;border-radius:999px;background:#f7f5fa;color:#625a70;font-size:12px;font-weight:750;text-decoration:none;transition:background .18s ease,border-color .18s ease,color .18s ease}
+.catalogSortLink:hover,.catalogSortLink.is-active{background:#eee7f7;border-color:#cdbce2;color:#54218a}
+.catalogCard{background:#fbfafc;border-color:#e9e4ed;box-shadow:0 7px 22px rgba(34,22,57,.045);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.catalogCard:hover{transform:translateY(-2px);border-color:#d7c9e7;box-shadow:0 13px 28px rgba(34,22,57,.085)}
+.catalogBody{background:linear-gradient(180deg,#fbfafc 0%,#f7f5f9 100%)}
+.catalogTitle{color:#292337;line-height:1.4}
+.catalogStats{color:#716b7c}
+.catalogTags .pill{background:#eeeaf4;color:#5c4b70}
+.catalogEmpty{border:1px dashed #d8cfe1;border-radius:18px;background:#f8f6fa;padding:clamp(24px,5vw,44px);text-align:center}
+.catalogEmpty h2{color:#30263d}
+.catalogEmpty p{color:#71697c;max-width:520px;margin:8px auto 18px}
+@media(max-width:760px){.catalogTop.panel{padding:13px}.filterRow{gap:12px}.filterGroup{width:100%;align-items:center}.filterGroup select,.filterGroup input{flex:1;min-width:0}.catalogSortRail{margin-inline:-2px}.catalogGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.catalogCard{border-radius:13px}.catalogBody{padding:10px}}
+@media(prefers-reduced-motion:reduce){.catalogCard,.catalogSortLink{transition:none}.catalogCard:hover{transform:none}}
