@@ -17,11 +17,11 @@ for (const marker of [
   "scrollIntoView({block:'nearest'})", "aria-valuenow", "readerChapterItem.current",
   "const accountHistory=me.user?await api('/api/history')",
   "accountProgress?Math.min(100", "progressSaveTimer=setTimeout",
-  "progress_percent:pct"
+  "progress_percent:pct", "aria-pressed=\"${bookmarked}\"", "aria-busy", "button.disabled=true", "button.removeAttribute('aria-busy')", "Save this chapter to your bookmarks"
 ]) assert.ok(reader.includes(marker), "missing reader behavior: " + marker);
 assert.ok(css.includes(".readerKeyboardHint") && css.includes("@media(max-width:560px)"), "reader navigation needs responsive styles");
 assert.ok(worker.includes("h.progress_percent"), "history API must return saved chapter progress");
 assert.ok(worker.includes("progressPercent<0||progressPercent>100"), "history API must validate progress bounds");
 assert.ok(worker.includes("COALESCE(excluded.progress_percent,history.progress_percent)"), "opening a chapter must preserve same-chapter progress");
 assert.match(migration, /ALTER TABLE history ADD COLUMN progress_percent INTEGER NOT NULL DEFAULT 0 CHECK\(progress_percent BETWEEN 0 AND 100\)/, "D1 migration must add bounded progress percentage");
-console.log("PASS: reader navigation, keyboard guidance, account-backed progress persistence, D1 migration, progress validation, chapter-list focus, and served bundle parity.");
+console.log("PASS: reader navigation, accessible bookmark state and request locking, account-backed progress persistence, D1 migration, progress validation, chapter-list focus, and served bundle parity.");
