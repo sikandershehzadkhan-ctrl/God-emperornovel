@@ -1562,3 +1562,9 @@ html[data-compact-cards="true"] .novelGrid{gap:10px}html[data-compact-cards="tru
 .novelDetails dd{margin:0;color:var(--text,inherit);font-size:.9rem;font-weight:600;text-transform:capitalize}
 .novelTaxonomyLink{display:inline-flex;align-items:center;min-height:32px;text-decoration:none}
 @media(max-width:520px){.novelDetails{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.novelDetails>div{min-width:0}.novelDescription{line-height:1.7}}
+
+
+/* Chapter archive resume and compact primary actions */
+.chapterArchivePrimaryActions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.chapterArchivePrimaryActions a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:640px){.chapterArchivePrimaryActions{width:100%;justify-content:stretch}.chapterArchivePrimaryActions a{flex:1 1 140px}.chapterArchiveHead{align-items:flex-start;flex-direction:column}}
