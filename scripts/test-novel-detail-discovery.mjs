@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 
 const app = await readFile("public/app.js", "utf8");
 const bundle = await readFile("public/app-17.24.0.js", "utf8");
-const css = await readFile("public/homepage-redesign-17.25.css", "utf8");
+const css = await readFile("public/style-17.24.0.css", "utf8");
 assert.equal(app, bundle, "The served browser bundle must match the editable source.");
 
 const start = app.indexOf("async function novel(){");
@@ -27,10 +27,18 @@ for (const fragment of [
   "loadCommunity(id)",
   "libraryBtn",
   "following",
-  "Share"
+  "Share",
+  "novelAuthorLink",
+  "novelDescription",
+  "novelDetails",
+  "Reading status",
+  "Rights verified",
+  "encodeURIComponent(authorName)",
+  "novelTaxonomyLink"
 ]) assert.ok(detail.includes(fragment), "Novel detail is missing expected behavior: " + fragment);
 
 assert.ok(css.includes(".novelTaxonomyLink"), "Genre and tag links need touch-friendly styling.");
+assert.ok(css.includes(".novelDetails") && css.includes("@media(max-width:520px)"), "Novel metadata needs responsive styling.");
 assert.ok(css.includes(".novelChapterPreview .chapterList"), "Latest chapter preview needs dedicated layout styling.");
 assert.ok(css.includes(".novelArchiveFoot"), "Long chapter archives need a clear continuation link.");
 
