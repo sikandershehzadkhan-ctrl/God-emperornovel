@@ -13,6 +13,7 @@ const libraryStart = app.indexOf("async function library(");
 const libraryEnd = app.indexOf("\nasync function history()", libraryStart);
 assert.ok(libraryStart >= 0 && libraryEnd > libraryStart, "library renderer must exist");
 const libraryRenderer = app.slice(libraryStart, libraryEnd);
+const worker = await readFile(new URL("../src/index.js", import.meta.url), "utf8");
 
 assert.ok(renderer.includes("href=\"/read/'+novelId+'/'+chapter+'\""), "each history item must link directly to its last chapter");
 assert.ok(renderer.includes("Continue reading"), "resume action must be visible");
@@ -24,6 +25,14 @@ assert.ok(renderer.includes("n.progress_percent"), "history cards must display a
 assert.ok(renderer.includes("role=\"progressbar\""), "history progress must expose accessible progress semantics");
 assert.ok(libraryRenderer.includes("x.progress_percent"), "continue-reading cards must display synced progress");
 assert.ok(libraryRenderer.includes("readingResumeTrack"), "continue-reading cards must render a progress track");
+assert.ok(libraryRenderer.includes("x.last_chapter"), "saved stories must expose the last-read chapter");
+assert.ok(libraryRenderer.includes("x.bookmark_chapter"), "saved stories must expose bookmarked chapter positions");
+assert.ok(libraryRenderer.includes("removeBookmark"), "bookmark removal control must be available");
+assert.ok(libraryRenderer.includes("chapter_number:0"), "bookmark removal must use the explicit delete operation");
+assert.ok(libraryRenderer.includes("Open chapter"), "bookmark shelf must link to the saved chapter");
+assert.ok(worker.includes("progress_percent,(SELECT chapter_number FROM bookmarks"), "library API must return account reading percentage");
+assert.ok(worker.includes('if(p==="/api/bookmark"&&m==="POST")'), "bookmark delete endpoint must exist");
 const css = await readFile(new URL("../public/style-17.24.0.css", import.meta.url), "utf8");
 assert.ok(css.includes(".readingResumeTrack"), "progress track must have a dedicated style");
-console.log("Reading-history resume cards and account progress indicators passed.");
+assert.ok(css.includes(".bookmarkShelfItem") && css.includes(".bookmarkShelfActions"), "bookmark shelf needs responsive layout styles");
+console.log("Account library, reading history, saved progress and bookmark controls passed.");
