@@ -1526,3 +1526,12 @@ html[data-compact-cards="true"] .novelGrid{gap:10px}html[data-compact-cards="tru
   .homePage .homeQuickFilterLinks a{transition:none!important}
   .homePage .skeletonCard,.homePage .homeRankingLoading,.homePage .homeAuthorsLoading{animation:none!important}
 }
+
+/* Public author story pagination */
+.authorPagination{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid var(--border,rgba(150,150,170,.2))}
+.authorPagination .paginationSummary{color:var(--muted,#9296a5);font-size:.9rem}
+.authorPagination .paginationControls{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.authorPagination .paginationCurrent{display:inline-flex;min-width:40px;min-height:40px;align-items:center;justify-content:center;border:1px solid var(--accent,#8b6bd6);border-radius:12px;background:rgba(139,107,214,.14);color:var(--text,#f3f0fa);font-weight:700}
+.authorPagination a.secondary{display:inline-flex;min-height:40px;align-items:center;justify-content:center;padding:8px 13px;text-decoration:none}
+.authorPagination a:focus-visible{outline:2px solid var(--accent,#a78bfa);outline-offset:3px}
+@media(max-width:520px){.authorPagination{align-items:stretch;flex-direction:column}.authorPagination .paginationControls{justify-content:space-between}.authorPagination .paginationControls a.secondary{flex:1}}
